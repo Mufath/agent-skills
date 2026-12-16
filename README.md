@@ -22,6 +22,7 @@ Each skill lives in its own isolated subfolder under `skills/<skill-name>/` and 
 | :--- | :--- | :--- |
 | [`living-ui-craft`](./skills/living-ui-craft/SKILL.md) | UI/UX Design, Motion & Anti-Slop | End-to-end UI/UX workflow for web apps, landing pages, admin dashboards, widgets, and custom themes. Prevents both generic AI slop and sterile monochrome "unslop" templates, enforcing reference fidelity, zero-seam color flow, modern interactive controls, 60fps scroll performance, and localhost visual QA. |
 | [`launch-video-studio`](./skills/launch-video-studio/SKILL.md) | Launch Videos & Social Media Kits | End-to-end production workflow for 40–60s product and brand launch videos (plus cohesive `4:5` carousels, `9:16` Reel covers, and seamless Story loops) using Remotion and Python DSP audio synthesis grounded in real product UI. |
+| [`github-craft`](./skills/github-craft/SKILL.md) | GitHub Hygiene, Docs & CI | End-to-end GitHub professionalism workflow: repo metadata, zero-em-dash bilingual READMEs, `.gitignore`/secret hygiene, Conventional Commits, green-only CI workflows, and automated PowerShell repo/profile audits. |
 
 ---
 
@@ -33,6 +34,12 @@ agent-skills/
 ├── README.id.md
 ├── LICENSE
 └── skills/
+    ├── github-craft/
+    │   ├── SKILL.md
+    │   ├── README.md
+    │   ├── references/
+    │   ├── assets/
+    │   └── scripts/
     ├── launch-video-studio/
     │   ├── SKILL.md
     │   ├── README.md

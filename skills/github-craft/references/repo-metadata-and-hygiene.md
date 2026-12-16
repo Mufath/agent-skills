@@ -16,7 +16,7 @@ Examples:
 Avoid:
 - Leaving description empty (`null`).
 - Overly vague 2-word descriptions (`Business Intelligence`, `My project`).
-- Em-dashes (`—`).
+- Em-dashes (`U+2014`).
 
 ## 2. GitHub Topics (`5-9` Tags)
 

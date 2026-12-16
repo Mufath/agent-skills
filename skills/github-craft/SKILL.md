@@ -43,7 +43,7 @@ Before pushing the initial commit:
 Before running `git push`:
 1. Run the local pre-push audit script:
    ```powershell
-   powershell -ExecutionPolicy Bypass -File "C:\Users\astro\.gemini\config\skills\github-craft\scripts\audit-github-repo.ps1" -RepoPath "."
+   powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\.gemini\config\skills\github-craft\scripts\audit-github-repo.ps1" -RepoPath "."
    ```
 2. Review `git status` and `git diff --cached`:
    - Confirm zero secrets, zero untracked temp files (`temp_*`, debug screenshots), and zero tracked dependency/build folders.

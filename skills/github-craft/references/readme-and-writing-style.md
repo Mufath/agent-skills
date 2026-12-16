@@ -22,7 +22,7 @@ In `README.id.md`:
 
 ## 2. Writing & Tone Rules
 
-- **Zero em-dashes (`U+2014`):** Never use `—`. Use colons (`:`), commas, parentheses, or hyphens (`-`).
+- **Zero em-dashes (`U+2014`):** Never insert the Unicode em-dash character (`U+2014`). Use colons (`:`), commas, parentheses, or hyphens (`-`).
 - **Accurate scope:** Describe what the architecture actually supports. If a prototype uses sample data from one city or organization, label it explicitly as sample/demo data instead of restricting the entire product's positioning.
 - **Clarify repo vs. app naming:** If the GitHub repo slug differs from the app's brand name, state both in the title and opening sentence (e.g., `# SubSecond (Hebat-AutoSubmitter)` or `# NutriGuard MBG (endus-iot-mbg)`).
 - **No hype or filler:** Skip generic AI buzzwords ("revolutionary", "seamlessly empowers", "cutting-edge next-gen"). State concrete architecture, capabilities, latency, protocols, and roles observed in the code.

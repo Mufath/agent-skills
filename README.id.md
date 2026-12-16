@@ -22,6 +22,7 @@ Setiap skill berada di subfoldernya sendiri di dalam `skills/<skill-name>/` dan 
 | :--- | :--- | :--- |
 | [`living-ui-craft`](./skills/living-ui-craft/SKILL.md) | Desain UI/UX, Motion & Anti-Slop | Alur kerja UI/UX menyeluruh untuk web app, landing page, dashboard admin, widget, dan tema kustom. Mencegah tampilan AI slop generik maupun template monokrom yang kaku, menjaga kesetiaan referensi, alur warna mulus, kontrol interaktif modern, performa scroll 60fps, dan QA visual di localhost. |
 | [`launch-video-studio`](./skills/launch-video-studio/SKILL.md) | Video Peluncuran & Kit Media Sosial | Alur produksi menyeluruh untuk video peluncuran produk/merek berdurasi 40–60 detik (beserta carousel `4:5`, sampul Reel `9:16`, dan Story loop mulus) menggunakan Remotion dan sintesis audio DSP Python berbasis UI produk nyata. |
+| [`github-craft`](./skills/github-craft/SKILL.md) | Kebersihan GitHub, Dokumen & CI | Alur kerja profesionalisme GitHub menyeluruh: metadata repo, README bilingual bebas em-dash, kebersihan `.gitignore`/secret, Conventional Commits, workflow CI hijau, dan skrip audit PowerShell otomatis. |
 
 ---
 
@@ -33,6 +34,12 @@ agent-skills/
 ├── README.id.md
 ├── LICENSE
 └── skills/
+    ├── github-craft/
+    │   ├── SKILL.md
+    │   ├── README.md
+    │   ├── references/
+    │   ├── assets/
+    │   └── scripts/
     ├── launch-video-studio/
     │   ├── SKILL.md
     │   ├── README.md
