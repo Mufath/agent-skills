@@ -1,0 +1,85 @@
+---
+name: living-ui-craft
+description: >-
+  End-to-end UI/UX design, motion, and anti-slop craftsmanship workflow for web apps, landing pages,
+  admin dashboards, interactive widgets, and custom themes. Prevents both generic AI slop (neon glows,
+  card clones, em-dash hype copy, broken proportions, crude manual SVGs) and sterile monochrome
+  "unslop" templates. Use whenever designing, building, redesigning, auditing, or polishing any user
+  interface, layout, component library, animation system, or visual theme across any stack.
+---
+
+# Living UI Craft
+
+Build interfaces that feel **alive, cohesive, proportionate, and unmistakably designed by a human**, without falling into either **AI slop** (purple neon glows, card clones, fake badges, broken proportions, em-dash copy) or **sterile unslop** (lifeless gray/monochrome SaaS templates with black buttons everywhere).
+
+Works across any product character (playful community apps, warm editorial sites, sleek dark/ambient themes, dense admin dashboards, interactive widgets) and complements project-specific `DESIGN.md` files.
+
+## Non-Negotiable Principles
+
+1. **Read `DESIGN.md` and product truth first, never improvise brand identity.** Inspect existing `DESIGN.md`, styles, logos, real routes, and domain language before touching a single component. If a project has no `DESIGN.md`, create one from [assets/DESIGN-TEMPLATE.md](./assets/DESIGN-TEMPLATE.md) so future chats never drift.
+2. **Faithful to references, never sterile and never slop.** When the user shares a reference screenshot, site, or mockup, match its actual layout grammar, surface depth, and proportions directly instead of falling back to a generic webpage template. Keep surfaces alive and expressive where the product calls for warmth, and calm/high-contrast on utility or admin surfaces.
+3. **Preview before heavy implementation.** For new visual directions, major redesigns, or graphic templates, present a clear design plan or concrete preview on localhost before rolling out across pages or deploying to production. Always build a dev-only dummy preview state when auth/data blocks inspecting gated pages (like `/admin` or user portals).
+4. **Zero visual seams, zero card clones, zero broken proportions.** Color and atmosphere must flow continuously from topbar/hero through every section into the footer (no abrupt white drop-offs or hard `border-t` cuts). Vary card compositions across sections, balance desktop and mobile equally, and eliminate awkward empty voids or lopsided column splits.
+5. **Real curated assets over crude manual SVGs or AI image slop.** Never draw complex mascots, scenes, or characters with hand-coded SVG or generic AI art. Be honest about asset gaps and use curated open-source vector/Lottie libraries or clean photography. Arrange visual elements into coherent scenes with realistic scale, zero overlap, and zero container clipping.
+6. **60fps interactive motion without scroll jank.** Animate compositor-only properties (`transform`, `opacity`), cap active simultaneous heavy animations (Lottie/WebGL/Canvas) to focal elements, trigger secondary motions on hover/tap/intersection, avoid scroll-heavy full-page SVG filters, and respect `prefers-reduced-motion`.
+7. **Human, zero-em-dash copy and modern interactive controls.** Never use em-dashes (`—`), decorative version/emoji pills (`v3.0`, `New ✨`, `Sparkles`), or outdated raw browser date/time/select widgets when modern custom controls fit better.
+
+---
+
+## Workflow
+
+### Phase 1: Context Lock & Surface Diagnosis
+Before writing UI code:
+1. Check for `DESIGN.md`, CSS tokens, brand assets/logos, and active routes in the repository.
+2. Identify the surface type for every screen in scope:
+   - **Public / Expressive Surface** (landing, marketing, showcase, community): living atmosphere, seamless section color flow, varied layout rhythm, tactile motion.
+   - **Utility / Power-User Surface** (admin dashboard, forms, settings, moderation): calm high-contrast surface, anti-fatigue spacing, fast scannability, still aligned with the product's visual tokens and card/button craft.
+   - **Ambient / Overlay Surface** (desktop widgets, custom IDE themes): seamless chrome integration (sidebar/topbar unified with background canvas), non-intrusive edge placement for focal motion, strict RAM/CPU discipline.
+3. If the user provides visual references, list the exact structural traits to preserve (surface material, navigation chrome, color continuity, typographic contrast, interactive physics).
+
+### Phase 2: Color, Typography & Surface Architecture
+Read [references/anti-slop-and-color.md](./references/anti-slop-and-color.md) before locking palette and fonts:
+- Escape both neon AI slop and washed-out "AI pastel" / sterile monochrome defaults.
+- Engineer **zero-seam transitions**: match the bottom gradient stop of section N to the top gradient stop of section N+1, and flow seamlessly into the footer or sidebar chrome.
+- Choose button fills by semantic hierarchy (avoid defaulting every CTA and secondary action to solid black).
+- Pair typography with intentional contrast (display/editorial with selective italic emphasis + clean UI sans + `tabular-nums` monospace for IDs, timestamps, metrics).
+
+### Phase 3: Layout Rhythm, Proportions & Modern Controls
+Read [references/layout-proportions-and-controls.md](./references/layout-proportions-and-controls.md) before structuring components:
+- Balance **both desktop and mobile** (never let mobile-first leave desktop stretched/empty, and never let desktop layouts collide or clip on narrow viewports).
+- Break card monotony with at least 2-3 distinct structural treatments across sections.
+- Audit column proportions, empty voids, and dynamic data states (empty, 1 item, many items) so cards never look orphaned, floating, or lopsided.
+- Replace clunky native controls (cramped date/time inputs, dated settings panels, raw dropdowns) with accessible, modern, tactile interactive controls.
+- Keep secondary/admin surfaces equally refined and consistent with public pages.
+
+### Phase 4: Curated Assets, Spatial Coherence & 60fps Motion
+Read [references/motion-assets-and-performance.md](./references/motion-assets-and-performance.md) before adding illustrations or motion:
+- Use curated open-source assets (Google Noto Animated Emoji, UseAnimations MIT, open-source LottieFiles, clean photography) instead of hand-drawn SVG mascots or AI-generated slop.
+- Verify **spatial coherence**: elements belong to one unified scene, scales make physical sense, nothing collides or clips at container edges, and mobile keeps clean spacing.
+- Keep scroll silky-smooth: avoid full-viewport SVG turbulence filters on scroll, limit always-playing Lottie loops to focal points, activate secondary props on hover/tap, and keep interactive feedback crisp across desktop and mobile.
+
+### Phase 5: Copywriting & Navigation Hygiene
+Read [references/copy-and-qa-protocol.md](./references/copy-and-qa-protocol.md) for the full copy and QA checklist:
+- Zero em-dashes (`—`) anywhere in UI copy, labels, or docs.
+- Concise, grounded, human language; no marketing hype, no technical cryptography/DB jargon on user-facing hero/forms, and empathetic non-blaming error states.
+- Context-aware navigation (header CTA adapts when already on the primary action page; route renames update every URL, link, and label completely).
+- Non-spammy placement for support/promo elements (one clean spot rather than repeating across every card).
+
+### Phase 6: Localhost Visual & Functional QA (Mandatory)
+Never declare a UI change done after only reading code or running a build:
+1. Verify on **localhost first** (never push unverified UI changes straight to production).
+2. Inspect **both desktop and mobile viewports** (via live browser or dev preview), checking specifically for:
+   - Element collisions, cut-off/clipped containers, and lopsided column proportions.
+   - Smooth scrolling without jank and responsive interactive states (dropdowns, date/time pickers, tabs, modals, previews, sliding transitions).
+   - Visual harmony across every page, including `/admin`, settings, and error/empty states.
+3. Update the project's `DESIGN.md` whenever new visual tokens, patterns, or rules are established so future sessions stay locked in sync.
+
+---
+
+## Bundled Files
+
+- [references/anti-slop-and-color.md](./references/anti-slop-and-color.md) - Escaping AI slop, sterile unslop, AI-pastel traps, zero-seam color flow, button hierarchy, typography, and ambient chrome unification.
+- [references/layout-proportions-and-controls.md](./references/layout-proportions-and-controls.md) - Desktop/mobile balance, card variety, proportion audits, modern custom controls (dropdowns, date/time, templates), and admin UX ergonomics.
+- [references/motion-assets-and-performance.md](./references/motion-assets-and-performance.md) - Open-source asset sourcing, spatial scene coherence, anti-collision rules, scroll-performance budget, and smooth organic motion craft.
+- [references/copy-and-qa-protocol.md](./references/copy-and-qa-protocol.md) - Zero-em-dash UX writing, anti-clutter rules, context-aware navigation, dev preview workflow, and pre-handoff visual QA checklist.
+- [assets/DESIGN-TEMPLATE.md](./assets/DESIGN-TEMPLATE.md) - Reusable `DESIGN.md` starter template to lock visual consistency across chats in any project.
