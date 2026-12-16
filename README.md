@@ -1,6 +1,16 @@
 # agent-skills
 
-A curated collection of modular, production-tested AI agent skills for **Google Antigravity** (and compatible Agent Skills workflows such as Claude Code and Codex).
+<p>
+  <strong>English</strong> · <a href="./README.id.md">Bahasa Indonesia</a>
+</p>
+
+<p>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" /></a>
+  <img src="https://img.shields.io/badge/Compatible-Antigravity%20%7C%20Claude%20Code%20%7C%20Codex-0F172A" alt="Agent Compatibility" />
+  <img src="https://img.shields.io/badge/Pattern-Progressive%20Disclosure-10B981" alt="Progressive Disclosure" />
+</p>
+
+A curated collection of modular, production-tested AI agent skills for **Google Antigravity** (and compatible Agent Skills workflows such as **Claude Code** and **Codex**).
 
 Each skill lives in its own isolated subfolder under `skills/<skill-name>/` and follows **progressive disclosure**: only its short `name` and `description` are exposed until a task explicitly needs it, so installing multiple skills does not waste context tokens on unrelated work.
 
@@ -11,7 +21,7 @@ Each skill lives in its own isolated subfolder under `skills/<skill-name>/` and 
 | Skill | Focus | Summary |
 | :--- | :--- | :--- |
 | [`living-ui-craft`](./skills/living-ui-craft/SKILL.md) | UI/UX Design, Motion & Anti-Slop | End-to-end UI/UX workflow for web apps, landing pages, admin dashboards, widgets, and custom themes. Prevents both generic AI slop and sterile monochrome "unslop" templates, enforcing reference fidelity, zero-seam color flow, modern interactive controls, 60fps scroll performance, and localhost visual QA. |
-| [`launch-video-studio`](./skills/launch-video-studio/SKILL.md) | Launch Videos & Social Media Kits | End-to-end production workflow for 40-60s product and brand launch videos (plus cohesive `4:5` carousels, `9:16` Reel covers, and seamless Story loops) using Remotion and Python DSP audio synthesis grounded in real product UI. |
+| [`launch-video-studio`](./skills/launch-video-studio/SKILL.md) | Launch Videos & Social Media Kits | End-to-end production workflow for 40–60s product and brand launch videos (plus cohesive `4:5` carousels, `9:16` Reel covers, and seamless Story loops) using Remotion and Python DSP audio synthesis grounded in real product UI. |
 
 ---
 
@@ -20,6 +30,8 @@ Each skill lives in its own isolated subfolder under `skills/<skill-name>/` and 
 ```text
 agent-skills/
 ├── README.md
+├── README.id.md
+├── LICENSE
 └── skills/
     ├── launch-video-studio/
     │   ├── SKILL.md
@@ -90,3 +102,9 @@ Installing the entire collection will **not** slow down or bloat unrelated sessi
 1. Only the `name` and `description` from each `SKILL.md` frontmatter are indexed at session start.
 2. Full instructions (`SKILL.md`) are loaded only when the current task matches that specific skill.
 3. Deep checklists and templates inside `references/` and `assets/` are read on demand only during the relevant workflow phase.
+
+---
+
+## License
+
+Licensed under the [MIT License](./LICENSE).
