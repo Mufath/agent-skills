@@ -46,7 +46,8 @@ cp -R ./agent-skills/skills/motion-craft ~/.gemini/config/skills/
 | `references/audio-sync-profiles.md` | 4 audio profiles, BPM/onset lock, `LFE+LFE2` AAC decode fix, two-pass EBU R128 `loudnorm` |
 | `assets/motion-spec.template.json` | Universal engine-agnostic storyboard, beat-grid, transition, and palette contract |
 | `assets/easing-tokens.json` | Cross-engine easing curves, spring presets, aspect ratios, safe zones, and hold constants |
-| `assets/sfx-kit.example.json` | Optional 16-slot local CC0 recorded SFX kit manifest (replaces generic synthetic beeps) |
+| `assets/sfx-kit.example.json` | Pre-populated 16-slot CC0 SFX kit manifest mapped to `assets/audio/` |
+| `assets/audio/` | 20 bundled CC0 1.0 starter WAVs (`48 kHz` 16-bit PCM, `1.42 MB`, see `CREDITS.md`) |
 | `scripts/analyze_motion_ref.py` | Reference & render QA CLI (FFprobe, OpenCV, SciPy, Pillow, FFmpeg) |
 
 ---

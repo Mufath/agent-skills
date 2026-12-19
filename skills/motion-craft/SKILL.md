@@ -107,5 +107,5 @@ Read [references/audio-sync-profiles.md](./references/audio-sync-profiles.md). P
 - [references/audio-sync-profiles.md](./references/audio-sync-profiles.md) - 4 audio profiles, beat-sync targets, `LFE+LFE2` fix, two-pass EBU R128 mastering.
 - [assets/motion-spec.template.json](./assets/motion-spec.template.json) - Engine-agnostic storyboard & timing contract.
 - [assets/easing-tokens.json](./assets/easing-tokens.json) - Cross-engine easing, spring, typography, aspect-ratio & safe-zone tokens.
-- [assets/sfx-kit.example.json](./assets/sfx-kit.example.json) - Optional 16-slot local CC0 recorded SFX manifest template (keep real WAV/MP3 files outside public repos).
+- [assets/sfx-kit.example.json](./assets/sfx-kit.example.json) - Pre-populated 16-slot CC0 recorded SFX manifest pointing to the bundled `assets/audio/` starter kit (20 WAVs, `1.42 MB`, see [assets/audio/CREDITS.md](./assets/audio/CREDITS.md)).
 - [scripts/analyze_motion_ref.py](./scripts/analyze_motion_ref.py) - CLI analyzer producing metrics JSON, contact sheets, transition strips, and motion/audio plots.
