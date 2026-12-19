@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "title": "Untitled Motion Piece",
+    "archetype": "A | B1 | B2 | B3 | C | D1 | D2 | D3 | D4 | D5 | E | F1 | F2 | F3 | G | H1 | H2 | H3 | H4 | H5 | I",
+    "metaphor": "One cohesive physical or UI world governing every shape and transition",
+    "target_engine": "hyperframes | remotion | motion-canvas | revideo | gsap-playwright | manim | blender-bpy | ffmpeg-python | ae-extendscript",
+    "deliverable_purpose": "social-ad | product-spotlight | lyric-edit | keynote-promo | stage-led-bumper | b-roll-insert"
+  },
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": "16:9",
+    "fps": 60,
+    "duration_sec": 18.0,
+    "safe_zone_pct": {
+      "top": 8,
+      "bottom": 12,
+      "left": 5,
+      "right": 5
+    },
+    "is_palindrome": false,
+    "is_seamless_loop": false
+  },
+  "palette": {
+    "strategy": "2-tone-polarity | tonal-monochrome | neutral-plus-under-1pct-accent | controlled-polychromatic",
+    "base_bg": "#F4F3F3",
+    "alt_bg": "#171719",
+    "ink_primary": "#141210",
+    "ink_muted": "#6B6866",
+    "hero_accent": "#EF4358",
+    "allow_thematic_glow": false,
+    "accent_budget_pct_max": 10
+  },
+  "typography": {
+    "display_font": "Plus Jakarta Sans",
+    "display_weight": 800,
+    "display_tracking_em": -0.03,
+    "contrast_font": "Instrument Serif",
+    "mono_font": "JetBrains Mono",
+    "min_read_wps_no_vo": 2.4
+  },
+  "audio": {
+    "profile": "velvet-tactile | crisp-commercial | percussive-cut | stage-anthem",
+    "source_track": "path/to/track.mp3",
+    "sfx_library_dir": "path/to/local/sfx/",
+    "sfx_manifest": "assets/sfx-kit.example.json",
+    "bpm": 120.0,
+    "start_offset_sec": 0.0,
+    "drop_sec": 4.0,
+    "target_lufs": -14.0,
+    "true_peak_dbtp": -1.0,
+    "target_cut_to_onset_sync_pct": 85
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "start_sec": 0.0,
+      "end_sec": 2.0,
+      "role": "hook",
+      "visual_metaphor_action": "Anchor object already moving within first 15 frames",
+      "on_screen_text": "Short hook phrase",
+      "highlight_word": "hook",
+      "hold_sec_after_settle": 0.9,
+      "visual_carry_from_prev": "none (opening)",
+      "transition_out": {
+        "type": "polarity-flip | flip-morph | circle-zoom | film-advance | ripple | blueprint-flash | 3d-spin | cloud-wipe | fan-curtain | cut",
+        "duration_frames": 10,
+        "easing_token": "snappy-expo-out",
+        "motion_blur": "directional-x | directional-y | rotational | radial | none"
+      },
+      "sfx_cues": [
+        {
+          "offset_frames": -2,
+          "type": "whoosh | click | pop | thump | chime | shutter"
+        }
+      ]
+    }
+  ],
+  "approval_gates": {
+    "enabled_for_collage_or_expensive_renders": false,
+    "gate_1_metaphor_approved": false,
+    "gate_2_still_frame_approved": false,
+    "gate_3_final_qa_passed": false
+  }
+}

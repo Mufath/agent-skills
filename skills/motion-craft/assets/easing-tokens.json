@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "cubic_bezier": {
+    "md3_emphasized": [0.2, 0.0, 0.0, 1.0],
+    "md3_emphasized_decel": [0.05, 0.7, 0.1, 1.0],
+    "md3_emphasized_accel": [0.3, 0.0, 0.8, 0.15],
+    "md3_standard": [0.2, 0.0, 0.0, 1.0],
+    "md3_standard_decel": [0.0, 0.0, 0.0, 1.0],
+    "md3_standard_accel": [0.3, 0.0, 1.0, 1.0],
+    "snappy_expo_out": [0.16, 1.0, 0.3, 1.0],
+    "whip_in_out": [0.76, 0.0, 0.24, 1.0],
+    "gentle_settle": [0.25, 0.1, 0.25, 1.0]
+  },
+  "springs": {
+    "smooth_critically_damped": {
+      "mass": 1.0,
+      "stiffness": 180,
+      "damping": 26.8,
+      "damping_ratio": 1.0,
+      "swiftui_equivalent": ".smooth (bounce: 0)"
+    },
+    "snappy": {
+      "mass": 1.0,
+      "stiffness": 320,
+      "damping": 30,
+      "damping_ratio": 0.84,
+      "swiftui_equivalent": ".snappy"
+    },
+    "bouncy": {
+      "mass": 1.0,
+      "stiffness": 260,
+      "damping": 20,
+      "damping_ratio": 0.62,
+      "swiftui_equivalent": ".bouncy"
+    },
+    "heavy_ambient": {
+      "mass": 1.4,
+      "stiffness": 90,
+      "damping": 22,
+      "damping_ratio": 0.98,
+      "swiftui_equivalent": "response ~0.9, dampingFraction ~0.98"
+    }
+  },
+  "reading_speed": {
+    "netflix_adult_cps_max": 17,
+    "netflix_social_cps_max": 20,
+    "netflix_kids_cps_max": 13,
+    "netflix_max_chars_per_line": 42,
+    "netflix_min_cue_sec": 0.833,
+    "netflix_max_cue_sec": 7.0,
+    "bbc_wpm_min": 160,
+    "bbc_wpm_max": 180,
+    "kinetic_no_vo_wps_target": 2.3,
+    "kinetic_hold_base_sec": 0.6,
+    "kinetic_hold_per_word_sec": 0.3,
+    "rhythmic_single_word_punch_min_sec": 0.35
+  },
+  "canvas_presets": {
+    "landscape_16_9": { "width": 1920, "height": 1080, "safe_pct": { "top": 6, "bottom": 6, "left": 5, "right": 5 } },
+    "vertical_9_16_reels": { "width": 1080, "height": 1920, "safe_pct": { "top": 10, "bottom": 25, "left": 5, "right": 15 } },
+    "portrait_4_5_ig": { "width": 1080, "height": 1350, "safe_pct": { "top": 5, "bottom": 6, "left": 6, "right": 6 } },
+    "portrait_3_4_lyric": { "width": 1080, "height": 1440, "safe_pct": { "top": 6, "bottom": 10, "left": 5, "right": 5 } },
+    "square_1_1": { "width": 1080, "height": 1080, "safe_pct": { "top": 6, "bottom": 6, "left": 6, "right": 6 } },
+    "classic_4_3": { "width": 1440, "height": 1080, "safe_pct": { "top": 6, "bottom": 6, "left": 6, "right": 6 } },
+    "stage_led_2_1": { "width": 2048, "height": 1024, "safe_pct": { "top": 6, "bottom": 6, "left": 8, "right": 8 } },
+    "stage_led_32_9": { "width": 3840, "height": 1080, "safe_pct": { "top": 6, "bottom": 6, "left": 10, "right": 10 } }
+  },
+  "archetype_targets": {
+    "A_ui_morph": { "hold_pct": [55, 78], "fps": [30, 60], "sync_pct_min": 85, "lufs": -14 },
+    "B_brand_flip": { "hold_pct": [42, 74], "fps": [30, 60], "sync_pct_min": 60, "lufs": -14 },
+    "C_minimal_editorial": { "hold_pct": [78, 88], "fps": [30, 60], "accent_pct_max": 2, "lufs": -14 },
+    "D_lyric_amv_pop": { "hold_pct": [12, 49], "fps": [60], "sync_pct_min": 75, "lufs": -14 },
+    "E_os_camera_world": { "hold_pct": [20, 35], "fps": [30, 60], "sync_pct_min": 75, "lufs": -14 },
+    "F_stage_bumper": { "hold_pct": [60, 94], "fps": [30], "sync_pct_min": 65, "lufs": -16 },
+    "G_procedural_design_film": { "hold_pct": [55, 68], "active_pct": [15, 22], "fps": [30, 60], "sync_pct_min": 60, "lufs": -14 },
+    "H_real_footage_edits": { "asl_sec": [0.9, 4.1], "fps": [23.976, 25, 30], "sync_pct_min": 55, "lufs": -14 },
+    "I_collage_broll": { "effective_stop_motion_fps": [8, 12], "clip_sec": [3, 7], "lufs": -14 }
+  }
+}

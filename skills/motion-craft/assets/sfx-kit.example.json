@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "note": "Copy to your local SFX folder (e.g. ./audio/sfx/) and fill real CC0/licensed WAV/MP3 filenames. Never commit copyrighted commercial SFX packs into public repos.",
+  "recommended_sources": [
+    "https://freesound.org (filter: CC0)",
+    "https://mixkit.co/free-sound-effects/",
+    "https://pixabay.com/sound-effects/"
+  ],
+  "slots": {
+    "whoosh_velvet_1": { "file": "", "use": "Soft low-passed scene glide / UI morph (140-1050 Hz feel)", "archetypes": ["A", "C", "E"] },
+    "whoosh_velvet_2": { "file": "", "use": "Slightly longer warm transition swell", "archetypes": ["A", "E", "F2"] },
+    "whip_tight": { "file": "", "use": "Short directional whip pan / film advance", "archetypes": ["B", "D1", "D2", "E"] },
+    "ui_click_soft": { "file": "", "use": "Clean subtle tap/button press (<40ms)", "archetypes": ["A", "B", "E"] },
+    "ui_click_crisp": { "file": "", "use": "Snappy modal confirm / checkbox pop", "archetypes": ["B2", "D2"] },
+    "key_tick_set": { "file": "", "use": "3-5 varied mechanical keystroke recordings", "archetypes": ["A2", "B2", "E", "D5"] },
+    "pop_organic": { "file": "", "use": "Soft rounded chip/sticker entrance", "archetypes": ["B", "D2", "D4"] },
+    "notif_ding": { "file": "", "use": "Clean twin-tone mobile/OS notification", "archetypes": ["B", "E"] },
+    "sub_drop_warm": { "file": "", "use": "Controlled low-end beat/logo reveal thump (45-95 Hz)", "archetypes": ["B", "D", "F1", "G", "H4"] },
+    "riser_short": { "file": "", "use": "1-2s musical tension build into pre-drop vacuum", "archetypes": ["B", "D", "F1", "H4"] },
+    "shutter_35mm": { "file": "", "use": "Analog camera shutter / film advance click", "archetypes": ["D1"] },
+    "paper_rustle": { "file": "", "use": "Cardstock slide / torn paper / notebook turn", "archetypes": ["D5", "E", "I"] },
+    "fan_snap_silk": { "file": "", "use": "Folding fan whip / fabric curtain sweep", "archetypes": ["F3"] },
+    "stamp_thump": { "file": "", "use": "Tactile emblem/badge settle or collage stamp", "archetypes": ["B2", "F1", "I"] },
+    "chime_resolve": { "file": "", "use": "Warm harmonic chord tail for calm end cards", "archetypes": ["A", "C", "F2", "G"] },
+    "room_tone_bed": { "file": "", "use": "Subtle -28 to -36 dBFS ambient air to glue cuts", "archetypes": ["C", "D5", "F", "H1", "H5"] }
+  }
+}
