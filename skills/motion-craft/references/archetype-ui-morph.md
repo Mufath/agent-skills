@@ -1,8 +1,8 @@
 # Archetype A: Single-Container UI Morph & Journey Ad
 
-**Reference DNA:** `apple ad.mp4` (`8.6s`, `1:1`, `30fps`, `100%` cut sync) and `amazon ad.mp4` (`15.6s`, `4:3`, `30fps`, `100%` cut & burst sync).
+**Reference DNA:** `apple ad.mp4` (`8.6s`, `1:1`, `30fps`, `100%` cut sync), `amazon ad.mp4` (`15.6s`, `4:3`, `30fps`, `100%` cut & burst sync), `holo.mp4` (`44.6s`, `16:9`, `30fps`), and `workflow.mp4` (`30.7s`, `16:9`, `30fps`).
 
-Use this archetype for **hardware spotlights, feature reveals, e-commerce flows, and ultra-clean app journeys** where viewers should feel physical continuity without jarring cuts.
+Use this archetype for **hardware spotlights, feature reveals, e-commerce flows, and modern SaaS/AI workflow tours** where viewers feel physical continuity without jarring cuts.
 
 ---
 
@@ -30,7 +30,7 @@ Use this archetype for **hardware spotlights, feature reveals, e-commerce flows,
 
 ---
 
-## Two Proven Choreography Patterns
+## Four Proven Choreography Patterns
 
 ### Pattern A1: Single-Container Card Morph (8-12s)
 Keep **one persistent rounded container** on screen for most of the clip (`border-radius` morphs fluidly):
@@ -49,6 +49,23 @@ Turn a full user task into one chain of transforming objects:
 4. **Product Card Morph (`8.5-10.9s`):** Rotational/scale blur morph directly into dark-to-light glossy product card with color dots + CTA.
 5. **Success Check (`10.9-12.2s`):** Morph into solid green checkmark circle + `Order completed`.
 6. **Brand Box Resolve (`12.2-15.6s`):** Fold checkmark into signature brand icon (e.g., taped cardboard box + wordmark) and hold calmly.
+
+### Pattern A3: Aurora White SaaS Feature Tour (`holo` / tryholo.ai)
+- **Measured Profile:** `44.6s`, `16:9`, `30fps`, `hold 42.7%`, `subtle 38.8%`, `active 16.9%`, `16 cuts` (`ASL 2.63s`), `RMS -15.1 dBFS`, `silence 19.8%`, `L/R corr 0.907`, `sync 50-61.5%`.
+- **Palette:** Bright white canvas (`#FEFEFE`, `67.4%`) energized by one iridescent aurora pill/mesh (`#E3654B` coral, `#9694CF` periwinkle, `#DA53AB` magenta; `~15.6%`).
+- **Signature Moves:**
+  - **Glowing Pill Portal Hook:** Open on pure white with a luminous aurora pill framing 2-word hero statements (`You built` -> `Now` -> 3D globe pins -> `Meet holo`).
+  - **Sticky Left Menu + Swapping Proof Card (`15.7-21.0s`):** Vertical category list (`Ads / Socials / Emails / SEO`) stays pinned left while an active dot walks down and real output mockups (ad card, IG grid, inbox, SERP) slide in on the right.
+  - **Toggle Explosion:** Physical oversized pill switch (`Autopilot [ON]`) bursts into a radial wall of generated creatives.
+  - **Grounded Desk Breaks & Metric Payoff:** Calm photoreal desk/monitor and phone-on-blueprint shots break up high-energy SaaS UI before a rising coral bar chart (`45 707$`) and minimal wordmark hold.
+
+### Pattern A4: Frosted Lavender Agentic UI Flow (`workflow` / monday.com)
+- **Measured Profile:** `30.7s`, `16:9`, `30fps`, `hold 54.7%`, `subtle 37.6%`, `11 cuts` (`ASL 2.56s`), `RMS -14.5 dBFS`, `L/R corr 0.951`, `centroid 2,382 Hz`, `>2.5 kHz 3.2%`, `BPM ~91.5`.
+- **Palette:** Frosted white/lavender gradient (`#F1F1F6` `36%`, `#A796E6` `19%`, `#C9ACE0` `16%`, `#856DDA` `11%`) broken by **one deep-cosmos contrast chapter (`20.0-23.3s`)**.
+- **Signature Moves:**
+  - **Chaos Blur -> Single Command:** Frantic chat/calendar cards blur away behind a clean centered prompt (`Nobody doing` -> `Plan` -> `Assigning agents...`).
+  - **Avatar Anchor + Stacked Action Pills:** Friendly 3D circular avatar anchors left while white step pills (`Read every task`, `Flag what's stuck`, `Push it forward`) stack cleanly right.
+  - **3D Card Carousel -> Dark Orbital Constellation:** Depth-tilted cards highlight `Top match`, zoom smoothly out into a dark orbital progress map (`Delivery`, `Samples`, `Quote Done`), then snap cleanly to a bright white `Let work flow.` end card.
 
 ---
 

@@ -2,7 +2,7 @@
 
 An **engine-agnostic** motion graphics direction, archetype router, and QA skill for AI agents (**Google Antigravity**, **Claude Code**, **Codex**).
 
-Distilled from 23 hand-picked reference works spanning UI morph ads, brand-flip commercials, ultra-restrained keynote promos, 60fps kinetic lyric/AMV edits, continuous 3D OS camera worlds, event stage LED bumpers (including cultural watercolor lineup decks and `2:1` palindrome batik curtains), procedural design-system films, and real-footage hybrid edits (roto-masked indie lyrics, match-cut cinema mashups, culture-hook product montages, gaming/SMP lore trailers, and editorial-serif anime AMVs). Built to work with **any programmatic animation backend** an agent can run, not just Remotion.
+Distilled from 28 hand-picked reference works spanning UI morph and aurora/lavender SaaS tours, brand-flip commercials (including mixed-media editorial and long-form dark-to-light ecosystem films), ultra-restrained keynote promos, 60fps kinetic lyric/AMV and tactile scrapbook-spatial edits, continuous 3D OS camera worlds, event stage LED bumpers (including cultural watercolor lineup decks and `2:1` palindrome batik curtains), procedural design-system films, and real-footage hybrid edits (roto-masked indie lyrics, match-cut cinema mashups, culture-hook product montages, gaming/SMP lore trailers, and editorial-serif anime AMVs). Built to work with **any programmatic animation backend** an agent can run, not just Remotion.
 
 ---
 
@@ -46,8 +46,8 @@ cp -R ./agent-skills/skills/motion-craft ~/.gemini/config/skills/
 | `references/audio-sync-profiles.md` | 4 audio profiles, BPM/onset lock, `LFE+LFE2` AAC decode fix, two-pass EBU R128 `loudnorm` |
 | `assets/motion-spec.template.json` | Universal engine-agnostic storyboard, beat-grid, transition, and palette contract |
 | `assets/easing-tokens.json` | Cross-engine easing curves, spring presets, aspect ratios, safe zones, and hold constants |
-| `assets/sfx-kit.example.json` | Pre-populated 16-slot CC0 SFX kit manifest mapped to `assets/audio/` |
-| `assets/audio/` | 20 bundled CC0 1.0 starter WAVs (`48 kHz` 16-bit PCM, `1.42 MB`, see `CREDITS.md`) |
+| `assets/sfx-kit.example.json` | Pre-populated 112-slot CC0 SFX manifest (`sync_at_sec`, `fits_seconds`, `avoid_for`, dry/near-field mixing rules) mapped to `assets/audio/` |
+| `assets/audio/` | 112 bundled CC0 1.0 SFX (`97` `wyzowl/sfx-kit` 48 kHz WAVs + `15` `soundza/soundkit` MP3s, `10.09 MB`, see `CREDITS.md`) |
 | `scripts/analyze_motion_ref.py` | Reference & render QA CLI (FFprobe, OpenCV, SciPy, Pillow, FFmpeg) |
 
 ---

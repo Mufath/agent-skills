@@ -1,31 +1,3119 @@
 {
-  "schema_version": "1.1",
-  "note": "Pre-populated with the bundled 20-file CC0 1.0 starter kit in ./audio/ (48 kHz 16-bit PCM mono WAV, 1.42 MB total). Override any file path locally with your own Sonniss/Freesound/Mixkit/Pixabay recordings outside public repos.",
-  "recommended_external_sources": [
-    "https://sonniss.com/gameaudio-gdc (royalty-free for video production; no AI training or standalone redistribution)",
-    "https://freesound.org (filter: CC0)",
-    "https://mixkit.co/free-sound-effects/",
-    "https://pixabay.com/sound-effects/",
-    "https://99sounds.org/",
-    "https://kenney.nl (CC0 1.0)"
+  "schema_version": "2.1",
+  "note": "112 curated CC0 1.0 motion-graphics SFX: 97 unprocessed 48 kHz 16-bit PCM WAVs from wyzowl/sfx-kit + 15 specialty stereo MP3s from soundza/soundkit (bamboo fan, silk cloth, vintage camera flash, cinematic strings/film risers, sub drops, breath sweeps). Align each sound by sync_at_sec. Keep spot UI SFX dry and near-field (0% reverb); never stack impact thuds on top of UI pops.",
+  "external_libraries": [
+    "https://github.com/wyzowl/sfx-kit (CC0 1.0: full 320 motion/UI WAVs + sounds.json sync data)",
+    "https://github.com/soundza/soundkit (CC0 1.0 audio / MIT code: 225 video SFX + 25 music beds)",
+    "https://github.com/romainsimon/uisfx (CC0 1.0 audio / MIT code: 936 semantic UI sounds across 12 packs)",
+    "https://sonniss.com/gameaudio-gdc (royalty-free for video production; keep raw files outside public repos)",
+    "https://mixkit.co/free-sound-effects/ (video production use; keep raw files outside public repos)",
+    "https://pixabay.com/sound-effects/ (video production use; keep raw files outside public repos)"
   ],
   "base_dir": "./audio",
+  "mixing_rules": {
+    "never_stack_same_role": "Never layer an impact/stamp thud on top of a pop on the same micro-UI entrance. Use 1 hero SFX per beat.",
+    "align_by_sync_point": "start_sec = visual_peak_sec - sync_at_sec (risers & reverse whooshes end on the cut; whooshes peak on max velocity).",
+    "add_bed_and_space": "Pair SFX with real BGM or a subtle warm bed (-24 to -30 dBFS) for continuity, but keep clicks/pops/keystrokes dry and near-field (0% reverb, zero slapback echoes). Use <= 4% tail only on chimes/stings if needed.",
+    "vary_repeated_cues": "Shift playback rate (0.95-1.05x) and subtle stereo pan (-0.25..+0.25) across repeated pops, clicks, and typing strokes."
+  },
   "slots": {
-    "whoosh_velvet_1": { "file": "whoosh_velvet_1.wav", "use": "Soft low-passed scene glide / UI morph (hi: 0.13%)", "archetypes": ["A", "C", "E"] },
-    "whoosh_velvet_2": { "file": "whoosh_velvet_2.wav", "use": "Softer airy transition swell (hi: 0.15%)", "archetypes": ["A", "E", "F2"] },
-    "whip_tight": { "file": "whip_tight.wav", "use": "Short directional whip pan / film advance (0.36s)", "archetypes": ["B", "D1", "D2", "E"] },
-    "ui_click_soft": { "file": "ui_click_soft.wav", "use": "Clean subtle tap/button press (0.10s)", "archetypes": ["A", "B", "E"] },
-    "ui_click_crisp": { "file": "ui_click_crisp.wav", "use": "Snappy modal switch / toggle", "archetypes": ["B2", "D2"] },
-    "key_tick_set": { "files": ["key_tick_1.wav", "key_tick_2.wav", "key_tick_3.wav"], "use": "3 varied real mechanical keystroke recordings", "archetypes": ["A2", "B2", "E", "D5"] },
-    "pop_organic": { "files": ["pop_organic.wav", "pop_plop_airy.wav"], "use": "Warm organic chip/sticker entrance pops", "archetypes": ["B", "D2", "D4"] },
-    "notif_ding": { "files": ["notif_ding.wav", "notif_confirm.wav"], "use": "Subtle glass ding and confirm chimes (hi <= 0.01%)", "archetypes": ["B", "E"] },
-    "sub_drop_warm": { "file": "sub_drop_warm.wav", "use": "Controlled low-end beat/logo reveal thump (low: 100%)", "archetypes": ["B", "D", "F1", "G", "H4"] },
-    "riser_short": { "file": "riser_short.wav", "use": "1.1s natural reversed-gong tension swell into pre-drop vacuum", "archetypes": ["B", "D", "F1", "H4"] },
-    "shutter_35mm": { "file": "shutter_mech_proxy.wav", "use": "Mechanical click proxy (swap locally with real 35mm SLR shutter when available)", "archetypes": ["D1"] },
-    "paper_rustle": { "file": "paper_rustle.wav", "use": "Cardstock slide / page turn (1.14s)", "archetypes": ["D5", "E", "I"] },
-    "fan_snap_silk": { "file": "fan_riffle_paper.wav", "use": "Paper-fan riffle proxy (swap locally with real bamboo folding fan if desired)", "archetypes": ["F3"] },
-    "stamp_thump": { "file": "stamp_thump.wav", "use": "Tactile emblem/badge settle or collage stamp (hi: 0.00%)", "archetypes": ["B2", "F1", "I"] },
-    "chime_resolve": { "file": "chime_resolve.wav", "use": "Warm bell resonance tail for calm end cards", "archetypes": ["A", "C", "F2", "G"] },
-    "room_tone_bed": { "file": "room_tone_bed.wav", "use": "Subtle 6s analog room-tone bed to glue cuts (-38 dBFS RMS)", "archetypes": ["C", "D5", "F", "H1", "H5"] }
+    "appear_burst": {
+      "file": "appear-burst.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "appear-and-vanish",
+      "channels": 2,
+      "duration_sec": 1.005,
+      "sync_at_sec": 0.01,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -21,
+      "adapt_rate": [
+        0.85,
+        1.2
+      ],
+      "character": "pop and scatter",
+      "use": "Something bursting apart: a pop, a thump and pieces scattering.",
+      "avoid_for": [
+        "Things that simply slide or fade (a whoosh suits those)"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "G",
+        "I"
+      ]
+    },
+    "appear_dissolve": {
+      "file": "appear-dissolve.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "appear-and-vanish",
+      "channels": 2,
+      "duration_sec": 1.15,
+      "sync_at_sec": 0,
+      "sync_meets": "action-start",
+      "fits_seconds": [
+        0.78,
+        1.1
+      ],
+      "lufs": -25,
+      "adapt_rate": [
+        0.85,
+        1.2
+      ],
+      "character": "thinning particles",
+      "use": "Something dissolving into fine particles that drift away.",
+      "avoid_for": [
+        "Things that simply slide or fade (a whoosh suits those)"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "G",
+        "I"
+      ]
+    },
+    "appear_flip_quick": {
+      "file": "appear-flip-quick.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "appear-and-vanish",
+      "channels": 2,
+      "duration_sec": 0.178,
+      "sync_at_sec": 0.155,
+      "sync_meets": "arrival",
+      "fits_seconds": [
+        0.13,
+        0.18
+      ],
+      "lufs": -24,
+      "adapt_rate": [
+        0.85,
+        1.2
+      ],
+      "character": "quick flip",
+      "use": "A card flipping over quickly, landing with a light tap.",
+      "avoid_for": [
+        "Things that simply slide or fade (a whoosh suits those)"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "G",
+        "I"
+      ]
+    },
+    "appear_materialise": {
+      "file": "appear-materialise.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "appear-and-vanish",
+      "channels": 2,
+      "duration_sec": 1.209,
+      "sync_at_sec": 0.026,
+      "sync_meets": "action-start",
+      "fits_seconds": [
+        0.93,
+        1.32
+      ],
+      "lufs": -25,
+      "adapt_rate": [
+        0.85,
+        1.2
+      ],
+      "character": "gathering particles",
+      "use": "Something materialising: particles gathering in and settling.",
+      "avoid_for": [
+        "Things that simply slide or fade (a whoosh suits those)"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "G",
+        "I"
+      ]
+    },
+    "appear_poof": {
+      "file": "appear-poof.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "appear-and-vanish",
+      "channels": 2,
+      "duration_sec": 0.62,
+      "sync_at_sec": 0.026,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -23,
+      "adapt_rate": [
+        0.85,
+        1.2
+      ],
+      "character": "puff and glints",
+      "use": "A poof: something vanishing in a puff of smoke, a few glints as it clears.",
+      "avoid_for": [
+        "Things that simply slide or fade (a whoosh suits those)"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "G",
+        "I"
+      ]
+    },
+    "bass_808_short": {
+      "file": "bass-808-short.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "booms-and-bass",
+      "channels": 1,
+      "duration_sec": 0.683,
+      "sync_at_sec": 0.011,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -19,
+      "adapt_rate": [
+        1,
+        1
+      ],
+      "character": "808-style tuned bass kick on C",
+      "use": "A short, punchy 808-style bass: a tuned bass kick on C.",
+      "avoid_for": [
+        "On top of speech: its low end masks it",
+        "Small elements and UI"
+      ],
+      "archetypes": [
+        "B",
+        "D",
+        "F1",
+        "G",
+        "H3",
+        "H4"
+      ]
+    },
+    "bass_sub_drop_medium": {
+      "file": "bass-sub-drop-medium.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "booms-and-bass",
+      "channels": 1,
+      "duration_sec": 2.154,
+      "sync_at_sec": 0.021,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -21,
+      "adapt_rate": [
+        0.85,
+        1.2
+      ],
+      "character": "deep, falling tone",
+      "use": "A sub drop of about two seconds: deep and falling, felt more than heard.",
+      "avoid_for": [
+        "On top of speech: its low end masks it",
+        "Small elements and UI"
+      ],
+      "archetypes": [
+        "B",
+        "D",
+        "F1",
+        "G",
+        "H3",
+        "H4"
+      ]
+    },
+    "bass_sub_drop_short": {
+      "file": "bass-sub-drop-short.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "booms-and-bass",
+      "channels": 1,
+      "duration_sec": 1.175,
+      "sync_at_sec": 0.021,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -21,
+      "adapt_rate": [
+        0.85,
+        1.2
+      ],
+      "character": "deep, falling tone",
+      "use": "A short sub drop: a deep tone dropping away, about a second.",
+      "avoid_for": [
+        "On top of speech: its low end masks it",
+        "Small elements and UI"
+      ],
+      "archetypes": [
+        "B",
+        "D",
+        "F1",
+        "G",
+        "H3",
+        "H4"
+      ]
+    },
+    "cinematic_drum_big": {
+      "file": "cinematic-drum-big.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "cinematic-hits",
+      "channels": 2,
+      "duration_sec": 2.178,
+      "sync_at_sec": 0.011,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -20,
+      "adapt_rate": [
+        0.85,
+        1.15
+      ],
+      "character": "big, drum and boom",
+      "use": "A giant drum struck hard: the crack of the stick and a big, deep boom.",
+      "avoid_for": [
+        "On top of speech: the bass masks it",
+        "Calm, understated or friendly films",
+        "Small elements and UI"
+      ],
+      "archetypes": [
+        "B3",
+        "B4",
+        "D4",
+        "F1",
+        "F3",
+        "H3",
+        "H4"
+      ]
+    },
+    "cinematic_metal_big": {
+      "file": "cinematic-metal-big.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "cinematic-hits",
+      "channels": 2,
+      "duration_sec": 2.115,
+      "sync_at_sec": 0.03,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -20,
+      "adapt_rate": [
+        0.85,
+        1.15
+      ],
+      "character": "big, steel clang",
+      "use": "A big metal hit: a deep clang of steel ringing on.",
+      "avoid_for": [
+        "On top of speech: the bass masks it",
+        "Calm, understated or friendly films",
+        "Small elements and UI"
+      ],
+      "archetypes": [
+        "B3",
+        "B4",
+        "D4",
+        "F1",
+        "F3",
+        "H3",
+        "H4"
+      ]
+    },
+    "cinematic_slam_big": {
+      "file": "cinematic-slam-big.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "cinematic-hits",
+      "channels": 2,
+      "duration_sec": 2.225,
+      "sync_at_sec": 0.011,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -20,
+      "adapt_rate": [
+        0.85,
+        1.15
+      ],
+      "character": "big, wooden slam",
+      "use": "A big slam: a heavy wooden door crashing shut in a hall.",
+      "avoid_for": [
+        "On top of speech: the bass masks it",
+        "Calm, understated or friendly films",
+        "Small elements and UI"
+      ],
+      "archetypes": [
+        "B3",
+        "B4",
+        "D4",
+        "F1",
+        "F3",
+        "H3",
+        "H4"
+      ]
+    },
+    "click_button_medium": {
+      "file": "click-button-medium.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "interface",
+      "channels": 1,
+      "duration_sec": 0.017,
+      "sync_at_sec": 0.009,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -27,
+      "adapt_rate": [
+        0.9,
+        1.15
+      ],
+      "character": "crisp, plastic click",
+      "use": "A clean, crisp button click.",
+      "avoid_for": [
+        "Very quiet, delicate moments (use soft)"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ]
+    },
+    "click_button_soft": {
+      "file": "click-button-soft.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "interface",
+      "channels": 1,
+      "duration_sec": 0.016,
+      "sync_at_sec": 0.009,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -29,
+      "adapt_rate": [
+        0.9,
+        1.15
+      ],
+      "character": "crisp, plastic click",
+      "use": "A gentle, soft press of a small button.",
+      "avoid_for": [
+        "Moments that need to be noticed over music"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ]
+    },
+    "click_hover_soft": {
+      "file": "click-hover-soft.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "interface",
+      "channels": 1,
+      "duration_sec": 0.014,
+      "sync_at_sec": 0.007,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -32,
+      "adapt_rate": [
+        0.9,
+        1.15
+      ],
+      "character": "crisp, hover tick",
+      "use": "The faintest tick: a cursor gliding over something.",
+      "avoid_for": [
+        "Moments that need to be noticed over music",
+        "Clicks and presses (use button, tap or mouse)"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ]
+    },
+    "click_mouse_soft": {
+      "file": "click-mouse-soft.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "interface",
+      "channels": 1,
+      "duration_sec": 0.099,
+      "sync_at_sec": 0.009,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -29,
+      "adapt_rate": [
+        0.9,
+        1.15
+      ],
+      "character": "soft, mouse button",
+      "use": "A quiet mouse click, down and up.",
+      "avoid_for": [
+        "Moments that need to be noticed over music",
+        "Touchscreen taps (use tap)"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ]
+    },
+    "click_tap_soft": {
+      "file": "click-tap-soft.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "interface",
+      "channels": 1,
+      "duration_sec": 0.016,
+      "sync_at_sec": 0.009,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -29,
+      "adapt_rate": [
+        0.9,
+        1.15
+      ],
+      "character": "soft, glass tap",
+      "use": "A soft fingertip tap on glass.",
+      "avoid_for": [
+        "Moments that need to be noticed over music",
+        "Mouse clicks (use mouse)"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ]
+    },
+    "click_toggle_on_medium": {
+      "file": "click-toggle-on-medium.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "interface",
+      "channels": 1,
+      "duration_sec": 0.034,
+      "sync_at_sec": 0.025,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -27,
+      "adapt_rate": [
+        0.9,
+        1.15
+      ],
+      "character": "crisp, switch on",
+      "use": "A switch flipping on: tick, then a bright snap above it.",
+      "avoid_for": [
+        "Very quiet, delicate moments (use soft)"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ]
+    },
+    "data_bar_grow": {
+      "file": "data-bar-grow.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "data",
+      "channels": 1,
+      "duration_sec": 0.35,
+      "sync_at_sec": 0.328,
+      "sync_meets": "arrival",
+      "fits_seconds": [
+        0.27,
+        0.38
+      ],
+      "lufs": -23,
+      "adapt_rate": [
+        0.85,
+        1.2
+      ],
+      "character": "swish and tick",
+      "use": "A quick upward swish that lands on a tick: a bar growing to its value.",
+      "avoid_for": [
+        "Things that aren't data (use whooshes, pops or shimmers)"
+      ],
+      "archetypes": [
+        "B4",
+        "C",
+        "E",
+        "G"
+      ]
+    },
+    "data_chart_reveal": {
+      "file": "data-chart-reveal.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "data",
+      "channels": 1,
+      "duration_sec": 0.833,
+      "sync_at_sec": 0.007,
+      "sync_meets": "action-start",
+      "fits_seconds": [
+        0.64,
+        0.9
+      ],
+      "lufs": -23,
+      "adapt_rate": [
+        0.85,
+        1.2
+      ],
+      "character": "swell and glints",
+      "use": "A soft swell with a few glints: a chart appearing.",
+      "avoid_for": [
+        "Things that aren't data (use whooshes, pops or shimmers)"
+      ],
+      "archetypes": [
+        "B4",
+        "C",
+        "E",
+        "G"
+      ]
+    },
+    "data_countup_short": {
+      "file": "data-countup-short.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "data",
+      "channels": 1,
+      "duration_sec": 0.621,
+      "sync_at_sec": 0,
+      "sync_meets": "action-start",
+      "fits_seconds": [
+        0.51,
+        0.72
+      ],
+      "lufs": -25,
+      "adapt_rate": [
+        0.85,
+        1.2
+      ],
+      "character": "ticking run",
+      "use": "A short count-up: ticks that speed up and settle, about 0.6 seconds.",
+      "avoid_for": [
+        "Counts much longer than the run: use the next length or a count tick per step"
+      ],
+      "archetypes": [
+        "B4",
+        "C",
+        "E",
+        "G"
+      ]
+    },
+    "digital_glitch_clear": {
+      "file": "digital-glitch-clear.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "digital",
+      "channels": 1,
+      "duration_sec": 0.24,
+      "sync_at_sec": 0.018,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -22,
+      "adapt_rate": [
+        0.9,
+        1.15
+      ],
+      "character": "clear, clean digital",
+      "use": "A crisp little glitch, stepping in pitch.",
+      "avoid_for": [
+        "Natural, physical subjects (use foley, impacts or whooshes)",
+        "Quiet, delicate scenes (use subtle)"
+      ],
+      "archetypes": [
+        "B4",
+        "D4",
+        "F1",
+        "G"
+      ]
+    },
+    "digital_glitch_subtle": {
+      "file": "digital-glitch-subtle.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "digital",
+      "channels": 1,
+      "duration_sec": 0.164,
+      "sync_at_sec": 0.02,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -26,
+      "adapt_rate": [
+        0.9,
+        1.15
+      ],
+      "character": "subtle, clean digital",
+      "use": "A gentle, clean stutter.",
+      "avoid_for": [
+        "Natural, physical subjects (use foley, impacts or whooshes)",
+        "Moments that must cut through music (use clear)"
+      ],
+      "archetypes": [
+        "B4",
+        "D4",
+        "F1",
+        "G"
+      ]
+    },
+    "digital_power_up": {
+      "file": "digital-power-up.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "digital",
+      "channels": 1,
+      "duration_sec": 1.131,
+      "sync_at_sec": 0,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -23,
+      "adapt_rate": [
+        0.85,
+        1.2
+      ],
+      "character": "rising hum and ping",
+      "use": "A device powering up: a click, its hum rising, a ping when it's ready.",
+      "avoid_for": [
+        "Calm, natural or friendly scenes"
+      ],
+      "archetypes": [
+        "B4",
+        "D4",
+        "F1",
+        "G"
+      ]
+    },
+    "digital_process_subtle": {
+      "file": "digital-process-subtle.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "digital",
+      "channels": 1,
+      "duration_sec": 1.119,
+      "sync_at_sec": 0.093,
+      "sync_meets": "action-start",
+      "fits_seconds": [
+        0.81,
+        1.03
+      ],
+      "lufs": -26,
+      "adapt_rate": [
+        0.9,
+        1.15
+      ],
+      "character": "subtle, clean digital",
+      "use": "Quiet processing: a soft run of tiny pips.",
+      "avoid_for": [
+        "Natural, physical subjects (use foley, impacts or whooshes)",
+        "Moments that must cut through music (use clear)"
+      ],
+      "archetypes": [
+        "B4",
+        "D4",
+        "F1",
+        "G"
+      ]
+    },
+    "digital_scan_clear": {
+      "file": "digital-scan-clear.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "digital",
+      "channels": 1,
+      "duration_sec": 0.837,
+      "sync_at_sec": 0,
+      "sync_meets": "action-start",
+      "fits_seconds": [
+        0.7,
+        0.9
+      ],
+      "lufs": -22,
+      "adapt_rate": [
+        0.9,
+        1.15
+      ],
+      "character": "clear, clean digital",
+      "use": "A clean scan: a defined tone gliding up, pulsing.",
+      "avoid_for": [
+        "Natural, physical subjects (use foley, impacts or whooshes)",
+        "Quiet, delicate scenes (use subtle)"
+      ],
+      "archetypes": [
+        "B4",
+        "D4",
+        "F1",
+        "G"
+      ]
+    },
+    "faller_1s_soft": {
+      "file": "faller-1s-soft.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "risers-and-fallers",
+      "channels": 2,
+      "duration_sec": 0.862,
+      "sync_at_sec": 0.01,
+      "sync_meets": "release",
+      "fits_seconds": [
+        0.74,
+        0.9
+      ],
+      "lufs": -24,
+      "adapt_rate": [
+        0.9,
+        1.1
+      ],
+      "character": "soft, airy fall",
+      "use": "A 1-second soft, airy fall from its peak, descending and settling.",
+      "avoid_for": [
+        "Arrivals (use a rise or an impact)",
+        "Big, energetic moments (use strong)"
+      ],
+      "archetypes": [
+        "B",
+        "C",
+        "D",
+        "F",
+        "G",
+        "H"
+      ]
+    },
+    "foley_card_slide": {
+      "file": "foley-card-slide.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "foley",
+      "channels": 1,
+      "duration_sec": 0.362,
+      "sync_at_sec": 0,
+      "sync_meets": "action-start",
+      "fits_seconds": [
+        0.3,
+        0.38
+      ],
+      "lufs": -25,
+      "adapt_rate": [
+        0.9,
+        1.12
+      ],
+      "character": "card, slide",
+      "use": "A card slid across a table: a smooth little zip.",
+      "avoid_for": [
+        "Single taps (use touch)"
+      ],
+      "archetypes": [
+        "A",
+        "C",
+        "D5",
+        "F3",
+        "H2",
+        "I"
+      ]
+    },
+    "foley_fabric_slide": {
+      "file": "foley-fabric-slide.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "foley",
+      "channels": 1,
+      "duration_sec": 0.44,
+      "sync_at_sec": 0.006,
+      "sync_meets": "action-start",
+      "fits_seconds": [
+        0.35,
+        0.44
+      ],
+      "lufs": -25,
+      "adapt_rate": [
+        0.9,
+        1.12
+      ],
+      "character": "fabric, slide",
+      "use": "A cloth swish, soft and airy.",
+      "avoid_for": [
+        "Single taps (use touch)"
+      ],
+      "archetypes": [
+        "A",
+        "C",
+        "D5",
+        "F3",
+        "H2",
+        "I"
+      ]
+    },
+    "foley_fabric_touch": {
+      "file": "foley-fabric-touch.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "foley",
+      "channels": 1,
+      "duration_sec": 0.265,
+      "sync_at_sec": 0.022,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -24,
+      "adapt_rate": [
+        0.9,
+        1.12
+      ],
+      "character": "fabric, touch",
+      "use": "A soft pat and rustle of fabric.",
+      "avoid_for": [
+        "Long movements (use slide)"
+      ],
+      "archetypes": [
+        "A",
+        "C",
+        "D5",
+        "F3",
+        "H2",
+        "I"
+      ]
+    },
+    "foley_glass_touch": {
+      "file": "foley-glass-touch.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "foley",
+      "channels": 1,
+      "duration_sec": 0.47,
+      "sync_at_sec": 0.011,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -24,
+      "adapt_rate": [
+        0.9,
+        1.12
+      ],
+      "character": "glass, touch",
+      "use": "A glass clink that rings out.",
+      "avoid_for": [
+        "Long movements (use slide)",
+        "Rapid repeats: it rings"
+      ],
+      "archetypes": [
+        "A",
+        "C",
+        "D5",
+        "F3",
+        "H2",
+        "I"
+      ]
+    },
+    "foley_paper_slide": {
+      "file": "foley-paper-slide.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "foley",
+      "channels": 1,
+      "duration_sec": 0.492,
+      "sync_at_sec": 0.006,
+      "sync_meets": "action-start",
+      "fits_seconds": [
+        0.4,
+        0.5
+      ],
+      "lufs": -25,
+      "adapt_rate": [
+        0.9,
+        1.12
+      ],
+      "character": "paper, slide",
+      "use": "Paper sliding across a desk: a soft, dry hiss.",
+      "avoid_for": [
+        "Single taps (use touch)"
+      ],
+      "archetypes": [
+        "A",
+        "C",
+        "D5",
+        "F3",
+        "H2",
+        "I"
+      ]
+    },
+    "impact_deep_soft": {
+      "file": "impact-deep-soft.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "impacts",
+      "channels": 1,
+      "duration_sec": 1.276,
+      "sync_at_sec": 0.045,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -19,
+      "adapt_rate": [
+        0.92,
+        1.1
+      ],
+      "character": "deep, muffled",
+      "use": "A deep, bass-heavy thud: something big landing on something soft.",
+      "avoid_for": [
+        "On top of speech: the bass masks it",
+        "Small elements",
+        "Moments that need a crisp edge"
+      ],
+      "archetypes": [
+        "B",
+        "C",
+        "D",
+        "F",
+        "H",
+        "I"
+      ]
+    },
+    "impact_light_firm": {
+      "file": "impact-light-firm.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "impacts",
+      "channels": 1,
+      "duration_sec": 0.099,
+      "sync_at_sec": 0.011,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -25,
+      "adapt_rate": [
+        0.92,
+        1.1
+      ],
+      "character": "deep, woody",
+      "use": "A light wooden tap: a small object set down on a table.",
+      "avoid_for": [
+        "Big, heavy moves"
+      ],
+      "archetypes": [
+        "B",
+        "C",
+        "D",
+        "F",
+        "H",
+        "I"
+      ]
+    },
+    "impact_light_soft": {
+      "file": "impact-light-soft.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "impacts",
+      "channels": 1,
+      "duration_sec": 0.166,
+      "sync_at_sec": 0.012,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -25,
+      "adapt_rate": [
+        0.92,
+        1.1
+      ],
+      "character": "deep, muffled",
+      "use": "A light, muffled landing: something small dropping onto a cushion.",
+      "avoid_for": [
+        "Big, heavy moves",
+        "Moments that need a crisp edge"
+      ],
+      "archetypes": [
+        "B",
+        "C",
+        "D",
+        "F",
+        "H",
+        "I"
+      ]
+    },
+    "impact_medium_firm": {
+      "file": "impact-medium-firm.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "impacts",
+      "channels": 1,
+      "duration_sec": 0.175,
+      "sync_at_sec": 0.012,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -22,
+      "adapt_rate": [
+        0.92,
+        1.1
+      ],
+      "character": "deep, woody",
+      "use": "A solid knock: a medium-sized object landing on wood.",
+      "avoid_for": [
+        "Tiny details"
+      ],
+      "archetypes": [
+        "B",
+        "C",
+        "D",
+        "F",
+        "H",
+        "I"
+      ]
+    },
+    "keyboard_letter_medium": {
+      "file": "keyboard-letter-medium.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "keyboard",
+      "channels": 1,
+      "duration_sec": 0.083,
+      "sync_at_sec": 0.009,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -27.5,
+      "adapt_rate": [
+        0.92,
+        1.08
+      ],
+      "character": "medium, low-profile key",
+      "use": "A natural keypress: the key going down and coming back up.",
+      "avoid_for": [
+        "Long runs of typing (use a typing run)"
+      ],
+      "archetypes": [
+        "A",
+        "B2",
+        "B4",
+        "C",
+        "D5",
+        "E"
+      ]
+    },
+    "keyboard_letter_soft": {
+      "file": "keyboard-letter-soft.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "keyboard",
+      "channels": 1,
+      "duration_sec": 0.089,
+      "sync_at_sec": 0.009,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -30,
+      "adapt_rate": [
+        0.92,
+        1.08
+      ],
+      "character": "soft, low-profile key",
+      "use": "A soft keypress and its quiet release.",
+      "avoid_for": [
+        "Long runs of typing (use a typing run)"
+      ],
+      "archetypes": [
+        "A",
+        "B2",
+        "B4",
+        "C",
+        "D5",
+        "E"
+      ]
+    },
+    "keyboard_return_firm": {
+      "file": "keyboard-return-firm.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "keyboard",
+      "channels": 1,
+      "duration_sec": 0.09,
+      "sync_at_sec": 0.009,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -25,
+      "adapt_rate": [
+        0.92,
+        1.08
+      ],
+      "character": "firm, low-profile key",
+      "use": "A firm, decisive Return: send, submit, done.",
+      "avoid_for": [
+        "Long runs of typing (use a typing run)",
+        "Quiet, delicate scenes"
+      ],
+      "archetypes": [
+        "A",
+        "B2",
+        "B4",
+        "C",
+        "D5",
+        "E"
+      ]
+    },
+    "keyboard_space_soft": {
+      "file": "keyboard-space-soft.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "keyboard",
+      "channels": 1,
+      "duration_sec": 0.116,
+      "sync_at_sec": 0.009,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -30,
+      "adapt_rate": [
+        0.92,
+        1.08
+      ],
+      "character": "soft, low-profile key",
+      "use": "A soft space bar press, a little lower and wider than a key.",
+      "avoid_for": [
+        "Long runs of typing (use a typing run)"
+      ],
+      "archetypes": [
+        "A",
+        "B2",
+        "B4",
+        "C",
+        "D5",
+        "E"
+      ]
+    },
+    "mechanical_lock_light": {
+      "file": "mechanical-lock-light.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "mechanical",
+      "channels": 1,
+      "duration_sec": 0.293,
+      "sync_at_sec": 0.21,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -25,
+      "adapt_rate": [
+        0.9,
+        1.12
+      ],
+      "character": "light, pins and bolt",
+      "use": "A small lock turning: pin clicks and a light bolt.",
+      "avoid_for": [
+        "Big, heavy objects (use heavy)"
+      ],
+      "archetypes": [
+        "D1",
+        "H1",
+        "H5"
+      ]
+    },
+    "mechanical_ratchet_light": {
+      "file": "mechanical-ratchet-light.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "mechanical",
+      "channels": 1,
+      "duration_sec": 0.398,
+      "sync_at_sec": 0,
+      "sync_meets": "action-start",
+      "fits_seconds": [
+        0.35,
+        0.43
+      ],
+      "lufs": -25,
+      "adapt_rate": [
+        0.9,
+        1.12
+      ],
+      "character": "light, clicks",
+      "use": "A small dial or ratchet turning, quick clicks.",
+      "avoid_for": [
+        "Big, heavy objects (use heavy)"
+      ],
+      "archetypes": [
+        "D1",
+        "H1",
+        "H5"
+      ]
+    },
+    "mechanical_shutter_heavy": {
+      "file": "mechanical-shutter-heavy.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "mechanical",
+      "channels": 1,
+      "duration_sec": 0.184,
+      "sync_at_sec": 0.01,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -22.5,
+      "adapt_rate": [
+        0.9,
+        1.12
+      ],
+      "character": "heavy, ka-chik",
+      "use": "A camera's mirror and shutter: a fuller, slower ka-chunk.",
+      "avoid_for": [
+        "Small, delicate UI (use light)"
+      ],
+      "archetypes": [
+        "D1",
+        "H1",
+        "H5"
+      ]
+    },
+    "mechanical_shutter_light": {
+      "file": "mechanical-shutter-light.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "mechanical",
+      "channels": 1,
+      "duration_sec": 0.11,
+      "sync_at_sec": 0.01,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -25,
+      "adapt_rate": [
+        0.9,
+        1.12
+      ],
+      "character": "light, ka-chik",
+      "use": "A compact camera shutter: a quick ka-chik.",
+      "avoid_for": [
+        "Big, heavy objects (use heavy)"
+      ],
+      "archetypes": [
+        "D1",
+        "H1",
+        "H5"
+      ]
+    },
+    "move_bounce": {
+      "file": "move-bounce.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "bounce-spin-zoom",
+      "channels": 2,
+      "duration_sec": 0.926,
+      "sync_at_sec": 0.011,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -24,
+      "adapt_rate": [
+        0.85,
+        1.2
+      ],
+      "character": "rubbery bonks",
+      "use": "A rubber ball bouncing to rest: bonk, bonk, bonk-bonk-bonk.",
+      "avoid_for": [
+        "Serious or corporate scenes"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "D2",
+        "E",
+        "G"
+      ]
+    },
+    "move_spring": {
+      "file": "move-spring.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "bounce-spin-zoom",
+      "channels": 2,
+      "duration_sec": 0.899,
+      "sync_at_sec": 0,
+      "sync_meets": "action-start",
+      "fits_seconds": [
+        0.36,
+        0.51
+      ],
+      "lufs": -24,
+      "adapt_rate": [
+        0.85,
+        1.2
+      ],
+      "character": "wobbling twang",
+      "use": "A coiled spring flicked: a wobbling boing.",
+      "avoid_for": [
+        "Serious or corporate scenes"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "D2",
+        "E",
+        "G"
+      ]
+    },
+    "move_zoom_in": {
+      "file": "move-zoom-in.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "bounce-spin-zoom",
+      "channels": 2,
+      "duration_sec": 0.566,
+      "sync_at_sec": 0.489,
+      "sync_meets": "arrival",
+      "fits_seconds": [
+        0.38,
+        0.54
+      ],
+      "lufs": -22,
+      "adapt_rate": [
+        0.85,
+        1.2
+      ],
+      "character": "rising rush",
+      "use": "Zooming in: air rushing nearer and rising to the moment it arrives.",
+      "avoid_for": [
+        "Small, subtle moves (use a soft whoosh)"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "D2",
+        "E",
+        "G"
+      ]
+    },
+    "move_zoom_out": {
+      "file": "move-zoom-out.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "bounce-spin-zoom",
+      "channels": 2,
+      "duration_sec": 0.547,
+      "sync_at_sec": 0,
+      "sync_meets": "action-start",
+      "fits_seconds": [
+        0.34,
+        0.48
+      ],
+      "lufs": -22,
+      "adapt_rate": [
+        0.85,
+        1.2
+      ],
+      "character": "falling rush",
+      "use": "Zooming out: air falling away as it recedes.",
+      "avoid_for": [
+        "Small, subtle moves (use a soft whoosh)"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "D2",
+        "E",
+        "G"
+      ]
+    },
+    "notification_alert_soft": {
+      "file": "notification-alert-soft.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "notifications",
+      "channels": 1,
+      "duration_sec": 0.458,
+      "sync_at_sec": 0,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -24,
+      "adapt_rate": [
+        1,
+        1
+      ],
+      "character": "warm marimba, A5 \u2192 A5",
+      "use": "A warm double note: something needs a look.",
+      "avoid_for": [
+        "Calm, reassuring moments",
+        "Moments that must cut through loud music (use clear)"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ]
+    },
+    "notification_error_soft": {
+      "file": "notification-error-soft.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "notifications",
+      "channels": 1,
+      "duration_sec": 0.567,
+      "sync_at_sec": 0,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -24,
+      "adapt_rate": [
+        1,
+        1
+      ],
+      "character": "warm marimba, D5 \u2192 A4",
+      "use": "A soft, falling two-note marimba: something's not right, gently.",
+      "avoid_for": [
+        "Positive moments",
+        "Moments that must cut through loud music (use clear)"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ]
+    },
+    "notification_message_in_soft": {
+      "file": "notification-message-in-soft.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "notifications",
+      "channels": 1,
+      "duration_sec": 0.423,
+      "sync_at_sec": 0.046,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -24,
+      "adapt_rate": [
+        1,
+        1
+      ],
+      "character": "warm marimba, A5",
+      "use": "A little bubble and a warm note: a new message.",
+      "avoid_for": [
+        "Sending (use message out)",
+        "Moments that must cut through loud music (use clear)"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ]
+    },
+    "notification_success_chime": {
+      "file": "notification-success-chime.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "notifications",
+      "channels": 1,
+      "duration_sec": 0.963,
+      "sync_at_sec": 0,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -22.5,
+      "adapt_rate": [
+        1,
+        1
+      ],
+      "character": "success, chime",
+      "use": "Two bells rising a fifth: a clear, bright success.",
+      "avoid_for": [
+        "Errors and warnings"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ]
+    },
+    "notification_success_soft": {
+      "file": "notification-success-soft.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "notifications",
+      "channels": 1,
+      "duration_sec": 0.53,
+      "sync_at_sec": 0,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -24,
+      "adapt_rate": [
+        1,
+        1
+      ],
+      "character": "warm marimba, C5 \u2192 E5 \u2192 G5",
+      "use": "A warm, rising three-note marimba arpeggio: done.",
+      "avoid_for": [
+        "Errors or warnings",
+        "Moments that must cut through loud music (use clear)"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ]
+    },
+    "pop_medium_in": {
+      "file": "pop-medium-in.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "pops",
+      "channels": 1,
+      "duration_sec": 0.06,
+      "sync_at_sec": 0.011,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -22.5,
+      "adapt_rate": [
+        0.85,
+        1.25
+      ],
+      "character": "round, lip pop",
+      "use": "A round, friendly pop that lifts into place.",
+      "avoid_for": [
+        "Things leaving the screen (use pop out)"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "D2",
+        "D4",
+        "E"
+      ]
+    },
+    "pop_small_in": {
+      "file": "pop-small-in.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "pops",
+      "channels": 1,
+      "duration_sec": 0.04,
+      "sync_at_sec": 0.01,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -25,
+      "adapt_rate": [
+        0.85,
+        1.25
+      ],
+      "character": "round, lip pop",
+      "use": "A tiny, bright pop that lifts as it appears.",
+      "avoid_for": [
+        "Things leaving the screen (use pop out)",
+        "Big shapes"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "D2",
+        "D4",
+        "E"
+      ]
+    },
+    "pop_small_out": {
+      "file": "pop-small-out.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "pops",
+      "channels": 1,
+      "duration_sec": 0.051,
+      "sync_at_sec": 0.011,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -25,
+      "adapt_rate": [
+        0.85,
+        1.25
+      ],
+      "character": "round, lip pop",
+      "use": "A tiny, soft pop that drops away.",
+      "avoid_for": [
+        "Things arriving (use pop in)",
+        "Big shapes"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "D2",
+        "D4",
+        "E"
+      ]
+    },
+    "props_page_turn": {
+      "file": "props-page-turn.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "everyday-props",
+      "channels": 1,
+      "duration_sec": 0.54,
+      "sync_at_sec": 0,
+      "sync_meets": "action-start",
+      "fits_seconds": [
+        0.42,
+        0.57
+      ],
+      "lufs": -26,
+      "adapt_rate": [
+        0.85,
+        1.15
+      ],
+      "character": "paper turning",
+      "use": "A page turning: lifted at the corner, swung over and falling flat.",
+      "avoid_for": [
+        "Abstract ideas better shown with a UI or motion sound"
+      ],
+      "archetypes": [
+        "B1",
+        "C",
+        "D5",
+        "H2",
+        "I"
+      ]
+    },
+    "props_splash": {
+      "file": "props-splash.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "everyday-props",
+      "channels": 1,
+      "duration_sec": 0.673,
+      "sync_at_sec": 0.013,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -23,
+      "adapt_rate": [
+        0.85,
+        1.15
+      ],
+      "character": "plop and spray",
+      "use": "Something dropping into water: a plop, a splash and drops falling back.",
+      "avoid_for": [
+        "Abstract ideas better shown with a UI or motion sound"
+      ],
+      "archetypes": [
+        "B1",
+        "C",
+        "D5",
+        "H2",
+        "I"
+      ]
+    },
+    "reverse_whoosh_medium_soft": {
+      "file": "reverse-whoosh-medium-soft.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "reverse-whooshes",
+      "channels": 2,
+      "duration_sec": 0.861,
+      "sync_at_sec": 0.679,
+      "sync_meets": "arrival",
+      "fits_seconds": [
+        0.52,
+        0.71
+      ],
+      "lufs": -24,
+      "adapt_rate": [
+        0.85,
+        1.15
+      ],
+      "character": "soft, airy pull to a stop",
+      "use": "A soft reverse whoosh: air drawn in, building to a sudden stop.",
+      "avoid_for": [
+        "Moments that should land softly (it stops dead)",
+        "Big, energetic moments (use strong)"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "F",
+        "H"
+      ]
+    },
+    "reverse_whoosh_short_soft": {
+      "file": "reverse-whoosh-short-soft.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "reverse-whooshes",
+      "channels": 2,
+      "duration_sec": 0.509,
+      "sync_at_sec": 0.336,
+      "sync_meets": "arrival",
+      "fits_seconds": [
+        0.25,
+        0.34
+      ],
+      "lufs": -24,
+      "adapt_rate": [
+        0.85,
+        1.15
+      ],
+      "character": "soft, airy pull to a stop",
+      "use": "A short soft reverse whoosh: air drawn in, building to a sudden stop.",
+      "avoid_for": [
+        "Moments that should land softly (it stops dead)",
+        "Big, energetic moments (use strong)"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "F",
+        "H"
+      ]
+    },
+    "reverse_whoosh_short_strong": {
+      "file": "reverse-whoosh-short-strong.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "reverse-whooshes",
+      "channels": 2,
+      "duration_sec": 0.499,
+      "sync_at_sec": 0.34,
+      "sync_meets": "arrival",
+      "fits_seconds": [
+        0.26,
+        0.36
+      ],
+      "lufs": -20,
+      "adapt_rate": [
+        0.85,
+        1.15
+      ],
+      "character": "bright, full pull to a stop",
+      "use": "A short strong, bright reverse whoosh: air drawn in, building to a sudden stop.",
+      "avoid_for": [
+        "Moments that should land softly (it stops dead)",
+        "Calm, understated films"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "F",
+        "H"
+      ]
+    },
+    "riser_1s_soft": {
+      "file": "riser-1s-soft.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "risers-and-fallers",
+      "channels": 2,
+      "duration_sec": 1.19,
+      "sync_at_sec": 0.982,
+      "sync_meets": "arrival",
+      "fits_seconds": [
+        0.82,
+        1
+      ],
+      "lufs": -24,
+      "adapt_rate": [
+        0.9,
+        1.1
+      ],
+      "character": "soft, airy rise",
+      "use": "A 1-second soft, airy rise that builds to its peak at the end.",
+      "avoid_for": [
+        "Reveals that land before the rise ends: the peak is at its end",
+        "Big, energetic moments (use strong)"
+      ],
+      "archetypes": [
+        "B",
+        "C",
+        "D",
+        "F",
+        "G",
+        "H"
+      ]
+    },
+    "riser_2s_soft": {
+      "file": "riser-2s-soft.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "risers-and-fallers",
+      "channels": 2,
+      "duration_sec": 2.189,
+      "sync_at_sec": 1.994,
+      "sync_meets": "arrival",
+      "fits_seconds": [
+        1.68,
+        2.06
+      ],
+      "lufs": -24,
+      "adapt_rate": [
+        0.9,
+        1.1
+      ],
+      "character": "soft, airy rise",
+      "use": "A 2-second soft, airy rise that builds to its peak at the end.",
+      "avoid_for": [
+        "Reveals that land before the rise ends: the peak is at its end",
+        "Big, energetic moments (use strong)"
+      ],
+      "archetypes": [
+        "B",
+        "C",
+        "D",
+        "F",
+        "G",
+        "H"
+      ]
+    },
+    "riser_2s_strong": {
+      "file": "riser-2s-strong.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "risers-and-fallers",
+      "channels": 2,
+      "duration_sec": 2.195,
+      "sync_at_sec": 1.978,
+      "sync_meets": "arrival",
+      "fits_seconds": [
+        1.65,
+        2.01
+      ],
+      "lufs": -20,
+      "adapt_rate": [
+        0.9,
+        1.1
+      ],
+      "character": "bright, full rise",
+      "use": "A 2-second strong, bright rise that builds to its peak at the end.",
+      "avoid_for": [
+        "Reveals that land before the rise ends: the peak is at its end",
+        "Calm, understated films"
+      ],
+      "archetypes": [
+        "B",
+        "C",
+        "D",
+        "F",
+        "G",
+        "H"
+      ]
+    },
+    "shimmer_long_soft": {
+      "file": "shimmer-long-soft.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "shimmers",
+      "channels": 2,
+      "duration_sec": 1.923,
+      "sync_at_sec": 0.01,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -25,
+      "adapt_rate": [
+        1,
+        1
+      ],
+      "character": "soft, glassy",
+      "use": "A long shimmer: a few soft, glassy glints that ring out gently.",
+      "avoid_for": [
+        "Negative or serious moments",
+        "Fast edits"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "F2",
+        "G"
+      ]
+    },
+    "shimmer_medium_soft": {
+      "file": "shimmer-medium-soft.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "shimmers",
+      "channels": 2,
+      "duration_sec": 1.13,
+      "sync_at_sec": 0.011,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -25,
+      "adapt_rate": [
+        1,
+        1
+      ],
+      "character": "soft, glassy",
+      "use": "A shimmer: a few soft, glassy glints that ring out gently.",
+      "avoid_for": [
+        "Negative or serious moments"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "F2",
+        "G"
+      ]
+    },
+    "shimmer_short_bright": {
+      "file": "shimmer-short-bright.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "shimmers",
+      "channels": 2,
+      "duration_sec": 0.511,
+      "sync_at_sec": 0.013,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -23.5,
+      "adapt_rate": [
+        1,
+        1
+      ],
+      "character": "bright, glassy",
+      "use": "A short shimmer: a bright cloud of glassy glints.",
+      "avoid_for": [
+        "Negative or serious moments"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "F2",
+        "G"
+      ]
+    },
+    "shimmer_short_soft": {
+      "file": "shimmer-short-soft.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "shimmers",
+      "channels": 2,
+      "duration_sec": 0.478,
+      "sync_at_sec": 0.012,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -25,
+      "adapt_rate": [
+        1,
+        1
+      ],
+      "character": "soft, glassy",
+      "use": "A short shimmer: a few soft, glassy glints that ring out gently.",
+      "avoid_for": [
+        "Negative or serious moments"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "F2",
+        "G"
+      ]
+    },
+    "sting_airy_short": {
+      "file": "sting-airy-short.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "logo-stings",
+      "channels": 2,
+      "duration_sec": 3.14,
+      "sync_at_sec": 0.148,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -24,
+      "adapt_rate": [
+        1,
+        1
+      ],
+      "character": "airy, bell and glass tones",
+      "use": "An airy sting: a breath into a soft bell over hanging glass tones.",
+      "avoid_for": [
+        "Mid-film transitions: a sting says 'ending' or 'brand moment'",
+        "On top of speech: time its hit to a pause in the voice"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "F2",
+        "G"
+      ]
+    },
+    "sting_bright_short": {
+      "file": "sting-bright-short.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "logo-stings",
+      "channels": 2,
+      "duration_sec": 1.53,
+      "sync_at_sec": 0.139,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -22,
+      "adapt_rate": [
+        1,
+        1
+      ],
+      "character": "bright, glass and bell",
+      "use": "A bright sting: glass glints into a bell chord, with a shimmer trailing off.",
+      "avoid_for": [
+        "Mid-film transitions: a sting says 'ending' or 'brand moment'",
+        "On top of speech: time its hit to a pause in the voice"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "F2",
+        "G"
+      ]
+    },
+    "sting_minimal_short": {
+      "file": "sting-minimal-short.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "logo-stings",
+      "channels": 2,
+      "duration_sec": 1.263,
+      "sync_at_sec": 0.1,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -24,
+      "adapt_rate": [
+        1,
+        1
+      ],
+      "character": "minimal, kalimba",
+      "use": "A minimal sting: two kalimba notes, rising.",
+      "avoid_for": [
+        "Mid-film transitions: a sting says 'ending' or 'brand moment'",
+        "On top of speech: time its hit to a pause in the voice"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "F2",
+        "G"
+      ]
+    },
+    "swipe_fast_soft": {
+      "file": "swipe-fast-soft.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "swipes",
+      "channels": 1,
+      "duration_sec": 0.206,
+      "sync_at_sec": 0,
+      "sync_meets": "action-start",
+      "fits_seconds": [
+        0.14,
+        0.19
+      ],
+      "lufs": -27,
+      "adapt_rate": [
+        0.85,
+        1.2
+      ],
+      "character": "soft, fingertip on glass",
+      "use": "A light, quick flick of a fingertip across a screen.",
+      "avoid_for": [
+        "Objects flying through the air (use a whoosh or swish)",
+        "Moments that need to cut through music (use firm)"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "E"
+      ]
+    },
+    "swipe_medium_firm": {
+      "file": "swipe-medium-firm.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "swipes",
+      "channels": 1,
+      "duration_sec": 0.279,
+      "sync_at_sec": 0,
+      "sync_meets": "action-start",
+      "fits_seconds": [
+        0.2,
+        0.28
+      ],
+      "lufs": -24.5,
+      "adapt_rate": [
+        0.85,
+        1.2
+      ],
+      "character": "crisp, fingertip on glass",
+      "use": "A clear swipe across glass, with a crisp touch.",
+      "avoid_for": [
+        "Objects flying through the air (use a whoosh or swish)",
+        "Very quiet, delicate scenes"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "E"
+      ]
+    },
+    "swish_hard": {
+      "file": "swish-hard.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "swishes-and-zips",
+      "channels": 2,
+      "duration_sec": 0.175,
+      "sync_at_sec": 0.054,
+      "sync_meets": "move-peak",
+      "fits_seconds": null,
+      "lufs": -18,
+      "adapt_rate": [
+        0.85,
+        1.2
+      ],
+      "character": "clean, thin and quick",
+      "use": "A fast, sharp swish: a thin rod cutting the air.",
+      "avoid_for": [
+        "Calm or understated films"
+      ],
+      "archetypes": [
+        "B",
+        "D1",
+        "D2",
+        "E",
+        "F",
+        "H"
+      ]
+    },
+    "swish_medium": {
+      "file": "swish-medium.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "swishes-and-zips",
+      "channels": 2,
+      "duration_sec": 0.201,
+      "sync_at_sec": 0.076,
+      "sync_meets": "move-peak",
+      "fits_seconds": null,
+      "lufs": -21,
+      "adapt_rate": [
+        0.85,
+        1.2
+      ],
+      "character": "clean, thin and quick",
+      "use": "A quick, clean swish through the air, with a little whistle.",
+      "avoid_for": [
+        "Slow, calm moves (use a whoosh)"
+      ],
+      "archetypes": [
+        "B",
+        "D1",
+        "D2",
+        "E",
+        "F",
+        "H"
+      ]
+    },
+    "swish_soft": {
+      "file": "swish-soft.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "swishes-and-zips",
+      "channels": 2,
+      "duration_sec": 0.223,
+      "sync_at_sec": 0.085,
+      "sync_meets": "move-peak",
+      "fits_seconds": null,
+      "lufs": -24,
+      "adapt_rate": [
+        0.85,
+        1.2
+      ],
+      "character": "soft, thin and quick",
+      "use": "A soft, thin swish: something light flicked past.",
+      "avoid_for": [
+        "Big, heavy moves (use a whoosh)"
+      ],
+      "archetypes": [
+        "B",
+        "D1",
+        "D2",
+        "E",
+        "F",
+        "H"
+      ]
+    },
+    "tone_ding_mid": {
+      "file": "tone-ding-mid.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "tones",
+      "channels": 1,
+      "duration_sec": 1.064,
+      "sync_at_sec": 0,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -23,
+      "adapt_rate": [
+        1,
+        1
+      ],
+      "character": "bright bell, C6",
+      "use": "A small bell's clear ding (C, middle).",
+      "avoid_for": [
+        "Errors or warnings"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "E",
+        "G"
+      ]
+    },
+    "tone_step_1": {
+      "file": "tone-step-1.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "tones",
+      "channels": 1,
+      "duration_sec": 0.513,
+      "sync_at_sec": 0,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -26,
+      "adapt_rate": [
+        1,
+        1
+      ],
+      "character": "warm marimba, C5",
+      "use": "Step 1 of 5: a soft marimba note (C), each one higher.",
+      "avoid_for": [
+        "Items appearing all at once (use a single pop)",
+        "Lists longer than five: there are five steps"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "E",
+        "G"
+      ]
+    },
+    "tone_step_2": {
+      "file": "tone-step-2.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "tones",
+      "channels": 1,
+      "duration_sec": 0.445,
+      "sync_at_sec": 0,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -26,
+      "adapt_rate": [
+        1,
+        1
+      ],
+      "character": "warm marimba, E5",
+      "use": "Step 2 of 5: a soft marimba note (E), each one higher.",
+      "avoid_for": [
+        "Items appearing all at once (use a single pop)",
+        "Lists longer than five: there are five steps"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "E",
+        "G"
+      ]
+    },
+    "tone_step_3": {
+      "file": "tone-step-3.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "tones",
+      "channels": 1,
+      "duration_sec": 0.403,
+      "sync_at_sec": 0,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -26,
+      "adapt_rate": [
+        1,
+        1
+      ],
+      "character": "warm marimba, G5",
+      "use": "Step 3 of 5: a soft marimba note (G), each one higher.",
+      "avoid_for": [
+        "Items appearing all at once (use a single pop)",
+        "Lists longer than five: there are five steps"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "E",
+        "G"
+      ]
+    },
+    "transform_fill": {
+      "file": "transform-fill.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "shape-changes",
+      "channels": 1,
+      "duration_sec": 1.218,
+      "sync_at_sec": 0.003,
+      "sync_meets": "action-start",
+      "fits_seconds": [
+        0.94,
+        1.47
+      ],
+      "lufs": -25,
+      "adapt_rate": [
+        0.8,
+        1.25
+      ],
+      "character": "rising pour",
+      "use": "Water filling a glass, its note rising as it fills.",
+      "avoid_for": [
+        "Hard, mechanical movements (use whooshes or impacts)"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "G"
+      ]
+    },
+    "transform_grow": {
+      "file": "transform-grow.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "shape-changes",
+      "channels": 1,
+      "duration_sec": 0.693,
+      "sync_at_sec": 0.003,
+      "sync_meets": "action-start",
+      "fits_seconds": [
+        0.54,
+        0.85
+      ],
+      "lufs": -24,
+      "adapt_rate": [
+        0.8,
+        1.25
+      ],
+      "character": "rising air and creak",
+      "use": "Something growing: a swell of air rising, with a stretching creak.",
+      "avoid_for": [
+        "Hard, mechanical movements (use whooshes or impacts)"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "G"
+      ]
+    },
+    "transform_morph": {
+      "file": "transform-morph.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "shape-changes",
+      "channels": 1,
+      "duration_sec": 0.803,
+      "sync_at_sec": 0.002,
+      "sync_meets": "action-start",
+      "fits_seconds": [
+        0.62,
+        0.97
+      ],
+      "lufs": -24,
+      "adapt_rate": [
+        0.8,
+        1.25
+      ],
+      "character": "liquid vowel",
+      "use": "A soft, liquid morph: a shape reshaping itself.",
+      "avoid_for": [
+        "Hard, mechanical movements (use whooshes or impacts)"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "G"
+      ]
+    },
+    "transform_shrink": {
+      "file": "transform-shrink.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "shape-changes",
+      "channels": 1,
+      "duration_sec": 0.604,
+      "sync_at_sec": 0,
+      "sync_meets": "action-start",
+      "fits_seconds": [
+        0.46,
+        0.72
+      ],
+      "lufs": -24,
+      "adapt_rate": [
+        0.8,
+        1.25
+      ],
+      "character": "falling air",
+      "use": "Something shrinking: air falling away, tucking in at the end.",
+      "avoid_for": [
+        "Hard, mechanical movements (use whooshes or impacts)"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "G"
+      ]
+    },
+    "whoosh_fast_hard": {
+      "file": "whoosh-fast-hard.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "whooshes",
+      "channels": 2,
+      "duration_sec": 0.252,
+      "sync_at_sec": 0.092,
+      "sync_meets": "move-peak",
+      "fits_seconds": [
+        0.12,
+        0.44
+      ],
+      "lufs": -17,
+      "adapt_rate": [
+        0.85,
+        1.2
+      ],
+      "character": "balanced, airy",
+      "use": "A fast, crisp whip of air with a bright edge and a little push behind it.",
+      "avoid_for": [
+        "Calm or corporate pieces",
+        "Small UI details",
+        "On top of speech: use a softer one"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ]
+    },
+    "whoosh_fast_medium": {
+      "file": "whoosh-fast-medium.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "whooshes",
+      "channels": 2,
+      "duration_sec": 0.252,
+      "sync_at_sec": 0.096,
+      "sync_meets": "move-peak",
+      "fits_seconds": [
+        0.12,
+        0.44
+      ],
+      "lufs": -20.5,
+      "adapt_rate": [
+        0.85,
+        1.2
+      ],
+      "character": "balanced, airy",
+      "use": "A quick, clean swish of air with a defined middle.",
+      "avoid_for": [
+        "Very subtle micro-interactions (use soft)",
+        "Slow, calm moves"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ]
+    },
+    "whoosh_fast_soft": {
+      "file": "whoosh-fast-soft.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "whooshes",
+      "channels": 2,
+      "duration_sec": 0.25,
+      "sync_at_sec": 0.099,
+      "sync_meets": "move-peak",
+      "fits_seconds": [
+        0.12,
+        0.44
+      ],
+      "lufs": -24,
+      "adapt_rate": [
+        0.85,
+        1.2
+      ],
+      "character": "warm, airy",
+      "use": "A quick, gentle puff of air with a soft edge and no weight.",
+      "avoid_for": [
+        "Heavy objects",
+        "Big scene changes"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ]
+    },
+    "whoosh_medium_hard": {
+      "file": "whoosh-medium-hard.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "whooshes",
+      "channels": 2,
+      "duration_sec": 0.55,
+      "sync_at_sec": 0.201,
+      "sync_meets": "move-peak",
+      "fits_seconds": [
+        0.28,
+        0.81
+      ],
+      "lufs": -17,
+      "adapt_rate": [
+        0.85,
+        1.2
+      ],
+      "character": "balanced, airy",
+      "use": "A strong rush of air with a bright crack at its peak and weight behind it.",
+      "avoid_for": [
+        "Calm or understated films",
+        "Small elements",
+        "On top of speech: use a softer one"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ]
+    },
+    "whoosh_medium_medium": {
+      "file": "whoosh-medium-medium.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "whooshes",
+      "channels": 2,
+      "duration_sec": 0.517,
+      "sync_at_sec": 0.209,
+      "sync_meets": "move-peak",
+      "fits_seconds": [
+        0.28,
+        0.81
+      ],
+      "lufs": -20.5,
+      "adapt_rate": [
+        0.85,
+        1.2
+      ],
+      "character": "warm, airy",
+      "use": "A balanced swish of air: a clear rise, a defined peak and a smooth fade.",
+      "avoid_for": [
+        "Tiny UI details",
+        "Very slow moves"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ]
+    },
+    "whoosh_medium_soft": {
+      "file": "whoosh-medium-soft.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "whooshes",
+      "channels": 2,
+      "duration_sec": 0.543,
+      "sync_at_sec": 0.229,
+      "sync_meets": "move-peak",
+      "fits_seconds": [
+        0.28,
+        0.81
+      ],
+      "lufs": -24,
+      "adapt_rate": [
+        0.85,
+        1.2
+      ],
+      "character": "dark, airy",
+      "use": "A smooth, gentle sweep of air that rises and fades without an edge.",
+      "avoid_for": [
+        "Snappy, quick moves",
+        "Energetic edits"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ]
+    },
+    "whoosh_slow_medium": {
+      "file": "whoosh-slow-medium.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "whooshes",
+      "channels": 2,
+      "duration_sec": 1.002,
+      "sync_at_sec": 0.438,
+      "sync_meets": "move-peak",
+      "fits_seconds": [
+        0.52,
+        1.5
+      ],
+      "lufs": -20.5,
+      "adapt_rate": [
+        0.85,
+        1.2
+      ],
+      "character": "warm, airy",
+      "use": "A slow, full sweep of air with a gentle swell and a long, settled tail.",
+      "avoid_for": [
+        "Fast cuts",
+        "Small UI elements"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ]
+    },
+    "whoosh_slow_soft": {
+      "file": "whoosh-slow-soft.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "whooshes",
+      "channels": 2,
+      "duration_sec": 1.049,
+      "sync_at_sec": 0.452,
+      "sync_meets": "move-peak",
+      "fits_seconds": [
+        0.52,
+        1.5
+      ],
+      "lufs": -24,
+      "adapt_rate": [
+        0.85,
+        1.2
+      ],
+      "character": "dark, airy",
+      "use": "A long, soft breath of air drifting past.",
+      "avoid_for": [
+        "Quick moves",
+        "Anything that needs energy"
+      ],
+      "archetypes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ]
+    },
+    "writing_highlighter": {
+      "file": "writing-highlighter.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "writing-and-drawing",
+      "channels": 1,
+      "duration_sec": 0.381,
+      "sync_at_sec": 0,
+      "sync_meets": "action-start",
+      "fits_seconds": [
+        0.3,
+        0.42
+      ],
+      "lufs": -27,
+      "adapt_rate": [
+        0.85,
+        1.2
+      ],
+      "character": "highlighter",
+      "use": "A highlighter swept across a line of text.",
+      "avoid_for": [
+        "Typed text (use keyboard)",
+        "Loud moments: it's a quiet, close sound"
+      ],
+      "archetypes": [
+        "B4",
+        "C",
+        "D5",
+        "I"
+      ]
+    },
+    "writing_marker_draw": {
+      "file": "writing-marker-draw.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "writing-and-drawing",
+      "channels": 1,
+      "duration_sec": 1.063,
+      "sync_at_sec": 0,
+      "sync_meets": "action-start",
+      "fits_seconds": [
+        0.84,
+        1.19
+      ],
+      "lufs": -25,
+      "adapt_rate": [
+        0.85,
+        1.2
+      ],
+      "character": "marker, draw",
+      "use": "A marker on a whiteboard, drawing a few long strokes.",
+      "avoid_for": [
+        "Typed text (use keyboard)",
+        "Loud moments: it's a quiet, close sound"
+      ],
+      "archetypes": [
+        "B4",
+        "C",
+        "D5",
+        "I"
+      ]
+    },
+    "writing_pen_tick": {
+      "file": "writing-pen-tick.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "writing-and-drawing",
+      "channels": 1,
+      "duration_sec": 0.242,
+      "sync_at_sec": 0.155,
+      "sync_meets": "instant",
+      "fits_seconds": null,
+      "lufs": -27,
+      "adapt_rate": [
+        0.85,
+        1.2
+      ],
+      "character": "pen, tick",
+      "use": "A pen on paper, ticking a box.",
+      "avoid_for": [
+        "Typed text (use keyboard)",
+        "Loud moments: it's a quiet, close sound"
+      ],
+      "archetypes": [
+        "B4",
+        "C",
+        "D5",
+        "I"
+      ]
+    },
+    "writing_pen_write": {
+      "file": "writing-pen-write.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "writing-and-drawing",
+      "channels": 1,
+      "duration_sec": 1.328,
+      "sync_at_sec": 0,
+      "sync_meets": "action-start",
+      "fits_seconds": [
+        1.1,
+        1.55
+      ],
+      "lufs": -27,
+      "adapt_rate": [
+        0.85,
+        1.2
+      ],
+      "character": "pen, write",
+      "use": "A pen on paper, writing a word or two.",
+      "avoid_for": [
+        "Typed text (use keyboard)",
+        "Loud moments: it's a quiet, close sound"
+      ],
+      "archetypes": [
+        "B4",
+        "C",
+        "D5",
+        "I"
+      ]
+    },
+    "zip_in_medium": {
+      "file": "zip-in-medium.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "swishes-and-zips",
+      "channels": 2,
+      "duration_sec": 0.349,
+      "sync_at_sec": 0.233,
+      "sync_meets": "arrival",
+      "fits_seconds": [
+        0.19,
+        0.26
+      ],
+      "lufs": -21,
+      "adapt_rate": [
+        0.85,
+        1.2
+      ],
+      "character": "clean, thin and quick",
+      "use": "A quick zip in: rising to a stop.",
+      "avoid_for": [
+        "Slow, calm moves (use a whoosh)",
+        "Things leaving (use zip out)"
+      ],
+      "archetypes": [
+        "B",
+        "D1",
+        "D2",
+        "E",
+        "F",
+        "H"
+      ]
+    },
+    "zip_out_medium": {
+      "file": "zip-out-medium.wav",
+      "source": "wyzowl/sfx-kit (CC0 1.0)",
+      "category": "swishes-and-zips",
+      "channels": 2,
+      "duration_sec": 0.256,
+      "sync_at_sec": 0.023,
+      "sync_meets": "release",
+      "fits_seconds": [
+        0.19,
+        0.26
+      ],
+      "lufs": -21,
+      "adapt_rate": [
+        0.85,
+        1.2
+      ],
+      "character": "clean, thin and quick",
+      "use": "A quick zip out: off it goes, falling away.",
+      "avoid_for": [
+        "Slow, calm moves (use a whoosh)",
+        "Things arriving (use zip in)"
+      ],
+      "archetypes": [
+        "B",
+        "D1",
+        "D2",
+        "E",
+        "F",
+        "H"
+      ]
+    },
+    "airy_shimmer_riser": {
+      "file": "airy-shimmer-riser.mp3",
+      "source": "soundza/soundkit (CC0 1.0)",
+      "category": "riser",
+      "channels": 2,
+      "duration_sec": 3.061,
+      "sync_at_sec": 0.58,
+      "sync_meets": "cut-or-peak",
+      "lufs": null,
+      "use": "Airy shimmering tension rise into logo/hero reveal",
+      "avoid_for": [],
+      "archetypes": [
+        "A",
+        "B4",
+        "C",
+        "F2",
+        "G"
+      ]
+    },
+    "airy_sweep": {
+      "file": "airy-sweep.mp3",
+      "source": "soundza/soundkit (CC0 1.0)",
+      "category": "whoosh",
+      "channels": 2,
+      "duration_sec": 3.156,
+      "sync_at_sec": 0.63,
+      "sync_meets": "action-onset",
+      "lufs": null,
+      "use": "Long silky airy stereo sweep for grand reveals",
+      "avoid_for": [],
+      "archetypes": [
+        "A",
+        "B4",
+        "C",
+        "E",
+        "G"
+      ]
+    },
+    "bamboo_swing_transition": {
+      "file": "bamboo-swing-transition.mp3",
+      "source": "soundza/soundkit (CC0 1.0)",
+      "category": "cultural_fan",
+      "channels": 2,
+      "duration_sec": 0.426,
+      "sync_at_sec": 0.08,
+      "sync_meets": "action-onset",
+      "lufs": null,
+      "use": "Quick crisp bamboo swing/snap for folding-fan transitions",
+      "avoid_for": [],
+      "archetypes": [
+        "F3",
+        "H2"
+      ]
+    },
+    "bamboo_swoosh_3": {
+      "file": "bamboo-swoosh-3.mp3",
+      "source": "soundza/soundkit (CC0 1.0)",
+      "category": "cultural_fan",
+      "channels": 2,
+      "duration_sec": 0.576,
+      "sync_at_sec": 0.07,
+      "sync_meets": "action-onset",
+      "lufs": null,
+      "use": "Tactile bamboo air swoosh for sweeping fan/curtain moves",
+      "avoid_for": [],
+      "archetypes": [
+        "F3",
+        "H2"
+      ]
+    },
+    "book_page_flip": {
+      "file": "book-page-flip.mp3",
+      "source": "soundza/soundkit (CC0 1.0)",
+      "category": "paper",
+      "channels": 2,
+      "duration_sec": 1.075,
+      "sync_at_sec": 0.6,
+      "sync_meets": "action-onset",
+      "lufs": null,
+      "use": "Authentic stereo book page flip for zine/editorial transitions",
+      "avoid_for": [],
+      "archetypes": [
+        "B4",
+        "C",
+        "D5",
+        "I"
+      ]
+    },
+    "breath_whoosh": {
+      "file": "breath-whoosh.mp3",
+      "source": "soundza/soundkit (CC0 1.0)",
+      "category": "whoosh",
+      "channels": 2,
+      "duration_sec": 1.151,
+      "sync_at_sec": 0.8,
+      "sync_meets": "action-onset",
+      "lufs": null,
+      "use": "Organic breathy whoosh transition (subtle & human)",
+      "avoid_for": [],
+      "archetypes": [
+        "B4",
+        "C",
+        "D",
+        "H1"
+      ]
+    },
+    "bright_cloth_swish": {
+      "file": "bright-cloth-swish.mp3",
+      "source": "soundza/soundkit (CC0 1.0)",
+      "category": "cultural_fan",
+      "channels": 2,
+      "duration_sec": 1.148,
+      "sync_at_sec": 0.37,
+      "sync_meets": "action-onset",
+      "lufs": null,
+      "use": "Silk/cloth swish matching curtains and flowing fabric wipes",
+      "avoid_for": [],
+      "archetypes": [
+        "F3",
+        "H1",
+        "H5"
+      ]
+    },
+    "camera_shutter_click": {
+      "file": "camera-shutter-click.mp3",
+      "source": "soundza/soundkit (CC0 1.0)",
+      "category": "camera",
+      "channels": 2,
+      "duration_sec": 5.269,
+      "sync_at_sec": 5.04,
+      "sync_meets": "action-onset",
+      "lufs": null,
+      "use": "Multi-click mechanical camera shutter sequence",
+      "avoid_for": [],
+      "archetypes": [
+        "D1",
+        "H1",
+        "H3"
+      ]
+    },
+    "camera_shutter_flash": {
+      "file": "camera-shutter-flash.mp3",
+      "source": "soundza/soundkit (CC0 1.0)",
+      "category": "camera",
+      "channels": 2,
+      "duration_sec": 2.91,
+      "sync_at_sec": 1.23,
+      "sync_meets": "action-onset",
+      "lufs": null,
+      "use": "Vintage camera shutter + flash charge for photo reveals",
+      "avoid_for": [],
+      "archetypes": [
+        "D1",
+        "D2",
+        "H1"
+      ]
+    },
+    "cinematic_dramatic_film_riser": {
+      "file": "cinematic-dramatic-film-riser.mp3",
+      "source": "soundza/soundkit (CC0 1.0)",
+      "category": "riser",
+      "channels": 2,
+      "duration_sec": 2.102,
+      "sync_at_sec": 2.02,
+      "sync_meets": "cut-or-peak",
+      "lufs": null,
+      "use": "Dramatic film riser for trailer/manifesto climax",
+      "avoid_for": [],
+      "archetypes": [
+        "B4",
+        "F1",
+        "H3",
+        "H4"
+      ]
+    },
+    "cinematic_strings_riser": {
+      "file": "cinematic-strings-riser.mp3",
+      "source": "soundza/soundkit (CC0 1.0)",
+      "category": "riser",
+      "channels": 2,
+      "duration_sec": 5.526,
+      "sync_at_sec": 3.32,
+      "sync_meets": "cut-or-peak",
+      "lufs": null,
+      "use": "Orchestral strings build into stage/trailer drop",
+      "avoid_for": [],
+      "archetypes": [
+        "F1",
+        "F2",
+        "F3",
+        "H4",
+        "H5"
+      ]
+    },
+    "cinematic_sub_drop": {
+      "file": "cinematic-sub-drop.mp3",
+      "source": "soundza/soundkit (CC0 1.0)",
+      "category": "bass",
+      "channels": 2,
+      "duration_sec": 6.0,
+      "sync_at_sec": 0.82,
+      "sync_meets": "action-onset",
+      "lufs": null,
+      "use": "Deep wide stereo sub drop for trailer & stage reveals",
+      "avoid_for": [],
+      "archetypes": [
+        "B4",
+        "F1",
+        "F3",
+        "H3",
+        "H4"
+      ]
+    },
+    "clean_mouth_pop": {
+      "file": "clean-mouth-pop.mp3",
+      "source": "soundza/soundkit (CC0 1.0)",
+      "category": "pop",
+      "channels": 1,
+      "duration_sec": 0.486,
+      "sync_at_sec": 0.1,
+      "sync_meets": "action-onset",
+      "lufs": null,
+      "use": "Ultra-clean organic mouth pop for playful UI/social accents",
+      "avoid_for": [],
+      "archetypes": [
+        "B1",
+        "D2",
+        "D4"
+      ]
+    },
+    "dubbed_sub_drop": {
+      "file": "dubbed-sub-drop.mp3",
+      "source": "soundza/soundkit (CC0 1.0)",
+      "category": "bass",
+      "channels": 2,
+      "duration_sec": 5.421,
+      "sync_at_sec": 4.01,
+      "sync_meets": "action-onset",
+      "lufs": null,
+      "use": "Heavy dubbed bass drop for beat-locked edits & SMP trailers",
+      "avoid_for": [],
+      "archetypes": [
+        "D4",
+        "F1",
+        "H3",
+        "H4"
+      ]
+    },
+    "reverse_reverbed_breath_whoosh": {
+      "file": "reverse-reverbed-breath-whoosh.mp3",
+      "source": "soundza/soundkit (CC0 1.0)",
+      "category": "reverse_whoosh",
+      "channels": 1,
+      "duration_sec": 1.977,
+      "sync_at_sec": 1.37,
+      "sync_meets": "cut-or-peak",
+      "lufs": null,
+      "use": "Silky reversed breath pull right into a hard cut or drop",
+      "avoid_for": [],
+      "archetypes": [
+        "B4",
+        "D",
+        "H1",
+        "H3",
+        "H5"
+      ]
+    }
   }
 }

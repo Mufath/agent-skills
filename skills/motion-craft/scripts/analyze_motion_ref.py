@@ -60,18 +60,32 @@ def ffprobe_info(video_path: Path) -> dict:
     return json.loads(out)
 
 
-def extract_audio_wav(video_path: Path, wav_path: Path, sr: int = 22050) -> bool:
-    """Decode audio to mono WAV with fallback overrides for quirky mobile channel tags."""
-    attempts = [
-        [],
-        ["-af", "pan=mono|c0=c0"],
-        ["-ch_layout", "stereo"],
-    ]
+def extract_audio_wav(video_path: Path, wav_path: Path, sr: int = 48000, channels: int = 2) -> bool:
+    """Decode audio to WAV with fallback overrides for quirky mobile channel tags."""
+    if channels == 2:
+        attempts = [
+            [],
+            ["-af", "pan=stereo|c0=c0|c1=c1"],
+            ["-af", "pan=mono|c0=c0", "-ac", "1"],
+            ["-ch_layout", "stereo"],
+        ]
+    else:
+        attempts = [
+            [],
+            ["-af", "pan=mono|c0=c0"],
+            ["-ch_layout", "stereo"],
+        ]
     for extra in attempts:
         cmd = [
             "ffmpeg", "-y", "-v", "error", "-i", str(video_path),
-            "-vn", *extra, "-ac", "1", "-ar", str(sr), "-f", "wav", str(wav_path),
+            "-vn", *extra, "-ac", str(channels), "-ar", str(sr), "-f", "wav", str(wav_path),
         ]
+        # Respect explicit mono fallback in attempt #3
+        if "-ac" in extra:
+            cmd = [
+                "ffmpeg", "-y", "-v", "error", "-i", str(video_path),
+                "-vn", *extra, "-ar", str(sr), "-f", "wav", str(wav_path),
+            ]
         res = subprocess.run(cmd, capture_output=True)
         if res.returncode == 0 and wav_path.exists() and wav_path.stat().st_size > 1000:
             return True
@@ -81,8 +95,23 @@ def extract_audio_wav(video_path: Path, wav_path: Path, sr: int = 22050) -> bool
 def analyze_audio(wav_path: Path) -> dict:
     with wave.open(str(wav_path), "rb") as wf:
         raw = wf.readframes(wf.getnframes())
-        data = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
+        ch = wf.getnchannels()
         sr = wf.getframerate()
+        pcm = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
+
+    if ch >= 2:
+        st = pcm.reshape(-1, ch)[:, :2]
+        left, right = st[:, 0], st[:, 1]
+        data = 0.5 * (left + right)
+        side = 0.5 * (left - right)
+        mid_rms = float(np.sqrt(np.mean(data ** 2) + 1e-12))
+        side_rms = float(np.sqrt(np.mean(side ** 2) + 1e-12))
+        lr_corr = float(np.corrcoef(left, right)[0, 1]) if (np.std(left) > 1e-6 and np.std(right) > 1e-6) else 1.0
+        side_over_mid_db = round(20.0 * math.log10((side_rms + 1e-12) / (mid_rms + 1e-12)), 2)
+    else:
+        data = pcm
+        lr_corr = 1.0
+        side_over_mid_db = None
 
     if data.size < sr * 0.2:
         return {"present": False}
@@ -92,19 +121,27 @@ def analyze_audio(wav_path: Path) -> dict:
     rms_db = 20.0 * math.log10(rms)
     peak_db = 20.0 * math.log10(peak)
 
-    hop = 512
-    n_fft = 1024
+    hop = max(256, int(round(sr * 0.016)))
+    n_fft = max(1024, 1 << int(math.ceil(math.log2(hop * 2))))
     freqs, times, zxx = signal.stft(data, fs=sr, nperseg=n_fft, noverlap=n_fft - hop)
     mag = np.abs(zxx)
+    pwr = mag ** 2
 
-    low_e = float(np.mean(mag[freqs < 200] ** 2))
-    mid_e = float(np.mean(mag[(freqs >= 200) & (freqs < 2500)] ** 2))
-    high_e = float(np.mean(mag[freqs >= 2500] ** 2))
-    tot_e = low_e + mid_e + high_e + 1e-12
+    # True integrated band energy (sum over FFT bins, NEVER mean which biases by bin count)
+    tot_e = float(np.sum(pwr)) + 1e-12
+    sub_bass_e = float(np.sum(pwr[freqs < 250]))
+    mid_e = float(np.sum(pwr[(freqs >= 250) & (freqs < 2500)]))
+    pres_e = float(np.sum(pwr[(freqs >= 2500) & (freqs < 8000)]))
+    air_e = float(np.sum(pwr[freqs >= 8000]))
+    high_e = pres_e + air_e
 
-    frame_energy = np.sqrt(np.sum(mag ** 2, axis=0) + 1e-12)
+    frame_energy = np.sqrt(np.sum(pwr, axis=0) + 1e-12)
     silence_ratio = float(np.mean(frame_energy < (np.max(frame_energy) * 0.05)))
+    active_mask = frame_energy > (np.max(frame_energy) * 0.05)
     centroid = np.sum(freqs[:, None] * mag, axis=0) / (np.sum(mag, axis=0) + 1e-12)
+    spec_cum = np.cumsum(np.sum(pwr, axis=1)) / tot_e
+    rolloff85_hz = float(freqs[min(len(freqs) - 1, int(np.searchsorted(spec_cum, 0.85)))])
+    rolloff95_hz = float(freqs[min(len(freqs) - 1, int(np.searchsorted(spec_cum, 0.95)))])
 
     log_mag = np.log1p(mag * 10.0)
     flux = np.maximum(0.0, np.diff(log_mag, axis=1, prepend=log_mag[:, :1]))
@@ -142,15 +179,24 @@ def analyze_audio(wav_path: Path) -> dict:
 
     return {
         "present": True,
+        "sample_rate": sr,
+        "channels": ch,
         "duration_sec": round(len(data) / sr, 3),
         "rms_dbfs": round(rms_db, 2),
         "peak_dbfs": round(peak_db, 2),
         "crest_db": round(peak_db - rms_db, 2),
         "silence_ratio": round(silence_ratio, 3),
+        "lr_correlation": round(lr_corr, 4),
+        "side_over_mid_db": side_over_mid_db,
         "mean_centroid_hz": round(float(np.mean(centroid)), 1),
+        "active_median_centroid_hz": round(float(np.median(centroid[active_mask])), 1) if np.any(active_mask) else 0.0,
+        "rolloff85_hz": round(rolloff85_hz, 1),
+        "rolloff95_hz": round(rolloff95_hz, 1),
         "band_ratio": {
-            "low_lt200": round(low_e / tot_e, 3),
-            "mid_200_2500": round(mid_e / tot_e, 3),
+            "low_lt250": round(sub_bass_e / tot_e, 3),
+            "mid_250_2500": round(mid_e / tot_e, 3),
+            "presence_2500_8000": round(pres_e / tot_e, 3),
+            "air_gt8000": round(air_e / tot_e, 3),
             "high_gt2500": round(high_e / tot_e, 3),
         },
         "estimated_bpm": bpm,

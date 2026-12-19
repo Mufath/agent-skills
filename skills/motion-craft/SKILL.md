@@ -2,7 +2,7 @@
 name: motion-craft
 description: >-
   Engine-agnostic motion graphics direction, style routing, and kinetic craft
-  system distilled from 23 curated reference works across ads, UI morphs,
+  system distilled from 28 curated reference works across ads, UI morphs,
   60fps lyric edits, 3D OS camera worlds, event stage LED bumpers, procedural
   design-system films, and real-footage hybrid/AMV edits. Works
   with any programmatic animation tool an AI agent can run (Remotion, Motion
@@ -78,7 +78,7 @@ Read [references/engine-adapters.md](./references/engine-adapters.md) to pick th
 Copy [assets/motion-spec.template.json](./assets/motion-spec.template.json) and fill out the engine-agnostic contract (format, palette tokens, typography roles, beats/cuts from audio, per-beat hold times, transitions, audio profile) **before writing animation code**. Pull verified curves, spring ratios, reading-speed limits, and safe zones from [assets/easing-tokens.json](./assets/easing-tokens.json) and [references/transitions-easing-and-type.md](./references/transitions-easing-and-type.md).
 
 ### Step 4: Audio Engineering & Anti-Generic Gate
-Read [references/audio-sync-profiles.md](./references/audio-sync-profiles.md). Probe the soundtrack first (handle odd mobile/social AAC `LFE+LFE2` channel layouts via `-af pan=mono|c0=c0`), align key cuts/morphs to exact onset frames, **prefer real recorded music/foley over naive synthesized beeps** (or export clean stems + cue sheet when real SFX are unavailable), keep harsh `>2.5 kHz` hiss suppressed and preserve pre-drop silence pockets, finish with two-pass FFmpeg `loudnorm` (`-14 LUFS`, `-1 dBTP` for web/social; `-16 to -18 LUFS` / `-1.5 dBTP` for live stage LED PA), and surface a short preview for human ear-approval.
+Read [references/audio-sync-profiles.md](./references/audio-sync-profiles.md). Use the bundled **112 CC0 1.0 SFX** in `assets/audio/` by default (zero setup required; optionally check `MOTION_CRAFT_EXTRA_SFX_DIR` or `audio.sfx_library_dir` if the user keeps an extra local pack). Probe the soundtrack first (handle odd mobile/social AAC `LFE+LFE2` channel layouts automatically via `scripts/analyze_motion_ref.py`), align each SFX by its **`sync_at_sec`** (`start_sec = visual_peak_sec - sync_at_sec`) rather than blind fixed offsets, **never stack thuds on top of UI pops or over-lowpass stereo SFX into mono**, pair cues with real BGM or a subtle warm stereo pad (`silence_ratio < 0.25`, `mean_centroid_hz ~2.0-3.5 kHz`, true `>2.5 kHz` air `1.5-12%`), apply subtle pitch/pan variation while keeping spot UI SFX dry and near-field (zero echo/slapback reverb), finish with two-pass FFmpeg `loudnorm` (`-14 to -16 LUFS`, `-1 dBTP` for web/social; `-16 to -18 LUFS` / `-1.5 dBTP` for live stage LED PA), and surface a short preview for human ear-approval.
 
 ### Step 5: Build, Render, Analyze & Visually Verify (Mandatory)
 1. Implement scenes from the locked `motion-spec.json` inside the chosen engine.
@@ -107,5 +107,5 @@ Read [references/audio-sync-profiles.md](./references/audio-sync-profiles.md). P
 - [references/audio-sync-profiles.md](./references/audio-sync-profiles.md) - 4 audio profiles, beat-sync targets, `LFE+LFE2` fix, two-pass EBU R128 mastering.
 - [assets/motion-spec.template.json](./assets/motion-spec.template.json) - Engine-agnostic storyboard & timing contract.
 - [assets/easing-tokens.json](./assets/easing-tokens.json) - Cross-engine easing, spring, typography, aspect-ratio & safe-zone tokens.
-- [assets/sfx-kit.example.json](./assets/sfx-kit.example.json) - Pre-populated 16-slot CC0 recorded SFX manifest pointing to the bundled `assets/audio/` starter kit (20 WAVs, `1.42 MB`, see [assets/audio/CREDITS.md](./assets/audio/CREDITS.md)).
+- [assets/sfx-kit.example.json](./assets/sfx-kit.example.json) - Pre-populated 112-slot CC0 SFX manifest (`sync_at_sec`, `fits_seconds`, `avoid_for`, dry/near-field mixing rules) mapped to `assets/audio/` (`97` `wyzowl/sfx-kit` WAVs + `15` `soundza/soundkit` MP3s, `10.09 MB`, see [assets/audio/CREDITS.md](./assets/audio/CREDITS.md)).
 - [scripts/analyze_motion_ref.py](./scripts/analyze_motion_ref.py) - CLI analyzer producing metrics JSON, contact sheets, transition strips, and motion/audio plots.

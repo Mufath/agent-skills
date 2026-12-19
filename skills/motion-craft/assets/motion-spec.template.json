@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "project": {
     "title": "Untitled Motion Piece",
-    "archetype": "A | B1 | B2 | B3 | C | D1 | D2 | D3 | D4 | D5 | E | F1 | F2 | F3 | G | H1 | H2 | H3 | H4 | H5 | I",
+    "archetype": "A1 | A2 | A3 | A4 | B1 | B2 | B3 | B4 | B5 | C | D1 | D2 | D3 | D4 | D5 | D6 | E | F1 | F2 | F3 | G | H1 | H2 | H3 | H4 | H5 | I",
     "metaphor": "One cohesive physical or UI world governing every shape and transition",
     "target_engine": "hyperframes | remotion | motion-canvas | revideo | gsap-playwright | manim | blender-bpy | ffmpeg-python | ae-extendscript",
     "deliverable_purpose": "social-ad | product-spotlight | lyric-edit | keynote-promo | stage-led-bumper | b-roll-insert"

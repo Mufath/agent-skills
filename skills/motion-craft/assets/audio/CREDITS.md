@@ -1,29 +1,58 @@
-# Bundled CC0 1.0 SFX Starter Kit (`assets/audio/`)
+# Bundled CC0 1.0 SFX Library (`assets/audio/`)
 
-All **20 WAV files** in this directory (`48 kHz`, `16-bit PCM mono`, **`1.42 MB` total**) are redistributed strictly under **Creative Commons Zero (CC0 1.0 Universal, Public Domain)**.
+All **112 audio files** in this directory (**`10.09 MB` total**) are redistributed strictly under **Creative Commons Zero (CC0 1.0 Universal, Public Domain)**.
 
-Each file was spectrally audited and lightly normalized/trimmed (zero clipping, gentle low-pass warmth so harsh `>2.5 kHz` hiss stays controlled). No Mixkit, Pixabay, Sonniss, or Adobe raw audio files are bundled here because those licenses prohibit standalone redistribution.
+Every file preserves natural bandwidth and native stereo/mono channels (**zero destructive low-pass filtering**, **zero mono flattening**, **zero clipping**). All **112 slots** are indexed with `sync_at_sec`, `sync_meets`, `archetypes`, and dry/near-field mixing rules in [../sfx-kit.example.json](../sfx-kit.example.json).
 
-## Source Provenance (All CC0 1.0)
+## Provenance (112 Files, All CC0 1.0)
 
-| File(s) | Slot | Original Pack / Author | License | Notes |
-| :--- | :--- | :--- | :--- | :--- |
-| `whoosh_velvet_1.wav`, `whoosh_velvet_2.wav` | `whoosh_velvet_1/2` | Ben Burnes (`abstractionmusic.com`) - *Micro Pack: Organic Wooshes* (`Classic Swish 1.wav`, `Gentle Swish.wav`) | CC0 1.0 | Soft warm air transitions (`hi <= 0.15%`) |
-| `whip_tight.wav` | `whip_tight` | Ben Burnes - *Micro Pack: Organic Wooshes* (`Swish 1.wav`) | CC0 1.0 | Tight directional whip pan (`0.36s`) |
-| `ui_click_soft.wav`, `ui_click_crisp.wav` | `ui_click_soft/crisp` | Kenney (`kenney.nl`) - *Interface Sounds* (`click_001.ogg`, `switch_002.ogg`) | CC0 1.0 | Clean UI tap and toggle feedback |
-| `key_tick_1.wav`, `key_tick_2.wav`, `key_tick_3.wav` | `key_tick_set` | Ben Burnes - *Keyboard Sounds* (`Key 1/3/4.wav`) | CC0 1.0 | 3 varied real keystroke recordings |
-| `pop_organic.wav`, `pop_plop_airy.wav` | `pop_organic` | Kenney *Interface Sounds* (`bong_001.ogg`), Ben Burnes *Bottle Plops* (`Plop - Airy 1.wav`) | CC0 1.0 | Warm sticker/chip entrance pops |
-| `notif_ding.wav`, `notif_confirm.wav` | `notif_ding` | Kenney - *Interface Sounds* (`glass_001.ogg`, `confirmation_001.ogg`) | CC0 1.0 | Subtle notification chimes (`hi <= 0.01%`) |
-| `sub_drop_warm.wav` | `sub_drop_warm` | Kenney - *Impact Sounds* (`impactSoft_heavy_000.ogg`) | CC0 1.0 | Warm low-end reveal thump (`low: 100%`) |
-| `riser_short.wav` | `riser_short` | *100-CC0-SFX* (`gong_02.ogg`, reversed swell) | CC0 1.0 | Natural `1.10s` reverse metallic resonance |
-| `shutter_mech_proxy.wav` | `shutter_35mm` | Ben Burnes - *Smol Mechanisms* (`Click Button 1.wav`) | CC0 1.0 | Mechanical click proxy; optionally swap locally with a real 35mm SLR shutter |
-| `paper_rustle.wav` | `paper_rustle` | Ben Burnes - *Books, Paper, Writing* (`Page Turn 1.wav`) | CC0 1.0 | Tactile page turn / cardstock slide (`1.14s`) |
-| `fan_riffle_paper.wav` | `fan_snap_silk` | Ben Burnes - *Books, Paper, Writing* (`Riffle Pages 1.wav`) | CC0 1.0 | Paper-fan riffle proxy; optionally swap locally with a bamboo folding fan |
-| `stamp_thump.wav` | `stamp_thump` | Ben Burnes - *Micro Pack: Organic Wooshes* (`Thunk 1.wav`) | CC0 1.0 | Solid tactile stamp/badge thud (`hi: 0.00%`) |
-| `chime_resolve.wav` | `chime_resolve` | Kenney - *Impact Sounds* (`impactBell_heavy_000.ogg`) | CC0 1.0 | Warm bell tail for calm end cards |
-| `room_tone_bed.wav` | `room_tone_bed` | Ben Burnes - *Micro Pack: Record Fuzzies* (`Ambient Noise 1.wav`) | CC0 1.0 | Subtle `6s` analog room-tone glue (`-38 dBFS` RMS) |
+### 1. `wyzowl/sfx-kit` (97 Unprocessed WAVs, `48 kHz` 16-bit PCM)
+Source: [`wyzowl/sfx-kit`](https://github.com/wyzowl/sfx-kit) (`v1.0.0`, CC0 1.0). Converted only from 24-bit to 16-bit PCM WAV.
 
-All source packs above were sourced from the public CC0 mirror `lavenderdotpet/CC0-Public-Domain-Sounds` where each creator's `License.txt` / `_README.txt` confirms CC0 1.0 Public Domain status.
+| Category | Count | Archetypes Covered |
+| :--- | :---: | :--- |
+| `whooshes` (`fast/medium/slow` x `soft/medium/hard`) | 8 | A, B, C, D, E, F, G, H |
+| `swishes-and-zips` (`swish-soft/med/hard`, `zip-in/out`) | 5 | B, D1, D2, E, F, H |
+| `swipes` (`fast-soft`, `medium-firm`) | 2 | A, B, E |
+| `reverse-whooshes` (`short/medium` x `soft/strong`) | 3 | A, B, C, D, F, H |
+| `risers-and-fallers` (`riser-1s/2s`, `faller-1s`) | 4 | B, C, D, F, G, H |
+| `impacts` (`light/medium/deep`) | 4 | B, C, D, F, H, I |
+| `cinematic-hits` (`drum-big`, `slam-big`, `metal-big`) | 3 | B3, B4, D4, F1, F3, H3, H4 |
+| `booms-and-bass` (`sub-drop-short/med`, `808-short`) | 3 | B, D, F1, G, H3, H4 |
+| `pops` (`small-in/out`, `medium-in`) | 3 | A, B, C, D2, D4, E |
+| `appear-and-vanish` (`flip-quick`, `dissolve`, `materialise`, `poof`, `burst`) | 5 | A, B, C, D, G, I |
+| `shape-changes` (`morph`, `grow`, `shrink`, `fill`) | 4 | A, B, C, G |
+| `bounce-spin-zoom` (`zoom-in/out`, `bounce`, `spring`) | 4 | A, B, D2, E, G |
+| `interface` (`button`, `tap`, `mouse`, `toggle`, `hover`) | 6 | A, B, C, E |
+| `keyboard` (`letter-soft/med`, `return-firm`, `space-soft`) | 4 | A, B2, B4, C, D5, E |
+| `data` (`chart-reveal`, `countup-short`, `bar-grow`) | 3 | B4, C, E, G |
+| `digital` (`glitch-subtle/clear`, `process`, `scan`, `power-up`) | 5 | B4, D4, F1, G |
+| `writing-and-drawing` (`pen-write/tick`, `marker`, `highlighter`) | 4 | B4, C, D5, I |
+| `everyday-props` (`page-turn`, `splash`) | 2 | B1, C, D5, H2, I |
+| `foley` (`paper/card/fabric-slide`, `glass/fabric-touch`) | 5 | A, C, D5, F3, H2, I |
+| `mechanical` (`shutter-light/heavy`, `ratchet`, `lock`) | 4 | D1, H1, H5 |
+| `notifications` (`success-soft/chime`, `message-in`, `error/alert-soft`) | 5 | A, B, C, E |
+| `tones` (`ding-mid`, `step-1/2/3`) | 4 | A, B, C, E, G |
+| `shimmers` (`short/med/long-soft`, `short-bright`) | 4 | A, B, C, F2, G |
+| `logo-stings` (`minimal`, `airy`, `bright`) | 3 | A, B, C, F2, G |
 
-## Optional Local Upgrades (Keep Outside Public Repos)
-For commercial/hero projects that need rich orchestral risers, specific camera shutters, bamboo folding fans, or song tracks, download locally from Sonniss GDC, Adobe Audition SFX, 99Sounds, Mixkit, Pixabay, or Freesound CC0 and override paths in your project's `motion-spec.json`.
+### 2. `soundza/soundkit` (15 Specialty MP3s, Native Format)
+Source: [`soundza/soundkit`](https://github.com/soundza/soundkit) (`LICENSE-AUDIO`, CC0 1.0). Kept as original MP3 to preserve small repo footprint (`0.63 MB` vs `7.15 MB` uncompressed WAV).
+
+| Files | Role | Archetypes |
+| :--- | :--- | :--- |
+| `bamboo-swing-transition.mp3`, `bamboo-swoosh-3.mp3`, `bright-cloth-swish.mp3` | Folding bamboo fan and silk curtain swishes | F3, H1, H2, H5 |
+| `camera-shutter-click.mp3`, `camera-shutter-flash.mp3` | Mechanical SLR sequence and flash reveal | D1, D2, H1, H3 |
+| `airy-shimmer-riser.mp3`, `airy-sweep.mp3`, `breath-whoosh.mp3`, `reverse-reverbed-breath-whoosh.mp3` | Silky wide risers, breathy sweeps, pull-in cuts | A, B4, C, D, E, G, H |
+| `cinematic-dramatic-film-riser.mp3`, `cinematic-strings-riser.mp3` | Trailer & stage orchestral tension builds | B4, F1, F2, F3, H3, H4, H5 |
+| `cinematic-sub-drop.mp3`, `dubbed-sub-drop.mp3` | Wide low-end drops for climax hits | B4, D4, F1, F3, H3, H4 |
+| `book-page-flip.mp3`, `clean-mouth-pop.mp3` | Authentic zine page flip and organic mouth pop | B1, B4, C, D2, D4, D5, I |
+
+*Mono-compatibility note:* `airy-shimmer-riser.mp3` and `airy-sweep.mp3` are very wide stereo textures (`L/R corr ~0.0`); test mono playback when mastering for single-speaker phones.
+
+## Mixing Reminder
+Keep click, tap, pop, and keyboard spot cues **dry and near-field (`0%` reverb)** so they sound natural instead of echoey. Align every cue by `sync_at_sec` (`start_sec = visual_peak_sec - sync_at_sec`).
+
+## Additional External Sources
+- **More public-safe CC0 / CC-BY packs:** remaining sounds in `wyzowl/sfx-kit` (320 total), `soundza/soundkit` (225 SFX + 25 music beds), and `romainsimon/uisfx` (936 UI cues).
+- **Local-only commercial/free packs (do not commit raw files to public repos):** Sonniss GDC, Mixkit, Pixabay, 99Sounds, Adobe Audition SFX. Override paths locally via `audio.sfx_library_dir` in `motion-spec.json`.

@@ -6,6 +6,7 @@
 - `lyrics song3.mp4` (**Anime/Rap Y2K Bento AMV**, `13.8s`, `16:9`, `60fps`, `123 BPM`, `29%` active motion)
 - `pop.mp4` (**Y2K Geometric Vector Pop**, `18.2s`, `16:9`, `30fps`, `86 BPM`, `100%` cut & burst sync, `1.1s` ASL)
 - `ssstik.io_1797674243172.mp4` (**Chiaroscuro Golden-Hour Gallery Lyric**, `25.0s`, `4:3`, **`25fps`**, `144 BPM` double-time / `72` half-time, **`100%` cut & burst sync**, `74%` hold)
+- `ssstik.io_1797704927889.mp4` (**Tactile Scrapbook-Spatial Lyric**, `31.1s`, `9:16`, `30fps`, `138.9 BPM`, **`100%` cut & burst sync**, `58.3%` hold, only `2` hard cuts)
 
 Use this archetype for **music/lyric edits, fan edits, photo recaps, creator milestones, high-energy K-pop/rap reels, and playful social loops**.
 
@@ -24,7 +25,7 @@ Use this archetype for **music/lyric edits, fan edits, photo recaps, creator mil
 
 ---
 
-## Five Proven Sub-Styles (Pick One Metaphor per Video!)
+## Six Proven Sub-Styles (Pick One Metaphor per Video!)
 
 ### D1: Analog 35mm Filmstrip Editorial (`lyrics song`)
 - **Palette:** Film black `#101010` (`~46%`) + warm cream paper `#F2EAD6` (`~28%`) + Kodak crimson `#DA2F27` (`~7%`).
@@ -64,6 +65,15 @@ Use this archetype for **music/lyric edits, fan edits, photo recaps, creator mil
   - **Diegetic Scene Props:** Volumetric sunlit gilded frames, vintage pocket watch + **clipped parchment note typing lyrics physically onto paper**, wall of paintings framing floating bloomed lyric words.
   - **Symmetrical Exponential Whip Ramps:** Triangular ramp-in -> smear -> ramp-out motion peaks (`4-8` frames) hitting **`100%` onset sync** without harsh jagged cuts.
   - **Dual Caption Layer:** Tiny clean centered subtitle line at bottom margin + expressive bloom-lit animated words floating inside 3D scene depth.
+
+### D6: Tactile Scrapbook-Spatial Lyric (`ssstik.io_1797704927889`)
+- **Palette:** Pure black top/bottom letterbox bookend (`#000000`, `59%`) framing crisp cream paper (`#FCFAF6`, `18%`), forest-desk charcoal (`#262E26`), warm sepia/tan (`#71553B`, `#95836F`), and dusty blueprint cyan (`#82A4AC`).
+- **Signature Moves (Physical Metaphor Chain, Zero Hard-Cut Jarring):**
+  - **Live Polaroid Map Route:** Pinned photo memories hovering over a moving miniature route map (`Jl. Kampus Raya`, animated vehicle marker).
+  - **Docs/Highlighter Wipe:** Split-screen B&W contact sheet + yellow highlight marker sweeping cleanly across typed lyrics.
+  - **Notebook & Ransom Cutouts:** Spiral notebook spread transitioning to dark dotted mat with cutout magazine letters (`B L u r`).
+  - **Blueprint & Magnifying Glass Desk:** Dusty cyan grid with drifting polaroids -> dark emerald desk where a hand holds a brass magnifying glass revealing lyrics inside the lens -> hand holding phone showing a horizontal amber kinetic marquee ticker.
+  - **Calm Minimal Close:** White negative-space finale resolving softly on final lyric + creator credit (`100%` beat/onset sync across the whole piece).
 
 ---
 
