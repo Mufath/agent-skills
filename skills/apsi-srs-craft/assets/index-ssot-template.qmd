@@ -1,0 +1,35 @@
+# Ringkasan Eksekutif & Single Source of Truth (SSOT) Registry {.unnumbered}
+
+Dokumen ini menyajikan Analisis dan Perancangan Sistem Informasi (APSI) serta Spesifikasi Kebutuhan Perangkat Lunak (SRS/BRD) untuk **[Nama Sistem]**. Seluruh analisis disusun berdasarkan inspeksi langsung terhadap kode sumber, skema basis data, dan dokumentasi kebutuhan yang terverifikasi (*zero guessing*).
+
+Status implementasi dibedakan secara tegas menjadi **`[AS-BUILT]`** (terverifikasi berjalan pada kode aktual) dan **`[PLANNED PATCH]`** (rencana perbaikan atau pengembangan berikutnya).
+
+## Daftar Peran dan Aktor Eksternal
+
+| ID SSOT | Nama Peran / Aktor | Basis Implementasi Aktual |
+|---|---|---|
+| `ROL-01` | Publik / Pengunjung | Pengguna tanpa sesi yang mengakses informasi publik. |
+| `ROL-02` | Pengguna Terautentikasi | Pengguna aktif dengan sesi terverifikasi. |
+| `ROL-03` | Admin / Operator | Pengelola operasional sesuai hak akses RBAC. |
+| `EXT-01` | Penyedia Autentikasi | OAuth 2.0 / OIDC eksternal. |
+| `EXT-02` | Penyimpanan Media / CDN | Penyimpanan objek atau berkas unggahan pengguna. |
+
+: Daftar Peran dan Aktor Eksternal Terkunci {#tbl-ssot-roles}
+
+## Peta Modul, Fitur, Use Case, dan Proses DFD
+
+| ID Modul | Nama Modul | ID Fitur | ID Use Case | ID Proses DFD |
+|---|---|---|---|---|
+| `MOD-01` | Portal Informasi Publik | `FR-01` | `UC-01` | `P-1.0` |
+| `MOD-02` | Autentikasi & Manajemen Sesi | `FR-02`, `FR-03` | `UC-02`, `UC-03` | `P-2.0` |
+| `MOD-03` | [Nama Modul Inti] | `FR-04`, `FR-05` | `UC-04`, `UC-05` | `P-3.0` |
+
+: Pemetaan Terkunci Modul, Fitur, Use Case, dan DFD {#tbl-ssot-modules}
+
+## Registri Temuan Audit (`AUD-01` s/d `AUD-XX`)
+
+| ID Audit | Tingkat Risiko | Judul Temuan Teknis | Lokasi Kode / Endpoint | Target Status Penyelesaian |
+|---|---|---|---|---|
+| `AUD-01` | Kritis | [Deskripsi celah singkat] | `[path/file.ts]` (`API-xx`) | `[PLANNED PATCH]` [Ringkasan solusi & kriteria `TC-AUD-01`] |
+
+: Registri Temuan Audit Kode dan Rencana Perbaikan {#tbl-ssot-audits}

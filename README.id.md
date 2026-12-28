@@ -24,6 +24,7 @@ Setiap skill berada di subfoldernya sendiri di dalam `skills/<skill-name>/` dan 
 | [`launch-video-studio`](./skills/launch-video-studio/SKILL.md) | Video Peluncuran & Kit Media Sosial | Alur produksi menyeluruh untuk video peluncuran produk/merek berdurasi 40–60 detik (beserta carousel `4:5`, sampul Reel `9:16`, dan Story loop mulus) menggunakan Remotion dan sintesis audio DSP Python berbasis UI produk nyata. |
 | [`motion-craft`](./skills/motion-craft/SKILL.md) | Motion Graphics Multi-Arketipe | Sistem arahan dan *kinetic craft* lintas-engine untuk 8 arketipe utama (UI morph, iklan brand-flip, editorial minimalis, lyric/AMV/pop 60fps, dunia kamera OS 3D, bumper LED panggung termasuk tirai palindrome `2:1`, film design-system prosedural, dan edit hybrid footage asli) plus bonus B-roll kolase kertas. Mendukung HyperFrames, Remotion, Motion Canvas, Revideo, Manim, GSAP/Playwright, Blender `bpy`, FFmpeg+Python, dan AE ExtendScript. |
 | [`repo-diagram`](./skills/repo-diagram/SKILL.md) | Diagram Arsitektur Interaktif | Diagram arsitektur interaktif ala GitDiagram dari codebase atau spesifikasi sistem mana pun: pemetaan node ke file terverifikasi, zoom level L1/L2/L3, aturan sintaks Mermaid ketat, palet `classDef` aksesibel, dan explorer HTML pan/zoom mandiri dengan pencarian, drawer inspeksi, mode gelap, dan ekspor SVG. |
+| [`apsi-srs-craft`](./skills/apsi-srs-craft/SKILL.md) | Dokumen APSI & SRS/BRD Formal | Penyusunan laporan Analisis & Perancangan Sistem Informasi (APSI) serta SRS/BRD siap cetak memakai Quarto Book (`.qmd` ke `.docx`/`.pdf`), SSOT Registry terkunci, audit `[AS-BUILT]` vs `[PLANNED PATCH]`, matriks RTM, dan diagram Draw.io monokrom baku OMG UML 2.5 / BPMN 2.0. |
 | [`github-craft`](./skills/github-craft/SKILL.md) | Kebersihan GitHub, Dokumen & CI | Alur kerja profesionalisme GitHub menyeluruh: metadata repo, README bilingual bebas em-dash, kebersihan `.gitignore`/secret, Conventional Commits, workflow CI/CD hijau yang diperketat, dan skrip audit PowerShell otomatis. |
 | [`backend-architecture`](./skills/backend-architecture/SKILL.md) | Desain & Arsitektur Backend | Sistem arsitektur backend komprehensif lintas framework dalam 7 referensi dan 3 template: tier berbasis risiko (MVP hingga modular monolith hingga worker asinkron), pemilihan stack/DB, state machine, kontrak API, webhook, keamanan OWASP API, queue/outbox, observability, dan checklist anti-pattern. |
 | [`cloudflare-edge-fullstack`](./skills/cloudflare-edge-fullstack/SKILL.md) | Backend Edge, Keamanan & D1 | Arsitektur berbasis risiko (Tier 1 MVP hingga Tier 3 *high-trust*) untuk aplikasi fullstack single-origin di Cloudflare Workers, Hono, D1 (Drizzle ORM), dan frontend statis: *blind identity* opsional, sesi hash D1, keamanan Edge Cache, constraint SQLite, webhook/upload/Web Push defensif, dan testing D1 `node:sqlite` bersama. |
@@ -39,6 +40,11 @@ agent-skills/
 ├── README.id.md
 ├── LICENSE
 └── skills/
+    ├── apsi-srs-craft/
+    │   ├── SKILL.md
+    │   ├── README.md
+    │   ├── references/
+    │   └── assets/
     ├── backend-architecture/
     │   ├── SKILL.md
     │   ├── README.md

@@ -1,0 +1,53 @@
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "Analisis dan Perancangan Sistem Informasi (APSI) & Spesifikasi Kebutuhan Perangkat Lunak (SRS/BRD): [Nama Sistem]"
+  subtitle: "[Subjudul singkat sistem dan arsitektur utama]"
+  author: "[Nama Penulis / Tim Rekayasa Perangkat Lunak]"
+  date: today
+  chapters:
+    - index.qmd
+    - 01-kebutuhan-sistem.qmd
+    - 02-proses-bisnis.qmd
+    - 03-use-case.qmd
+    - 04-activity.qmd
+    - 05-basis-data.qmd
+    - 06-class-diagram.qmd
+    - 07-sequence-api.qmd
+    - 08-desain-antarmuka.qmd
+    - 09-pengujian-sistem.qmd
+    - 10-rtm-audit.qmd
+
+lang: id
+number-sections: true
+crossref:
+  chapters: false
+toc: true
+toc-depth: 3
+lof: true
+lot: true
+
+format:
+  docx:
+    reference-doc: templates/reference.docx
+    toc: true
+    lof: true
+    lot: true
+    number-sections: true
+    highlight-style: github
+  pdf:
+    documentclass: report
+    papersize: a4
+    geometry:
+      - top=2.5cm
+      - bottom=2.5cm
+      - left=2.5cm
+      - right=2.5cm
+    fontsize: 11pt
+    linestretch: 1.35
+    toc: true
+    lof: true
+    lot: true
+    colorlinks: false
