@@ -64,6 +64,7 @@ Read [references/copy-and-qa-protocol.md](./references/copy-and-qa-protocol.md) 
 - Concise, grounded, human language; no marketing hype, no technical cryptography/DB jargon on user-facing hero/forms, and empathetic non-blaming error states.
 - Context-aware navigation (header CTA adapts when already on the primary action page; route renames update every URL, link, and label completely).
 - Non-spammy placement for support/promo elements (one clean spot rather than repeating across every card).
+- Practical mobile & web polish: in-app browser OAuth warning banner (WhatsApp/IG WebView + copy link), `noValidate` inline accessible form validation instead of native browser tooltips, and clean PWA/Service Worker boundaries (never cache `/api/` or `/admin`, sanitize notification URLs).
 
 ### Phase 6: Localhost Visual & Functional QA (Mandatory)
 Never declare a UI change done after only reading code or running a build:

@@ -54,6 +54,14 @@ Examples:
    ```
 4. If an existing repo fails `eslint` due to pre-existing code debt outside the current task scope, do **not** silently alter app logic to hide lint errors and do **not** leave a red CI badge. Keep CI focused on the verified passing gates (`prisma validate`, `tsc --noEmit`, unit tests) and report the pre-existing lint issues clearly to the user.
 
+### Hardened CI/CD & Production Deploy Rules
+
+- Set `permissions: contents: read` at the workflow root and `persist-credentials: false` on `actions/checkout@v4`.
+- Add `concurrency` with `cancel-in-progress: ${{ github.event_name == 'pull_request' }}` so stale PR runs cancel while active `main` deploys finish safely.
+- Split `verify` and `deploy` jobs, passing built static assets (`dist/`) via `upload-artifact` / `download-artifact` with `retention-days: 1` and setting `environment: production` on the deploy job.
+- Fail fast with an explicit error message if required deployment secrets (e.g., `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`) are unset.
+- In production-facing web repos, include tests verifying that static header files (`public/_headers`) match runtime CSP headers and that any dev-only auth/bypass route fails closed in production and on non-loopback hosts.
+
 ## 4. GitHub Profile Synchronization
 
 Whenever shipping a major new project or completing a portfolio cleanup:

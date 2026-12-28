@@ -26,6 +26,9 @@ AI-written interfaces give themselves away instantly through punctuation, tone, 
 - **Clean Public Footers:** No `/admin` links, no version badges, no hard top divider seams (`border-t`) breaking background flow, and no filler taglines.
 - **Single Non-Spammy Placement for Support / Promo Links:** Never repeat donation, promo, or banner buttons on every single card or section. Choose one intentional, tasteful location (plus clear visibility where users naturally finish an action).
 - **Clickable Inline Policy References:** Whenever a checkbox or helper text references rules or terms ("I have read the rules"), make the referenced word a working clickable link directly to that page.
+- **In-App Browser OAuth Banner (Mobile WebView Reality):** For community apps commonly opened from WhatsApp, Instagram, TikTok, or LINE links, detect in-app browsers via `navigator.userAgent` and render a calm inline banner explaining that Google OAuth is often blocked inside WebViews, with concrete instructions (*Open in Chrome / Safari*) and a one-tap **Copy link** button.
+- **Inline Accessible Form Validation (No Native Browser Tooltips):** Add `noValidate` on custom forms where styling and mobile consistency matter, render clear inline errors right beneath the field (with `aria-invalid` / `role="alert"`), and move focus to the first invalid control on submit instead of relying on cramped native browser popups.
+- **PWA & Service Worker Hygiene:** Never let `sw.js` intercept `/api/` or `/admin` requests; serve `/sw.js` with `Cache-Control: no-cache, must-revalidate`; keep navigation fallbacks network-first to a branded `/offline.html`; and sanitize notification click target URLs (same-origin relative paths only, rejecting `//` and `\`) to prevent open redirects.
 
 ---
 

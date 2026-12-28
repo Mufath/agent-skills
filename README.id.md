@@ -23,7 +23,10 @@ Setiap skill berada di subfoldernya sendiri di dalam `skills/<skill-name>/` dan 
 | [`living-ui-craft`](./skills/living-ui-craft/SKILL.md) | Desain UI/UX, Motion & Anti-Slop | Alur kerja UI/UX menyeluruh untuk web app, landing page, dashboard admin, widget, dan tema kustom. Mencegah tampilan AI slop generik maupun template monokrom yang kaku, menjaga kesetiaan referensi, alur warna mulus, kontrol interaktif modern, performa scroll 60fps, dan QA visual di localhost. |
 | [`launch-video-studio`](./skills/launch-video-studio/SKILL.md) | Video Peluncuran & Kit Media Sosial | Alur produksi menyeluruh untuk video peluncuran produk/merek berdurasi 40–60 detik (beserta carousel `4:5`, sampul Reel `9:16`, dan Story loop mulus) menggunakan Remotion dan sintesis audio DSP Python berbasis UI produk nyata. |
 | [`motion-craft`](./skills/motion-craft/SKILL.md) | Motion Graphics Multi-Arketipe | Sistem arahan dan *kinetic craft* lintas-engine untuk 8 arketipe utama (UI morph, iklan brand-flip, editorial minimalis, lyric/AMV/pop 60fps, dunia kamera OS 3D, bumper LED panggung termasuk tirai palindrome `2:1`, film design-system prosedural, dan edit hybrid footage asli) plus bonus B-roll kolase kertas. Mendukung HyperFrames, Remotion, Motion Canvas, Revideo, Manim, GSAP/Playwright, Blender `bpy`, FFmpeg+Python, dan AE ExtendScript. |
-| [`github-craft`](./skills/github-craft/SKILL.md) | Kebersihan GitHub, Dokumen & CI | Alur kerja profesionalisme GitHub menyeluruh: metadata repo, README bilingual bebas em-dash, kebersihan `.gitignore`/secret, Conventional Commits, workflow CI hijau, dan skrip audit PowerShell otomatis. |
+| [`github-craft`](./skills/github-craft/SKILL.md) | Kebersihan GitHub, Dokumen & CI | Alur kerja profesionalisme GitHub menyeluruh: metadata repo, README bilingual bebas em-dash, kebersihan `.gitignore`/secret, Conventional Commits, workflow CI/CD hijau yang diperketat, dan skrip audit PowerShell otomatis. |
+| [`backend-architecture`](./skills/backend-architecture/SKILL.md) | Desain & Arsitektur Backend | Sistem arsitektur backend komprehensif lintas framework dalam 7 referensi dan 3 template: tier berbasis risiko (MVP hingga modular monolith hingga worker asinkron), pemilihan stack/DB, state machine, kontrak API, webhook, keamanan OWASP API, queue/outbox, observability, dan checklist anti-pattern. |
+| [`cloudflare-edge-fullstack`](./skills/cloudflare-edge-fullstack/SKILL.md) | Backend Edge, Keamanan & D1 | Arsitektur berbasis risiko (Tier 1 MVP hingga Tier 3 *high-trust*) untuk aplikasi fullstack single-origin di Cloudflare Workers, Hono, D1 (Drizzle ORM), dan frontend statis: *blind identity* opsional, sesi hash D1, keamanan Edge Cache, constraint SQLite, webhook/upload/Web Push defensif, dan testing D1 `node:sqlite` bersama. |
+| [`interactive-story-web`](./skills/interactive-story-web/SKILL.md) | Cerita Web Interaktif & Rekap | Rekap web interaktif layar penuh ramah ponsel (gaya *Wrapped*): ritme bab, *anti-skip reveal*, minigame deterministik `Mulberry32`, audio berbasis gestur dengan *auto-ducking* SFX, latar *GPU-compositor*, avatar offline, dan kartu bagikan Canvas ramah privasi. |
 
 ---
 
@@ -35,12 +38,26 @@ agent-skills/
 ├── README.id.md
 ├── LICENSE
 └── skills/
+    ├── backend-architecture/
+    │   ├── SKILL.md
+    │   ├── README.md
+    │   ├── references/
+    │   └── assets/
+    ├── cloudflare-edge-fullstack/
+    │   ├── SKILL.md
+    │   ├── README.md
+    │   ├── references/
+    │   └── assets/
     ├── github-craft/
     │   ├── SKILL.md
     │   ├── README.md
     │   ├── references/
     │   ├── assets/
     │   └── scripts/
+    ├── interactive-story-web/
+    │   ├── SKILL.md
+    │   ├── README.md
+    │   └── references/
     ├── launch-video-studio/
     │   ├── SKILL.md
     │   ├── README.md
