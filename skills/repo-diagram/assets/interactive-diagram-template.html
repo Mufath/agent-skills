@@ -237,6 +237,26 @@
     [data-theme="dark"] .stage svg .divider path {
       stroke: #475569 !important;
     }
+    .stage svg .edgeLabel rect,
+    .stage svg .labelBkg {
+      rx: 5px;
+      ry: 5px;
+      fill: var(--surface) !important;
+      background-color: var(--surface) !important;
+      stroke: var(--border) !important;
+      stroke-width: 0.75px !important;
+      opacity: 1 !important;
+    }
+    .stage svg .er.relationshipLabelBox,
+    .stage svg .relationshipLabelBox {
+      fill: var(--surface) !important;
+      stroke: var(--border) !important;
+      stroke-width: 0.75px !important;
+      opacity: 1 !important;
+    }
+    .stage svg .cluster-label text {
+      font-weight: 700 !important;
+    }
 
     .legend {
       position: fixed;
@@ -841,9 +861,16 @@
           securityLevel: 'strict',
           theme: 'base',
           themeVariables: MERMAID_THEME_VARS[state.theme],
-          flowchart: { curve: 'basis', htmlLabels: false, padding: 14, nodeSpacing: 36, rankSpacing: 54 },
-          sequence: { useMaxWidth: false, actorMargin: 42, messageMargin: 32 },
-          er: { useMaxWidth: false, entityPadding: 14 },
+          flowchart: {
+            curve: 'stepBefore',
+            htmlLabels: false,
+            padding: 14,
+            nodeSpacing: 34,
+            rankSpacing: 68,
+            subGraphTitleMargin: { top: 8, bottom: 12 }
+          },
+          sequence: { useMaxWidth: false, actorMargin: 44, messageMargin: 34 },
+          er: { useMaxWidth: false, entityPadding: 14, minEntityWidth: 140, layoutDirection: 'TB' },
           state: { useMaxWidth: false },
           fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif"
         });

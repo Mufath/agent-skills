@@ -150,7 +150,12 @@ flowchart TB
 Keep participant count `<= 6`, use `autonumber`, and show both happy path and critical guard/failure branch (`alt`/`else`).
 
 ### C. L3 Schema (`erDiagram`)
-Focus on **core tables and keys** (3-6 key columns per table, not every single timestamp column unless critical). Quote attribute comments only if needed and avoid spaces inside attribute names.
+Focus on **core tables and keys** (3-6 key columns per table, never mix populated tables with empty bare boxes) and **declare entities before relationships** so Mermaid places hub tables cleanly without diagonal lines cutting across other boxes. Quote attribute comments only if needed and avoid spaces inside attribute names.
 
 ### D. L3 Lifecycle (`stateDiagram-v2`)
 Use clear lowercase state names matching the real DB enum values (`pending`, `approved`, `rejected`, `published`, `takedown`), always showing `[*]` start and terminal states.
+
+### E. Anti-Spaghetti Routing Rules
+- **Collapse high fan-in into subgraph bus edges:** when 5+ route handlers all hit the same database or alert sink, connect the **API subgraph** once (`layer_api -->|"Drizzle ORM"| db_main`, `layer_api -.->|"Alerts (4 routes)"| telegram_ext`) instead of drawing 9 crossing spaghetti wires through labels, and keep exact per-route callers in the Inspector Drawer JSON.
+- **Stack wide layers vertically with `~~~`:** inside large subgraphs (e.g., 8 API routes), group into 2 balanced rows connected with an invisible link (`grp_user_api ~~~ grp_ops_api`) to prevent ultra-wide 4:1 layouts.
+- **Use orthogonal `stepBefore` edges + solid capsule label backgrounds** (`fill: var(--surface); stroke: var(--border); opacity: 1`) so arrows never cut unreadably behind floating edge text.
