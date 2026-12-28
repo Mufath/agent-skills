@@ -170,7 +170,16 @@
       border-color: var(--accent);
       color: #FFFFFF;
     }
-    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-primary:hover {
+      background: #1E40AF;
+      border-color: #1E40AF;
+      color: #FFFFFF;
+    }
+    [data-theme="dark"] .btn-primary:hover {
+      background: #3B82F6;
+      border-color: #3B82F6;
+      color: #FFFFFF;
+    }
 
     .zoom-readout {
       font-family: 'JetBrains Mono', ui-monospace, monospace;
@@ -880,7 +889,7 @@
             cycleBreakingStrategy: 'GREEDY'
           },
           flowchart: {
-            curve: 'linear',
+            curve: view.type === 'state' ? 'basis' : 'linear',
             htmlLabels: false,
             padding: 14,
             nodeSpacing: 34,
@@ -891,12 +900,12 @@
           er: { useMaxWidth: false, entityPadding: 14, minEntityWidth: 140, layoutDirection: 'TB' },
           state: {
             useMaxWidth: false,
-            curve: 'linear',
-            nodeSpacing: 60,
-            rankSpacing: 70,
-            padding: 14,
-            dividerMargin: 18,
-            sizeUnit: 6
+            curve: 'basis',
+            nodeSpacing: 44,
+            rankSpacing: 52,
+            padding: 12,
+            dividerMargin: 12,
+            sizeUnit: 5
           },
           fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif"
         });

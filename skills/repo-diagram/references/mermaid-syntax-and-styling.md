@@ -154,8 +154,8 @@ Focus on **core tables and keys** (3-6 key columns per table, never mix populate
 
 ### D. L3 Lifecycle (`stateDiagram-v2`)
 - Use clear lowercase state names matching real DB enum values (`pending`, `approved`, `rejected`, `published`, `takedown`).
-- When showing 2+ independent entities in one chart, wrap **each** entity in its own composite state (`state "Order Lifecycle" as order_life { ... }`) and avoid sharing the exact same state ID across sibling composites (e.g., use `rejected_cap` + a short note if both entities share a DB enum name like `rejected`).
-- Keep transition labels concise (`<= 3` words) and increase `state: { nodeSpacing: 60, rankSpacing: 70, padding: 14, curve: 'linear' }` so labels never touch neighboring arrows or boxes.
+- When showing 2+ independent entities in one chart, wrap **each** entity in its own composite state (`state "Order Lifecycle" as order_life { ... }`). Alias duplicate DB enum names cleanly (`state "rejected" as cap_rejected`) instead of attaching an external `note right of`, which stretches sibling composite containers vertically with dead whitespace.
+- Keep transition labels concise (`<= 3` words) and use `state: { curve: 'basis', nodeSpacing: 44, rankSpacing: 52, padding: 12 }` for smooth, balanced UML state curves (avoid `curve: 'linear'` on `stateDiagram-v2`, which looks jagged).
 
 ### E. Clean Layout & Anti-Spaghetti Rules
 - **Use Mermaid v11 `@mermaid-js/layout-elk` (`layout: 'elk'`) for `flowchart TB` architecture maps** (with automatic fallback to `dagre` when offline/unavailable). ELK produces the crisp, symmetrical, 90-degree orthogonal routing with straight perpendicular arrowheads seen in GitHub's native Mermaid viewer. Avoid `curve: 'stepBefore'` under `dagre`, because its final horizontal jog bends vertical arrowheads sideways above target boxes.
