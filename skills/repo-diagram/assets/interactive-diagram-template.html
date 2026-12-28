@@ -64,8 +64,7 @@
       padding: 10px 14px;
       border-radius: 14px;
       border: 1px solid var(--border);
-      background: color-mix(in srgb, var(--surface) 92%, transparent);
-      backdrop-filter: blur(10px);
+      background: var(--surface);
       box-shadow: var(--shadow);
     }
 
@@ -196,7 +195,7 @@
       top: 0;
       left: 0;
       transform-origin: 0 0;
-      padding: 96px 64px 80px;
+      padding: 0;
       will-change: transform;
     }
 
@@ -225,6 +224,20 @@
       stroke-width: 3px !important;
     }
 
+    [data-theme="dark"] .stage svg .row-rect-odd path,
+    [data-theme="dark"] .stage svg .row-rect-odd rect,
+    [data-theme="dark"] .stage svg .attributeBoxOdd {
+      fill: #1E293B !important;
+    }
+    [data-theme="dark"] .stage svg .row-rect-even path,
+    [data-theme="dark"] .stage svg .row-rect-even rect,
+    [data-theme="dark"] .stage svg .attributeBoxEven {
+      fill: #0F172A !important;
+    }
+    [data-theme="dark"] .stage svg .divider path {
+      stroke: #475569 !important;
+    }
+
     .legend {
       position: fixed;
       bottom: 14px;
@@ -236,8 +249,7 @@
       padding: 8px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: color-mix(in srgb, var(--surface) 92%, transparent);
-      backdrop-filter: blur(8px);
+      background: var(--surface);
       font-size: 11px;
       color: var(--text-secondary);
     }
@@ -253,15 +265,16 @@
     .hint {
       position: fixed;
       bottom: 14px;
-      right: 14px;
+      left: 50%;
+      transform: translateX(-50%);
       z-index: 15;
       font-size: 11px;
       color: var(--text-secondary);
-      padding: 7px 11px;
+      padding: 7px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: color-mix(in srgb, var(--surface) 92%, transparent);
-      backdrop-filter: blur(8px);
+      background: var(--surface);
+      white-space: nowrap;
     }
 
     .drawer {
@@ -393,8 +406,11 @@
       z-index: 30;
     }
 
-    @media (max-width: 720px) {
+    @media (max-width: 1080px) {
       .hint { display: none; }
+    }
+
+    @media (max-width: 720px) {
       .search-input { width: 120px; }
       .drawer { top: auto; left: 10px; right: 10px; bottom: 10px; width: auto; max-height: 56vh; }
     }
@@ -543,6 +559,83 @@
       ].join('\n')
     };
 
+    const MERMAID_THEME_VARS = {
+      light: {
+        background: '#FAF8F5',
+        fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
+        primaryColor: '#E0E7FF',
+        primaryBorderColor: '#4F46E5',
+        primaryTextColor: '#1C1917',
+        secondaryColor: '#E0F2FE',
+        secondaryBorderColor: '#0284C7',
+        secondaryTextColor: '#0C4A6E',
+        tertiaryColor: '#F4F0E8',
+        tertiaryBorderColor: '#CBD5E1',
+        tertiaryTextColor: '#1C1917',
+        mainBkg: '#FFFFFF',
+        nodeBorder: '#94A3B8',
+        clusterBkg: '#F4F0E8',
+        clusterBorder: '#CBD5E1',
+        titleColor: '#1C1917',
+        textColor: '#1C1917',
+        lineColor: '#475569',
+        edgeLabelBackground: '#FAF8F5',
+        actorBkg: '#E0F2FE',
+        actorBorder: '#0284C7',
+        actorTextColor: '#0C4A6E',
+        actorLineColor: '#94A3B8',
+        signalColor: '#334155',
+        signalTextColor: '#1C1917',
+        labelBoxBkgColor: '#FFFFFF',
+        labelBoxBorderColor: '#CBD5E1',
+        labelTextColor: '#1C1917',
+        noteBkgColor: '#FEF3C7',
+        noteBorderColor: '#D97706',
+        noteTextColor: '#78350F',
+        activationBkgColor: '#DBEAFE',
+        activationBorderColor: '#2563EB',
+        attributeBackgroundColorOdd: '#FFFFFF',
+        attributeBackgroundColorEven: '#F8FAFC'
+      },
+      dark: {
+        background: '#0F172A',
+        fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
+        primaryColor: '#312E81',
+        primaryBorderColor: '#818CF8',
+        primaryTextColor: '#F1F5F9',
+        secondaryColor: '#0C4A6E',
+        secondaryBorderColor: '#38BDF8',
+        secondaryTextColor: '#E0F2FE',
+        tertiaryColor: '#1E293B',
+        tertiaryBorderColor: '#475569',
+        tertiaryTextColor: '#F1F5F9',
+        mainBkg: '#1E293B',
+        nodeBorder: '#64748B',
+        clusterBkg: '#1E293B',
+        clusterBorder: '#475569',
+        titleColor: '#F1F5F9',
+        textColor: '#F1F5F9',
+        lineColor: '#94A3B8',
+        edgeLabelBackground: '#0F172A',
+        actorBkg: '#0C4A6E',
+        actorBorder: '#38BDF8',
+        actorTextColor: '#E0F2FE',
+        actorLineColor: '#475569',
+        signalColor: '#CBD5E1',
+        signalTextColor: '#F1F5F9',
+        labelBoxBkgColor: '#1E293B',
+        labelBoxBorderColor: '#475569',
+        labelTextColor: '#F1F5F9',
+        noteBkgColor: '#451A03',
+        noteBorderColor: '#FBBF24',
+        noteTextColor: '#FEF3C7',
+        activationBkgColor: '#1E3A8A',
+        activationBorderColor: '#60A5FA',
+        attributeBackgroundColorOdd: '#1E293B',
+        attributeBackgroundColorEven: '#0F172A'
+      }
+    };
+
     const data = JSON.parse(document.getElementById('diagram-data').textContent || '{}');
     const nodesMap = data.nodes || {};
     const views = Array.isArray(data.views) ? data.views : [];
@@ -554,6 +647,8 @@
       scale: 1,
       tx: 0,
       ty: 0,
+      natW: 800,
+      natH: 600,
       dragging: false,
       startX: 0,
       startY: 0,
@@ -561,6 +656,7 @@
     };
 
     const viewport = document.getElementById('viewport');
+    const topbar = document.querySelector('.topbar');
     const stage = document.getElementById('stage');
     const zoomReadout = document.getElementById('zoom-readout');
     const tabsEl = document.getElementById('view-tabs');
@@ -599,29 +695,24 @@
 
     function fitToViewport() {
       const svg = stage.querySelector('svg');
-      if (!svg) return;
+      if (!svg || !state.natW || !state.natH) return;
       const vw = viewport.clientWidth;
       const vh = viewport.clientHeight;
-      const padTop = 92;
-      const padBottom = 60;
-      const padSide = 40;
-      const box = svg.getBoundingClientRect();
-      const natW = box.width / (state.scale || 1);
-      const natH = box.height / (state.scale || 1);
-      if (!natW || !natH) return;
-      const fitScale = Math.min(
-        (vw - padSide * 2) / natW,
-        (vh - padTop - padBottom) / natH,
-        1.15
-      );
-      state.scale = Math.max(0.2, Math.min(3, fitScale));
-      state.tx = (vw - natW * state.scale) / 2 - 64 * state.scale;
-      state.ty = padTop + (vh - padTop - padBottom - natH * state.scale) / 2 - 96 * state.scale;
+      const topBarBottom = topbar ? topbar.getBoundingClientRect().bottom : 72;
+      const padTop = topBarBottom + 20;
+      const padBottom = 64;
+      const padSide = 32;
+      const availW = Math.max(200, vw - padSide * 2);
+      const availH = Math.max(200, vh - padTop - padBottom);
+      const fitScale = Math.min(availW / state.natW, availH / state.natH, 1.4);
+      state.scale = Math.max(0.15, Math.min(4, fitScale));
+      state.tx = (vw - state.natW * state.scale) / 2;
+      state.ty = padTop + (availH - state.natH * state.scale) / 2;
       applyTransform();
     }
 
     function zoomAround(cx, cy, factor) {
-      const next = Math.max(0.2, Math.min(3.5, state.scale * factor));
+      const next = Math.max(0.15, Math.min(4, state.scale * factor));
       const ratio = next / state.scale;
       state.tx = cx - (cx - state.tx) * ratio;
       state.ty = cy - (cy - state.ty) * ratio;
@@ -748,14 +839,39 @@
         mermaid.initialize({
           startOnLoad: false,
           securityLevel: 'strict',
-          theme: state.theme === 'dark' ? 'dark' : 'default',
-          flowchart: { curve: 'basis', htmlLabels: false, padding: 14 },
+          theme: 'base',
+          themeVariables: MERMAID_THEME_VARS[state.theme],
+          flowchart: { curve: 'basis', htmlLabels: false, padding: 14, nodeSpacing: 36, rankSpacing: 54 },
+          sequence: { useMaxWidth: false, actorMargin: 42, messageMargin: 32 },
+          er: { useMaxWidth: false, entityPadding: 14 },
+          state: { useMaxWidth: false },
           fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif"
         });
         const renderId = `diagram-${view.id}-${Date.now()}`;
         const { svg } = await mermaid.render(renderId, composeMermaid(view));
-        state.lastSvg = svg;
         stage.innerHTML = svg;
+
+        const svgEl = stage.querySelector('svg');
+        if (svgEl) {
+          const vb = svgEl.viewBox && svgEl.viewBox.baseVal;
+          let natW = vb && vb.width ? vb.width : 0;
+          let natH = vb && vb.height ? vb.height : 0;
+          if (!natW || !natH) {
+            const bb = svgEl.getBBox();
+            natW = bb.width + 24;
+            natH = bb.height + 24;
+          }
+          state.natW = Math.ceil(natW);
+          state.natH = Math.ceil(natH);
+          svgEl.setAttribute('width', String(state.natW));
+          svgEl.setAttribute('height', String(state.natH));
+          svgEl.style.width = `${state.natW}px`;
+          svgEl.style.height = `${state.natH}px`;
+          svgEl.style.maxWidth = 'none';
+          state.lastSvg = svgEl.outerHTML;
+        } else {
+          state.lastSvg = svg;
+        }
 
         stage.querySelectorAll('svg .node').forEach((el) => {
           const id = extractNodeId(el);
