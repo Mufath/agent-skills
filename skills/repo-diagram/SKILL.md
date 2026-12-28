@@ -1,0 +1,57 @@
+---
+name: repo-diagram
+description: >-
+  Generate GitDiagram-style interactive, clickable architecture diagrams from any codebase or system
+  spec using Mermaid.js and a standalone pan/zoom HTML explorer. Use whenever asked to visualize a
+  repository, create a GitDiagram, map codebase architecture, draw system/sequence/ERD/state
+  diagrams, embed clickable architecture maps in READMEs, or build an interactive diagram viewer.
+---
+
+# Repo Diagram
+
+Turn any codebase, folder, or system specification into a **verified, readable, clickable architecture diagram** inspired by **GitDiagram** (`gitdiagram.com`), exported either as GitHub-ready Mermaid Markdown, a standalone interactive pan/zoom HTML explorer, or both.
+
+## Non-Negotiable Standards
+
+1. **Code truth over guesses.** Inspect the real repository tree, manifests (`package.json`, `wrangler.jsonc`, `pyproject.toml`, `go.mod`, etc.), entrypoints, routes, DB schemas, external SDKs, and README before drawing a single node. Never invent ghost services or unverified folders.
+2. **Every node maps to real files.** Maintain an explicit `nodeId -> real repo path` table and confirm every path exists on disk before rendering. For GitHub repos, link nodes to exact `blob/<branch>/<path>` or `tree/<branch>/<dir>` URLs.
+3. **Architecture summary first, Mermaid second.** Write a short structured mental model (system type, layers, main flows, external dependencies) before generating diagram code so groupings stay logical rather than copying a raw folder dump.
+4. **Stay readable with zoom levels (no 80-node spaghetti).** Keep Overview (`L1`) diagrams to **10-22 nodes across 3-5 layered subgraphs**. Put deep module mechanics, request sequences, and DB schemas into focused `L2`/`L3` views instead of cramming everything into one chart.
+5. **Strict Mermaid syntax safety.** Always quote labels containing special characters, avoid reserved node IDs (`end`, `graph`, `class`, `style`, `subgraph`, `default`, `click`), avoid raw HTML tags for maximum renderer portability, and keep edge labels concise (`<= 4` words).
+6. **Accessible semantic color hierarchy (no neon slop).** Use cohesive, high-contrast, colorblind-friendly `classDef` fills (Sky = Client, Blue = API/Core, Emerald = Data/Storage, Amber = External, Rose = Security/Middleware, Slate = Jobs/CI/Infra) rather than random default yellows or glowing dark neon gradients.
+7. **Safe interactivity everywhere.** In standalone HTML explorers, keep Mermaid at `securityLevel: 'strict'` and wire click handlers safely in JavaScript onto node groups to open an inspector drawer. In Markdown/README files, pair `click` directives with a clickable Markdown **Component-to-Path table** below the diagram (because some strict Markdown viewers strip Mermaid `click` links).
+
+---
+
+## Workflow
+
+### Phase 1: Repository Discovery & Component Mapping
+Read [references/repo-mapping-and-zoom-levels.md](./references/repo-mapping-and-zoom-levels.md):
+1. List the directory tree while ignoring noise (`node_modules`, `dist`, `.git`, build caches, lockfiles).
+2. Read key manifests, entrypoint files, routes/controllers, schema/migrations, external integration helpers, and CI workflows.
+3. Pick the right view(s) for the request:
+   - **L1 System Overview (`flowchart TB` or `LR`)**: Default GitDiagram-style repo map (10-22 nodes, 3-5 subgraphs).
+   - **L2 Deep-Dive Flow (`flowchart LR` or `sequenceDiagram`)**: One critical lifecycle (auth/OAuth, upload, webhook, moderation, queue).
+   - **L3 Data / Lifecycle (`erDiagram` or `stateDiagram-v2`)**: Tables/relations or explicit entity status transitions.
+4. Draft the **Architecture Summary** and **Component-to-Path Mapping Table**, verifying every path exists.
+
+### Phase 2: Mermaid Authoring & Semantic Styling
+Read [references/mermaid-syntax-and-styling.md](./references/mermaid-syntax-and-styling.md):
+- Choose clean, semantic `node_id` names (lowercase `snake_case`, zero reserved words).
+- Organize layers logically (Clients/UI -> Middleware/API/Core -> Data/Storage -> External APIs -> Async/CI).
+- Apply a matching semantic `classDef` palette (Light Paper or Dark Slate) and add a short inline legend when using 4+ colors.
+- Attach `click` directives for GitHub/local targets AND double-check every label for quoting and syntax validity.
+
+### Phase 3: Choose Output Format(s)
+- **Markdown / README / Docs:** Emit the clean `mermaid` code block, concise architecture summary, and clickable Component-to-Path table right beneath it.
+- **Interactive HTML Explorer (GitDiagram-like UX):** Copy [assets/interactive-diagram-template.html](./assets/interactive-diagram-template.html) (e.g., `docs/architecture-diagram.html`), populate the embedded `DIAGRAM_DATA` JSON following [assets/diagram-data.example.json](./assets/diagram-data.example.json), and support multi-view tabs, pan/zoom, live node search, click-to-inspect drawer, light/dark toggle, Copy Mermaid, and Export SVG.
+- **Visual Verification:** When producing HTML, open it locally in a browser (or check JS syntax with `node --check`) to confirm Mermaid renders with zero syntax errors, zero clipped labels, smooth pan/zoom, and working node clicks.
+
+---
+
+## Bundled Files
+
+- [references/repo-mapping-and-zoom-levels.md](./references/repo-mapping-and-zoom-levels.md) - Repo sampling rules, Architecture Summary + Component-to-Path mapping table, L1/L2/L3 zoom budgeting, and monorepo guidance.
+- [references/mermaid-syntax-and-styling.md](./references/mermaid-syntax-and-styling.md) - Strict syntax safety checklist, reserved keyword list, Light Paper & Dark Slate `classDef` palettes, clickable `click` rules, and `flowchart` / `sequenceDiagram` / `erDiagram` / `stateDiagram-v2` recipes.
+- [assets/interactive-diagram-template.html](./assets/interactive-diagram-template.html) - Self-contained, XSS-safe, zero-slop interactive Mermaid explorer (pan/zoom, search, multi-view tabs, click-to-inspect drawer, theme toggle, SVG export, copy Mermaid).
+- [assets/diagram-data.example.json](./assets/diagram-data.example.json) - Example `DIAGRAM_DATA` schema powering the interactive HTML explorer.

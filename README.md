@@ -23,6 +23,7 @@ Each skill lives in its own isolated subfolder under `skills/<skill-name>/` and 
 | [`living-ui-craft`](./skills/living-ui-craft/SKILL.md) | UI/UX Design, Motion & Anti-Slop | End-to-end UI/UX workflow for web apps, landing pages, admin dashboards, widgets, and custom themes. Prevents both generic AI slop and sterile monochrome "unslop" templates, enforcing reference fidelity, zero-seam color flow, modern interactive controls, 60fps scroll performance, and localhost visual QA. |
 | [`launch-video-studio`](./skills/launch-video-studio/SKILL.md) | Launch Videos & Social Media Kits | End-to-end production workflow for 40–60s product and brand launch videos (plus cohesive `4:5` carousels, `9:16` Reel covers, and seamless Story loops) using Remotion and Python DSP audio synthesis grounded in real product UI. |
 | [`motion-craft`](./skills/motion-craft/SKILL.md) | Multi-Archetype Motion Graphics | Engine-agnostic direction and kinetic craft system across 8 curated archetypes (UI morphs, brand-flip ads, restrained editorial, 60fps lyric/AMV/pop edits, 3D OS camera worlds, stage LED bumpers including `2:1` palindrome curtains, procedural design-system films, and real-footage hybrid edits) plus bonus paper-collage B-roll. Works with HyperFrames, Remotion, Motion Canvas, Revideo, Manim, GSAP/Playwright, Blender `bpy`, FFmpeg+Python, and AE ExtendScript. |
+| [`repo-diagram`](./skills/repo-diagram/SKILL.md) | Interactive Codebase Diagrams | GitDiagram-style clickable architecture diagrams from any codebase or system spec: verified node-to-path mapping, L1/L2/L3 zoom budgeting, strict Mermaid syntax safety, accessible `classDef` palettes, and a standalone pan/zoom HTML explorer with search, inspector drawer, dark mode, and SVG export. |
 | [`github-craft`](./skills/github-craft/SKILL.md) | GitHub Hygiene, Docs & CI | End-to-end GitHub professionalism workflow: repo metadata, zero-em-dash bilingual READMEs, `.gitignore`/secret hygiene, Conventional Commits, hardened green-only CI/CD workflows, and automated PowerShell repo/profile audits. |
 | [`backend-architecture`](./skills/backend-architecture/SKILL.md) | Backend Design & Architecture | Comprehensive, framework-agnostic backend architecture system across 7 references and 3 templates: risk-scoped tiers (MVP to modular monolith to async workers), stack/DB selection, state machines, API contracts, webhooks, OWASP API security, queues/outbox, observability, and anti-pattern checklists. |
 | [`cloudflare-edge-fullstack`](./skills/cloudflare-edge-fullstack/SKILL.md) | Edge Backend, Security & D1 | Risk-scoped (Tier 1 MVP to Tier 3 high-trust) architecture for single-origin Cloudflare Workers, Hono, D1 (Drizzle ORM), and static frontends: opt-in blind-identity auth, hashed sessions, Edge Cache safety, SQLite constraints, defensive webhooks/uploads/Web Push, and shared `node:sqlite` D1 testing. |
@@ -69,12 +70,17 @@ agent-skills/
     │   ├── README.md
     │   ├── references/
     │   └── assets/
-    └── motion-craft/
+    ├── motion-craft/
+    │   ├── SKILL.md
+    │   ├── README.md
+    │   ├── references/
+    │   ├── assets/
+    │   └── scripts/
+    └── repo-diagram/
         ├── SKILL.md
         ├── README.md
         ├── references/
-        ├── assets/
-        └── scripts/
+        └── assets/
 ```
 
 ---

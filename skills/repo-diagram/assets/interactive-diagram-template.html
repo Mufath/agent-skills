@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Architecture Diagram Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --dot: rgba(28, 25, 23, 0.10);
+      --surface: #FFFFFF;
+      --surface-soft: #F4F0E8;
+      --text: #1C1917;
+      --text-secondary: #57534E;
+      --border: rgba(28, 25, 23, 0.12);
+      --accent: #1D4ED8;
+      --accent-soft: #EFF6FF;
+      --shadow: 0 4px 20px rgba(28, 25, 23, 0.08);
+      --highlight: #2563EB;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0F172A;
+      --dot: rgba(148, 163, 184, 0.14);
+      --surface: #1E293B;
+      --surface-soft: #0B1220;
+      --text: #F1F5F9;
+      --text-secondary: #94A3B8;
+      --border: rgba(148, 163, 184, 0.22);
+      --accent: #60A5FA;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --highlight: #38BDF8;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--text);
+    }
+
+    .topbar {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-branch {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      width: 165px;
+      padding: 6px 10px;
+      font: inherit;
+      font-size: 12px;
+      color: var(--text);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .search-input:focus { border-color: var(--accent); }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn:hover { background: var(--surface-soft); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
+
+    .zoom-readout {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 11px;
+      color: var(--text-secondary);
+      min-width: 42px;
+      text-align: center;
+    }
+
+    .viewport {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .viewport.dragging { cursor: grabbing; }
+
+    .stage {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: 0 0;
+      padding: 96px 64px 80px;
+      will-change: transform;
+    }
+
+    .stage svg {
+      display: block;
+      max-width: none !important;
+      user-select: none;
+    }
+
+    .stage svg .node.interactive-node {
+      cursor: pointer;
+      transition: opacity 150ms ease, filter 150ms ease;
+    }
+
+    .stage svg .node.interactive-node:hover rect,
+    .stage svg .node.interactive-node:hover polygon,
+    .stage svg .node.interactive-node:hover path {
+      filter: brightness(0.97);
+    }
+
+    .stage svg .node.is-dimmed { opacity: 0.25; }
+    .stage svg .node.is-selected rect,
+    .stage svg .node.is-selected polygon,
+    .stage svg .node.is-selected path {
+      stroke: var(--highlight) !important;
+      stroke-width: 3px !important;
+    }
+
+    .legend {
+      position: fixed;
+      bottom: 14px;
+      left: 14px;
+      z-index: 15;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(8px);
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      border: 1px solid rgba(0, 0, 0, 0.18);
+    }
+
+    .hint {
+      position: fixed;
+      bottom: 14px;
+      right: 14px;
+      z-index: 15;
+      font-size: 11px;
+      color: var(--text-secondary);
+      padding: 7px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(8px);
+    }
+
+    .drawer {
+      position: fixed;
+      top: 76px;
+      right: 14px;
+      bottom: 54px;
+      width: min(360px, calc(100vw - 28px));
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      transform: translateX(calc(100% + 28px));
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+    }
+
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 16px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-body {
+      padding: 14px 16px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .layer-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: capitalize;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .drawer-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .drawer-summary {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .section-label {
+      margin: 0 0 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .path-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .path-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      text-decoration: none;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 11.5px;
+      word-break: break-all;
+    }
+
+    .path-link:hover { border-color: var(--accent); color: var(--accent); }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .node-chip {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font: inherit;
+      font-size: 12px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .node-chip:hover { border-color: var(--accent); color: var(--accent); }
+
+    .status-box {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      max-width: 520px;
+      padding: 18px 22px;
+      border-radius: 14px;
+      border: 1px solid #FCA5A5;
+      background: #FEF2F2;
+      color: #7F1D1D;
+      font-size: 13px;
+      line-height: 1.5;
+      display: none;
+      z-index: 30;
+    }
+
+    @media (max-width: 720px) {
+      .hint { display: none; }
+      .search-input { width: 120px; }
+      .drawer { top: auto; left: 10px; right: 10px; bottom: 10px; width: auto; max-height: 56vh; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="brand-title" id="repo-title">Architecture Explorer</span>
+      <span class="brand-branch" id="repo-branch">main</span>
+    </div>
+    <nav class="tabs" id="view-tabs" aria-label="Diagram views"></nav>
+    <div class="controls">
+      <input class="search-input" id="search-input" type="search" placeholder="Search nodes..." aria-label="Search diagram nodes" />
+      <button class="btn" id="zoom-out" type="button" title="Zoom out">-</button>
+      <span class="zoom-readout" id="zoom-readout">100%</span>
+      <button class="btn" id="zoom-in" type="button" title="Zoom in">+</button>
+      <button class="btn" id="zoom-fit" type="button">Fit</button>
+      <button class="btn" id="theme-toggle" type="button">Dark</button>
+      <button class="btn" id="copy-mmd" type="button">Copy Mermaid</button>
+      <button class="btn btn-primary" id="export-svg" type="button">Export SVG</button>
+    </div>
+  </header>
+
+  <main class="viewport" id="viewport" aria-label="Interactive architecture diagram canvas">
+    <div class="stage" id="stage"></div>
+  </main>
+
+  <aside class="drawer" id="drawer" aria-label="Component details" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <span class="layer-pill" id="drawer-layer">component</span>
+        <h2 class="drawer-title" id="drawer-title">Select a node</h2>
+      </div>
+      <button class="btn" id="drawer-close" type="button" aria-label="Close details">x</button>
+    </div>
+    <div class="drawer-body">
+      <p class="drawer-summary" id="drawer-summary"></p>
+      <div id="drawer-paths-wrap">
+        <h3 class="section-label">Source Paths</h3>
+        <ul class="path-list" id="drawer-paths"></ul>
+      </div>
+      <div id="drawer-in-wrap">
+        <h3 class="section-label">Incoming</h3>
+        <div class="chip-row" id="drawer-in"></div>
+      </div>
+      <div id="drawer-out-wrap">
+        <h3 class="section-label">Outgoing</h3>
+        <div class="chip-row" id="drawer-out"></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="legend" aria-label="Layer legend">
+    <span class="legend-item"><span class="swatch" style="background:#E0F2FE"></span>Client</span>
+    <span class="legend-item"><span class="swatch" style="background:#E0E7FF"></span>Backend</span>
+    <span class="legend-item"><span class="swatch" style="background:#DCFCE7"></span>Data</span>
+    <span class="legend-item"><span class="swatch" style="background:#FEF3C7"></span>External</span>
+    <span class="legend-item"><span class="swatch" style="background:#FFE4E6"></span>Security</span>
+    <span class="legend-item"><span class="swatch" style="background:#F1F5F9"></span>Infra / CI</span>
+  </div>
+
+  <div class="hint">Drag to pan | Scroll to zoom | Click a node to inspect | Esc to close</div>
+  <div class="status-box" id="status-box" role="alert"></div>
+
+  <!-- Replace DIAGRAM_DATA below with your repository's generated JSON -->
+  <script id="diagram-data" type="application/json">
+  {
+    "repo": "owner/my-app",
+    "branch": "main",
+    "githubBaseUrl": "https://github.com/owner/my-app",
+    "summary": "Replace this JSON with your verified repo diagram data.",
+    "views": [
+      {
+        "id": "overview",
+        "label": "Overview (L1)",
+        "type": "flowchart",
+        "mermaid": "flowchart TB\n  subgraph layer_client [\"Client Layer\"]\n    web_ui[\"Web App & React UI\"]\n  end\n  subgraph layer_api [\"API & Security Layer\"]\n    sec_mw[\"Security & CSRF Middleware\"]\n    api_router[\"API Router & Services\"]\n  end\n  subgraph layer_data [\"Data Layer\"]\n    db_main[(\"Primary SQL Database\")]\n  end\n  subgraph layer_ext [\"External Services\"]\n    oauth_ext[\"OAuth 2.0 Provider\"]\n    media_ext[\"Media Storage / CDN\"]\n  end\n  web_ui -->|\"HTTPS / JSON\"| sec_mw\n  sec_mw --> api_router\n  api_router -->|\"SQL Queries\"| db_main\n  api_router -.->|\"OIDC Auth\"| oauth_ext\n  web_ui -.->|\"Signed Upload\"| media_ext\n  class web_ui client\n  class api_router backend\n  class sec_mw security\n  class db_main data\n  class oauth_ext,media_ext external"
+      }
+    ],
+    "nodes": {
+      "web_ui": {
+        "label": "Web App & React UI",
+        "layer": "client",
+        "summary": "Serves static pages and interactive client components.",
+        "paths": [{ "path": "src/pages", "kind": "dir" }],
+        "connections": { "in": [], "out": ["sec_mw", "media_ext"] }
+      },
+      "sec_mw": {
+        "label": "Security & CSRF Middleware",
+        "layer": "security",
+        "summary": "Applies security headers, origin checks, and auth session parsing.",
+        "paths": [{ "path": "worker/middleware/security.ts", "kind": "file" }],
+        "connections": { "in": ["web_ui"], "out": ["api_router"] }
+      },
+      "api_router": {
+        "label": "API Router & Services",
+        "layer": "backend",
+        "summary": "Routes REST API endpoints, validation, and domain logic.",
+        "paths": [{ "path": "worker/index.ts", "kind": "file" }],
+        "connections": { "in": ["sec_mw"], "out": ["db_main", "oauth_ext"] }
+      },
+      "db_main": {
+        "label": "Primary SQL Database",
+        "layer": "data",
+        "summary": "Normalized relational storage and versioned migrations.",
+        "paths": [{ "path": "migrations", "kind": "dir" }],
+        "connections": { "in": ["api_router"], "out": [] }
+      },
+      "oauth_ext": {
+        "label": "OAuth 2.0 Provider",
+        "layer": "external",
+        "summary": "Handles identity login with full token claim checks.",
+        "paths": [{ "path": "worker/routes/auth.ts", "kind": "file" }],
+        "connections": { "in": ["api_router"], "out": [] }
+      },
+      "media_ext": {
+        "label": "Media Storage / CDN",
+        "layer": "external",
+        "summary": "Signed direct uploads and automated asset cleanup.",
+        "paths": [{ "path": "worker/lib/cloudinary.ts", "kind": "file" }],
+        "connections": { "in": ["web_ui"], "out": [] }
+      }
+    }
+  }
+  </script>
+
+  <script type="module">
+    const CLASS_DEFS = {
+      light: [
+        'classDef client fill:#E0F2FE,stroke:#0284C7,stroke-width:1.5px,color:#0C4A6E',
+        'classDef backend fill:#E0E7FF,stroke:#4F46E5,stroke-width:1.5px,color:#1E1B4B',
+        'classDef data fill:#DCFCE7,stroke:#16A34A,stroke-width:1.5px,color:#14532D',
+        'classDef external fill:#FEF3C7,stroke:#D97706,stroke-width:1.5px,color:#78350F',
+        'classDef security fill:#FFE4E6,stroke:#E11D48,stroke-width:1.5px,color:#881337',
+        'classDef infra fill:#F1F5F9,stroke:#475569,stroke-width:1.5px,color:#0F172A'
+      ].join('\n'),
+      dark: [
+        'classDef client fill:#0C4A6E,stroke:#38BDF8,stroke-width:1.5px,color:#E0F2FE',
+        'classDef backend fill:#312E81,stroke:#818CF8,stroke-width:1.5px,color:#E0E7FF',
+        'classDef data fill:#14532D,stroke:#4ADE80,stroke-width:1.5px,color:#DCFCE7',
+        'classDef external fill:#78350F,stroke:#FBBF24,stroke-width:1.5px,color:#FEF3C7',
+        'classDef security fill:#881337,stroke:#FB7185,stroke-width:1.5px,color:#FFE4E6',
+        'classDef infra fill:#1E293B,stroke:#94A3B8,stroke-width:1.5px,color:#F1F5F9'
+      ].join('\n')
+    };
+
+    const data = JSON.parse(document.getElementById('diagram-data').textContent || '{}');
+    const nodesMap = data.nodes || {};
+    const views = Array.isArray(data.views) ? data.views : [];
+
+    const state = {
+      theme: 'light',
+      viewIndex: 0,
+      selectedId: null,
+      scale: 1,
+      tx: 0,
+      ty: 0,
+      dragging: false,
+      startX: 0,
+      startY: 0,
+      lastSvg: ''
+    };
+
+    const viewport = document.getElementById('viewport');
+    const stage = document.getElementById('stage');
+    const zoomReadout = document.getElementById('zoom-readout');
+    const tabsEl = document.getElementById('view-tabs');
+    const drawer = document.getElementById('drawer');
+    const statusBox = document.getElementById('status-box');
+    const searchInput = document.getElementById('search-input');
+
+    document.getElementById('repo-title').textContent = data.repo || 'Architecture Explorer';
+    document.getElementById('repo-branch').textContent = data.branch || 'main';
+    document.title = `${data.repo || 'Repository'} | Architecture Diagram`;
+
+    function safeGithubUrl(entry) {
+      const base = String(data.githubBaseUrl || '').replace(/\/+$/, '');
+      const cleanPath = String(entry.path || '').replace(/^\/+/, '');
+      if (!base || !cleanPath) return '';
+      if (!/^https:\/\/github\.com\//i.test(base) && !/^https:\/\//i.test(base)) return '';
+      const segment = entry.kind === 'file' ? 'blob' : 'tree';
+      const branch = encodeURIComponent(data.branch || 'main');
+      const encodedPath = cleanPath.split('/').map(encodeURIComponent).join('/');
+      return `${base}/${segment}/${branch}/${encodedPath}`;
+    }
+
+    function showError(msg) {
+      statusBox.textContent = msg;
+      statusBox.style.display = 'block';
+    }
+
+    function hideError() {
+      statusBox.style.display = 'none';
+    }
+
+    function applyTransform() {
+      stage.style.transform = `translate(${state.tx}px, ${state.ty}px) scale(${state.scale})`;
+      zoomReadout.textContent = `${Math.round(state.scale * 100)}%`;
+    }
+
+    function fitToViewport() {
+      const svg = stage.querySelector('svg');
+      if (!svg) return;
+      const vw = viewport.clientWidth;
+      const vh = viewport.clientHeight;
+      const padTop = 92;
+      const padBottom = 60;
+      const padSide = 40;
+      const box = svg.getBoundingClientRect();
+      const natW = box.width / (state.scale || 1);
+      const natH = box.height / (state.scale || 1);
+      if (!natW || !natH) return;
+      const fitScale = Math.min(
+        (vw - padSide * 2) / natW,
+        (vh - padTop - padBottom) / natH,
+        1.15
+      );
+      state.scale = Math.max(0.2, Math.min(3, fitScale));
+      state.tx = (vw - natW * state.scale) / 2 - 64 * state.scale;
+      state.ty = padTop + (vh - padTop - padBottom - natH * state.scale) / 2 - 96 * state.scale;
+      applyTransform();
+    }
+
+    function zoomAround(cx, cy, factor) {
+      const next = Math.max(0.2, Math.min(3.5, state.scale * factor));
+      const ratio = next / state.scale;
+      state.tx = cx - (cx - state.tx) * ratio;
+      state.ty = cy - (cy - state.ty) * ratio;
+      state.scale = next;
+      applyTransform();
+    }
+
+    function extractNodeId(svgNode) {
+      const rawId = svgNode.getAttribute('id') || '';
+      const keys = Object.keys(nodesMap).sort((a, b) => b.length - a.length);
+      for (const key of keys) {
+        const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const pattern = new RegExp(`(?:^|flowchart-|-)${escaped}(?:-\\d+)?$`);
+        if (pattern.test(rawId)) {
+          return key;
+        }
+      }
+      return null;
+    }
+
+    function highlightSelection() {
+      const query = searchInput.value.trim().toLowerCase();
+      stage.querySelectorAll('svg .node').forEach((el) => {
+        const id = extractNodeId(el);
+        const info = id ? nodesMap[id] : null;
+        el.classList.toggle('is-selected', Boolean(id && id === state.selectedId));
+        if (!query) {
+          el.classList.remove('is-dimmed');
+          return;
+        }
+        const hay = `${id || ''} ${info?.label || ''} ${info?.layer || ''} ${info?.summary || ''}`.toLowerCase();
+        el.classList.toggle('is-dimmed', !hay.includes(query));
+      });
+    }
+
+    function fillChips(container, wrap, ids) {
+      container.replaceChildren();
+      const valid = (ids || []).filter((id) => nodesMap[id]);
+      wrap.style.display = valid.length ? 'block' : 'none';
+      valid.forEach((id) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'node-chip';
+        btn.textContent = nodesMap[id].label || id;
+        btn.addEventListener('click', () => openDrawer(id));
+        container.appendChild(btn);
+      });
+    }
+
+    function openDrawer(nodeId) {
+      const info = nodesMap[nodeId];
+      if (!info) return;
+      state.selectedId = nodeId;
+      document.getElementById('drawer-layer').textContent = info.layer || 'component';
+      document.getElementById('drawer-title').textContent = info.label || nodeId;
+      document.getElementById('drawer-summary').textContent = info.summary || '';
+
+      const pathsEl = document.getElementById('drawer-paths');
+      pathsEl.replaceChildren();
+      const paths = Array.isArray(info.paths) ? info.paths : [];
+      document.getElementById('drawer-paths-wrap').style.display = paths.length ? 'block' : 'none';
+      paths.forEach((entry) => {
+        const li = document.createElement('li');
+        const url = safeGithubUrl(entry);
+        const item = document.createElement(url ? 'a' : 'span');
+        item.className = 'path-link';
+        if (url) {
+          item.href = url;
+          item.target = '_blank';
+          item.rel = 'noopener noreferrer';
+        }
+        const label = document.createElement('span');
+        label.textContent = entry.path;
+        const badge = document.createElement('span');
+        badge.textContent = entry.kind === 'dir' ? 'dir' : 'file';
+        badge.style.opacity = '0.65';
+        item.appendChild(label);
+        item.appendChild(badge);
+        li.appendChild(item);
+        pathsEl.appendChild(li);
+      });
+
+      fillChips(document.getElementById('drawer-in'), document.getElementById('drawer-in-wrap'), info.connections?.in);
+      fillChips(document.getElementById('drawer-out'), document.getElementById('drawer-out-wrap'), info.connections?.out);
+      drawer.classList.add('open');
+      drawer.setAttribute('aria-hidden', 'false');
+      highlightSelection();
+    }
+
+    function closeDrawer() {
+      state.selectedId = null;
+      drawer.classList.remove('open');
+      drawer.setAttribute('aria-hidden', 'true');
+      highlightSelection();
+    }
+
+    function composeMermaid(view) {
+      const source = String(view?.mermaid || '').trim();
+      if (!source) return '';
+      if (view.type === 'flowchart' && !/classDef\s+/i.test(source)) {
+        return `${source}\n\n${CLASS_DEFS[state.theme]}`;
+      }
+      return source;
+    }
+
+    let mermaidApi = null;
+
+    async function loadMermaid() {
+      if (mermaidApi) return mermaidApi;
+      const mod = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
+      mermaidApi = mod.default;
+      return mermaidApi;
+    }
+
+    async function renderActiveView() {
+      hideError();
+      const view = views[state.viewIndex];
+      if (!view) {
+        showError('No diagram views found in DIAGRAM_DATA.');
+        return;
+      }
+      try {
+        const mermaid = await loadMermaid();
+        mermaid.initialize({
+          startOnLoad: false,
+          securityLevel: 'strict',
+          theme: state.theme === 'dark' ? 'dark' : 'default',
+          flowchart: { curve: 'basis', htmlLabels: false, padding: 14 },
+          fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif"
+        });
+        const renderId = `diagram-${view.id}-${Date.now()}`;
+        const { svg } = await mermaid.render(renderId, composeMermaid(view));
+        state.lastSvg = svg;
+        stage.innerHTML = svg;
+
+        stage.querySelectorAll('svg .node').forEach((el) => {
+          const id = extractNodeId(el);
+          if (!id) return;
+          el.classList.add('interactive-node');
+          el.setAttribute('tabindex', '0');
+          el.setAttribute('role', 'button');
+          el.setAttribute('aria-label', nodesMap[id].label || id);
+          el.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            openDrawer(id);
+          });
+          el.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Enter' || ev.key === ' ') {
+              ev.preventDefault();
+              openDrawer(id);
+            }
+          });
+        });
+
+        highlightSelection();
+        requestAnimationFrame(fitToViewport);
+      } catch (err) {
+        showError(`Could not render Mermaid diagram: ${err && err.message ? err.message : String(err)}`);
+      }
+    }
+
+    function renderTabs() {
+      tabsEl.replaceChildren();
+      if (views.length <= 1) {
+        tabsEl.style.display = 'none';
+        return;
+      }
+      tabsEl.style.display = 'flex';
+      views.forEach((view, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tab-btn';
+        btn.textContent = view.label || view.id;
+        btn.setAttribute('aria-selected', String(idx === state.viewIndex));
+        btn.addEventListener('click', () => {
+          if (state.viewIndex === idx) return;
+          state.viewIndex = idx;
+          closeDrawer();
+          renderTabs();
+          renderActiveView();
+        });
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    viewport.addEventListener('pointerdown', (ev) => {
+      if (ev.target.closest('.interactive-node')) return;
+      state.dragging = true;
+      state.startX = ev.clientX - state.tx;
+      state.startY = ev.clientY - state.ty;
+      viewport.classList.add('dragging');
+      viewport.setPointerCapture(ev.pointerId);
+    });
+
+    viewport.addEventListener('pointermove', (ev) => {
+      if (!state.dragging) return;
+      state.tx = ev.clientX - state.startX;
+      state.ty = ev.clientY - state.startY;
+      applyTransform();
+    });
+
+    function stopDrag() {
+      state.dragging = false;
+      viewport.classList.remove('dragging');
+    }
+
+    viewport.addEventListener('pointerup', stopDrag);
+    viewport.addEventListener('pointercancel', stopDrag);
+    viewport.addEventListener('dblclick', fitToViewport);
+
+    viewport.addEventListener('wheel', (ev) => {
+      ev.preventDefault();
+      zoomAround(ev.clientX, ev.clientY, ev.deltaY < 0 ? 1.12 : 0.89);
+    }, { passive: false });
+
+    document.getElementById('zoom-in').addEventListener('click', () => {
+      zoomAround(viewport.clientWidth / 2, viewport.clientHeight / 2, 1.2);
+    });
+    document.getElementById('zoom-out').addEventListener('click', () => {
+      zoomAround(viewport.clientWidth / 2, viewport.clientHeight / 2, 0.83);
+    });
+    document.getElementById('zoom-fit').addEventListener('click', fitToViewport);
+    document.getElementById('drawer-close').addEventListener('click', closeDrawer);
+
+    document.getElementById('theme-toggle').addEventListener('click', (ev) => {
+      state.theme = state.theme === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', state.theme);
+      ev.currentTarget.textContent = state.theme === 'light' ? 'Dark' : 'Light';
+      renderActiveView();
+    });
+
+    document.getElementById('copy-mmd').addEventListener('click', async (ev) => {
+      const view = views[state.viewIndex];
+      const text = composeMermaid(view);
+      try {
+        await navigator.clipboard.writeText(text);
+        const btn = ev.currentTarget;
+        const prev = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = prev; }, 1600);
+      } catch {
+        showError('Clipboard permission denied. Copy the diagram from view source.');
+      }
+    });
+
+    document.getElementById('export-svg').addEventListener('click', () => {
+      if (!state.lastSvg) return;
+      const blob = new Blob([state.lastSvg], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${(data.repo || 'architecture').replace(/[^a-z0-9-_]+/gi, '-')}-${views[state.viewIndex]?.id || 'diagram'}.svg`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    searchInput.addEventListener('input', highlightSelection);
+    searchInput.addEventListener('keydown', (ev) => {
+      if (ev.key !== 'Enter') return;
+      const q = searchInput.value.trim().toLowerCase();
+      if (!q) return;
+      const match = Object.keys(nodesMap).find((id) => {
+        const info = nodesMap[id];
+        return `${id} ${info.label || ''} ${info.layer || ''} ${info.summary || ''}`.toLowerCase().includes(q);
+      });
+      if (match) openDrawer(match);
+    });
+
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape') closeDrawer();
+    });
+
+    renderTabs();
+    renderActiveView();
+  </script>
+</body>
+</html>

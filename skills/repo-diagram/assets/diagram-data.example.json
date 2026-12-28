@@ -1,0 +1,98 @@
+{
+  "repo": "owner/my-app",
+  "branch": "main",
+  "githubBaseUrl": "https://github.com/owner/my-app",
+  "summary": "Single-origin web app connecting static Astro pages, a Hono API Worker, D1 SQLite storage, and external OAuth/media services.",
+  "views": [
+    {
+      "id": "overview",
+      "label": "Overview (L1)",
+      "type": "flowchart",
+      "mermaid": "flowchart TB\n  subgraph layer_client [\"Client Layer\"]\n    web_ui[\"Web App & React UI\"]\n  end\n  subgraph layer_api [\"API & Security Layer\"]\n    sec_mw[\"Security & CSRF Middleware\"]\n    api_router[\"API Router & Services\"]\n  end\n  subgraph layer_data [\"Data Layer\"]\n    db_main[(\"Primary SQL Database\")]\n  end\n  subgraph layer_ext [\"External Services\"]\n    oauth_ext[\"OAuth 2.0 Provider\"]\n    media_ext[\"Media Storage / CDN\"]\n  end\n  web_ui -->|\"HTTPS / JSON\"| sec_mw\n  sec_mw --> api_router\n  api_router -->|\"SQL Queries\"| db_main\n  api_router -.->|\"OIDC Auth\"| oauth_ext\n  web_ui -.->|\"Signed Upload\"| media_ext\n  class web_ui client\n  class api_router backend\n  class sec_mw security\n  class db_main data\n  class oauth_ext,media_ext external"
+    },
+    {
+      "id": "auth_flow",
+      "label": "Auth Flow (L2)",
+      "type": "sequence",
+      "mermaid": "sequenceDiagram\n  autonumber\n  actor User\n  participant Web as Web UI\n  participant API as API Worker\n  participant IdP as OAuth Provider\n  participant DB as Database\n  User->>Web: Click Sign In\n  Web->>API: GET /api/auth/login\n  API-->>Web: Redirect with state + nonce\n  Web->>IdP: Authenticate user\n  IdP-->>API: Callback with auth code\n  API->>IdP: Exchange code for ID token\n  API->>DB: Upsert account & hashed session\n  API-->>Web: Set HttpOnly cookie & redirect"
+    }
+  ],
+  "nodes": {
+    "web_ui": {
+      "label": "Web App & React UI",
+      "layer": "client",
+      "summary": "Serves static pages and hydrates interactive client portals for forms, status views, and dashboards.",
+      "paths": [
+        { "path": "src/pages", "kind": "dir" },
+        { "path": "src/components", "kind": "dir" }
+      ],
+      "connections": {
+        "in": [],
+        "out": ["sec_mw", "media_ext"]
+      }
+    },
+    "sec_mw": {
+      "label": "Security & CSRF Middleware",
+      "layer": "security",
+      "summary": "Applies security headers, canonical redirects, CSRF origin validation, and session attachment.",
+      "paths": [
+        { "path": "worker/middleware/security.ts", "kind": "file" },
+        { "path": "worker/middleware/auth.ts", "kind": "file" }
+      ],
+      "connections": {
+        "in": ["web_ui"],
+        "out": ["api_router"]
+      }
+    },
+    "api_router": {
+      "label": "API Router & Services",
+      "layer": "backend",
+      "summary": "Routes REST API endpoints, validates DTOs, enforces business rules, and orchestrates integrations.",
+      "paths": [
+        { "path": "worker/index.ts", "kind": "file" },
+        { "path": "worker/routes", "kind": "dir" }
+      ],
+      "connections": {
+        "in": ["sec_mw"],
+        "out": ["db_main", "oauth_ext"]
+      }
+    },
+    "db_main": {
+      "label": "Primary SQL Database",
+      "layer": "data",
+      "summary": "Stores normalized relational entities, hashed sessions, audit logs, and versioned SQL migrations.",
+      "paths": [
+        { "path": "worker/db/schema.ts", "kind": "file" },
+        { "path": "migrations", "kind": "dir" }
+      ],
+      "connections": {
+        "in": ["api_router"],
+        "out": []
+      }
+    },
+    "oauth_ext": {
+      "label": "OAuth 2.0 Provider",
+      "layer": "external",
+      "summary": "Handles identity login with minimal scopes and full OIDC claim verification.",
+      "paths": [
+        { "path": "worker/routes/auth.ts", "kind": "file" }
+      ],
+      "connections": {
+        "in": ["api_router"],
+        "out": []
+      }
+    },
+    "media_ext": {
+      "label": "Media Storage / CDN",
+      "layer": "external",
+      "summary": "Accepts short-lived signed direct uploads and purges assets automatically on deletion.",
+      "paths": [
+        { "path": "worker/lib/cloudinary.ts", "kind": "file" }
+      ],
+      "connections": {
+        "in": ["web_ui"],
+        "out": []
+      }
+    }
+  }
+}
