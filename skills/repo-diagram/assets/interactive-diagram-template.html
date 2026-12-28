@@ -443,6 +443,54 @@
       .search-input { width: 120px; }
       .drawer { top: auto; left: 10px; right: 10px; bottom: 10px; width: auto; max-height: 56vh; }
     }
+
+    .print-header { display: none; }
+
+    @media print {
+      @page { size: landscape; margin: 10mm; }
+      html, body {
+        width: auto;
+        height: auto;
+        overflow: visible !important;
+        background: var(--bg) !important;
+        background-image: none !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .topbar, .drawer, .legend, .hint, .status-box { display: none !important; }
+      .print-header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        padding: 0 0 8px;
+        margin-bottom: 10px;
+        border-bottom: 1px solid var(--border);
+        font-size: 13px;
+        color: var(--text);
+      }
+      .print-header small {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 11px;
+        color: var(--text-secondary);
+      }
+      .viewport {
+        position: static !important;
+        inset: auto !important;
+        overflow: visible !important;
+      }
+      .stage {
+        position: static !important;
+        transform: none !important;
+        display: flex;
+        justify-content: center;
+      }
+      .stage svg {
+        width: 100% !important;
+        height: auto !important;
+        max-width: 100% !important;
+        max-height: 175mm !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -461,9 +509,16 @@
       <button class="btn" id="zoom-fit" type="button">Fit</button>
       <button class="btn" id="theme-toggle" type="button">Dark</button>
       <button class="btn" id="copy-mmd" type="button">Copy Mermaid</button>
-      <button class="btn btn-primary" id="export-svg" type="button">Export SVG</button>
+      <button class="btn" id="export-svg" type="button">SVG</button>
+      <button class="btn btn-primary" id="export-png" type="button">Export PNG</button>
+      <button class="btn" id="export-pdf" type="button">PDF</button>
     </div>
   </header>
+
+  <div class="print-header" id="print-header">
+    <strong id="print-title">Architecture Diagram</strong>
+    <small id="print-meta"></small>
+  </div>
 
   <main class="viewport" id="viewport" aria-label="Interactive architecture diagram canvas">
     <div class="stage" id="stage"></div>
@@ -1045,15 +1100,128 @@
       }
     });
 
+    function buildExportSvgString() {
+      const svgEl = stage.querySelector('svg');
+      if (!svgEl) return '';
+      const clone = svgEl.cloneNode(true);
+      const isDark = state.theme === 'dark';
+      const bg = isDark ? '#0F172A' : '#FAF8F5';
+      const surface = isDark ? '#1E293B' : '#FFFFFF';
+      const border = isDark ? 'rgba(148,163,184,0.22)' : 'rgba(28,25,23,0.12)';
+      clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink');
+      clone.setAttribute('width', String(state.natW));
+      clone.setAttribute('height', String(state.natH));
+      clone.style.backgroundColor = bg;
+      const styleEl = document.createElementNS('http://www.w3.org/2000/svg', 'style');
+      styleEl.textContent = [
+        `.edgeLabel rect, .labelBkg { rx: 5px; ry: 5px; fill: ${surface} !important; stroke: ${border} !important; stroke-width: 0.75px !important; opacity: 1 !important; }`,
+        `.er.relationshipLabelBox, .relationshipLabelBox { fill: ${surface} !important; stroke: ${border} !important; stroke-width: 0.75px !important; opacity: 1 !important; }`,
+        `.cluster-label text { font-weight: 700 !important; }`,
+        isDark ? `.row-rect-odd path, .row-rect-odd rect, .attributeBoxOdd { fill: #1E293B !important; }` : '',
+        isDark ? `.row-rect-even path, .row-rect-even rect, .attributeBoxEven { fill: #0F172A !important; }` : '',
+        isDark ? `.divider path { stroke: #475569 !important; }` : ''
+      ].filter(Boolean).join('\n');
+      clone.insertBefore(styleEl, clone.firstChild);
+      return new XMLSerializer().serializeToString(clone);
+    }
+
+    function exportFilename(ext) {
+      const repoSlug = (data.repo || 'architecture').replace(/[^a-z0-9-_]+/gi, '-');
+      const viewSlug = (views[state.viewIndex]?.id || 'diagram').replace(/[^a-z0-9-_]+/gi, '-');
+      return `${repoSlug}-${viewSlug}.${ext}`;
+    }
+
     document.getElementById('export-svg').addEventListener('click', () => {
-      if (!state.lastSvg) return;
-      const blob = new Blob([state.lastSvg], { type: 'image/svg+xml;charset=utf-8' });
+      const svgText = buildExportSvgString();
+      if (!svgText) return;
+      const blob = new Blob([svgText], { type: 'image/svg+xml;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `${(data.repo || 'architecture').replace(/[^a-z0-9-_]+/gi, '-')}-${views[state.viewIndex]?.id || 'diagram'}.svg`;
+      a.download = exportFilename('svg');
       a.click();
       URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('export-png').addEventListener('click', async (ev) => {
+      const btn = ev.currentTarget;
+      const prevLabel = btn.textContent;
+      const svgText = buildExportSvgString();
+      if (!svgText) return;
+      btn.textContent = 'Rendering...';
+      btn.disabled = true;
+      try {
+        const isDark = state.theme === 'dark';
+        const bg = isDark ? '#0F172A' : '#FAF8F5';
+        const textCol = isDark ? '#94A3B8' : '#57534E';
+        const titleCol = isDark ? '#F1F5F9' : '#1C1917';
+        const pad = 48;
+        const headerH = 54;
+        const footerH = 34;
+        const maxSide = 4096;
+        const totalNatW = state.natW + pad * 2;
+        const totalNatH = state.natH + pad * 2 + headerH + footerH;
+        const scale = Math.max(1, Math.min(2.5, maxSide / Math.max(totalNatW, totalNatH)));
+
+        const img = new Image();
+        const svgDataUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgText)}`;
+        await new Promise((resolve, reject) => {
+          img.onload = resolve;
+          img.onerror = () => reject(new Error('SVG rasterization failed'));
+          img.src = svgDataUrl;
+        });
+
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(totalNatW * scale);
+        canvas.height = Math.round(totalNatH * scale);
+        const ctx = canvas.getContext('2d');
+        ctx.scale(scale, scale);
+
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, totalNatW, totalNatH);
+
+        // Header bar text
+        const viewLabel = views[state.viewIndex]?.label || views[state.viewIndex]?.id || 'Diagram';
+        ctx.fillStyle = titleCol;
+        ctx.font = '700 22px "Plus Jakarta Sans", system-ui, sans-serif';
+        ctx.fillText(`${data.repo || 'Architecture'}  |  ${viewLabel}`, pad, pad + 26);
+
+        ctx.fillStyle = textCol;
+        ctx.font = '400 13px "JetBrains Mono", ui-monospace, monospace';
+        ctx.fillText(`branch: ${data.branch || 'main'}`, pad, pad + 46);
+
+        // Diagram body
+        ctx.drawImage(img, pad, pad + headerH, state.natW, state.natH);
+
+        // Subtle footer credit
+        ctx.fillStyle = textCol;
+        ctx.font = '500 12px "JetBrains Mono", ui-monospace, monospace';
+        ctx.textAlign = 'right';
+        ctx.fillText(data.repo || '', totalNatW - pad, totalNatH - 18);
+
+        const pngBlob = await new Promise((resolve, reject) => {
+          canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('PNG encode failed'))), 'image/png');
+        });
+        const url = URL.createObjectURL(pngBlob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = exportFilename('png');
+        a.click();
+        URL.revokeObjectURL(url);
+      } catch (err) {
+        showError(`PNG export failed: ${err && err.message ? err.message : String(err)}`);
+      } finally {
+        btn.textContent = prevLabel;
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('export-pdf').addEventListener('click', () => {
+      const viewLabel = views[state.viewIndex]?.label || views[state.viewIndex]?.id || 'Diagram';
+      document.getElementById('print-title').textContent = `${data.repo || 'Architecture'} | ${viewLabel}`;
+      document.getElementById('print-meta').textContent = `branch: ${data.branch || 'main'}`;
+      window.print();
     });
 
     searchInput.addEventListener('input', highlightSelection);
