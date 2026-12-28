@@ -153,9 +153,13 @@ Keep participant count `<= 6`, use `autonumber`, and show both happy path and cr
 Focus on **core tables and keys** (3-6 key columns per table, never mix populated tables with empty bare boxes) and **declare entities before relationships** so Mermaid places hub tables cleanly without diagonal lines cutting across other boxes. Quote attribute comments only if needed and avoid spaces inside attribute names.
 
 ### D. L3 Lifecycle (`stateDiagram-v2`)
-Use clear lowercase state names matching the real DB enum values (`pending`, `approved`, `rejected`, `published`, `takedown`), always showing `[*]` start and terminal states.
+- Use clear lowercase state names matching real DB enum values (`pending`, `approved`, `rejected`, `published`, `takedown`).
+- When showing 2+ independent entities in one chart, wrap **each** entity in its own composite state (`state "Order Lifecycle" as order_life { ... }`) and avoid sharing the exact same state ID across sibling composites (e.g., use `rejected_cap` + a short note if both entities share a DB enum name like `rejected`).
+- Keep transition labels concise (`<= 3` words) and increase `state: { nodeSpacing: 60, rankSpacing: 70, padding: 14, curve: 'linear' }` so labels never touch neighboring arrows or boxes.
 
-### E. Anti-Spaghetti Routing Rules
-- **Collapse high fan-in into subgraph bus edges:** when 5+ route handlers all hit the same database or alert sink, connect the **API subgraph** once (`layer_api -->|"Drizzle ORM"| db_main`, `layer_api -.->|"Alerts (4 routes)"| telegram_ext`) instead of drawing 9 crossing spaghetti wires through labels, and keep exact per-route callers in the Inspector Drawer JSON.
-- **Stack wide layers vertically with `~~~`:** inside large subgraphs (e.g., 8 API routes), group into 2 balanced rows connected with an invisible link (`grp_user_api ~~~ grp_ops_api`) to prevent ultra-wide 4:1 layouts.
+### E. Clean Layout & Anti-Spaghetti Rules
 - **Use Mermaid v11 `@mermaid-js/layout-elk` (`layout: 'elk'`) for `flowchart TB` architecture maps** (with automatic fallback to `dagre` when offline/unavailable). ELK produces the crisp, symmetrical, 90-degree orthogonal routing with straight perpendicular arrowheads seen in GitHub's native Mermaid viewer. Avoid `curve: 'stepBefore'` under `dagre`, because its final horizontal jog bends vertical arrowheads sideways above target boxes.
+- **Avoid unnecessary `~~~` invisible link hacks or premature subgraph-to-node shortcuts when using ELK**; let direct `node --> node` edges sit naturally so ELK balances rows symmetrically around the central data store and external services.
+- **Give every edge and ER relationship label a solid capsule pill background** (`fill: var(--surface); stroke: var(--border); opacity: 1`) so arrows never cut unreadably behind floating text.
+- **Declare Mermaid `svg` pixel `width`/`height` explicitly from `viewBox`** inside HTML explorers so `position: absolute` pan/zoom containers never collapse SVGs to Chromium's `300px` fallback width.
+- **Drive Dark Mode cleanly via `theme: 'base'` + `themeVariables` + ER `.row-rect-odd`/`.row-rect-even` CSS overrides** rather than hardcoding light inline `style` lines on subgraphs.

@@ -44,7 +44,7 @@ Read [references/mermaid-syntax-and-styling.md](./references/mermaid-syntax-and-
 
 ### Phase 3: Choose Output Format(s)
 - **Markdown / README / Docs:** Emit the clean `mermaid` code block, concise architecture summary, and clickable Component-to-Path table right beneath it.
-- **Interactive HTML Explorer (GitDiagram-like UX):** Copy [assets/interactive-diagram-template.html](./assets/interactive-diagram-template.html) (e.g., `docs/architecture-diagram.html`), populate the embedded `DIAGRAM_DATA` JSON following [assets/diagram-data.example.json](./assets/diagram-data.example.json), and support multi-view tabs, pan/zoom, live node search, click-to-inspect drawer, light/dark toggle, Copy Mermaid, and Export SVG.
+- **Interactive HTML Explorer (GitDiagram-like UX):** Copy [assets/interactive-diagram-template.html](./assets/interactive-diagram-template.html) (e.g., `docs/architecture-diagram.html`), populate the embedded `DIAGRAM_DATA` JSON following [assets/diagram-data.example.json](./assets/diagram-data.example.json), and keep `@mermaid-js/layout-elk` enabled for symmetrical 90-degree orthogonal `flowchart TB` routing (with automatic `dagre` fallback, explicit `viewBox`-derived SVG pixel sizing, `theme: 'base'` Light/Dark tokens, ER dark-row CSS overrides, crisp label pills, pan/zoom, live node search, click-to-inspect drawer, Copy Mermaid, and Export SVG).
 - **Visual Verification:** When producing HTML, open it locally in a browser (or check JS syntax with `node --check`) to confirm Mermaid renders with zero syntax errors, zero clipped labels, smooth pan/zoom, and working node clicks.
 
 ---

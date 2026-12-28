@@ -889,7 +889,15 @@
           },
           sequence: { useMaxWidth: false, actorMargin: 44, messageMargin: 34 },
           er: { useMaxWidth: false, entityPadding: 14, minEntityWidth: 140, layoutDirection: 'TB' },
-          state: { useMaxWidth: false },
+          state: {
+            useMaxWidth: false,
+            curve: 'linear',
+            nodeSpacing: 60,
+            rankSpacing: 70,
+            padding: 14,
+            dividerMargin: 18,
+            sizeUnit: 6
+          },
           fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif"
         });
         const renderId = `diagram-${view.id}-${Date.now()}`;
