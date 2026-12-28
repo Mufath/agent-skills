@@ -839,11 +839,23 @@
     }
 
     let mermaidApi = null;
+    let elkEnabled = false;
 
     async function loadMermaid() {
       if (mermaidApi) return mermaidApi;
       const mod = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
       mermaidApi = mod.default;
+      try {
+        const elkMod = await import('https://cdn.jsdelivr.net/npm/@mermaid-js/layout-elk@0/dist/mermaid-layout-elk.esm.min.mjs');
+        const elkLayouts = elkMod.default || elkMod;
+        if (typeof mermaidApi.registerLayoutLoaders === 'function' && elkLayouts) {
+          mermaidApi.registerLayoutLoaders(elkLayouts);
+          elkEnabled = true;
+        }
+      } catch {
+        // Fallback gracefully to default dagre layout if ELK bundle is unavailable
+        elkEnabled = false;
+      }
       return mermaidApi;
     }
 
@@ -861,12 +873,18 @@
           securityLevel: 'strict',
           theme: 'base',
           themeVariables: MERMAID_THEME_VARS[state.theme],
+          layout: elkEnabled && view.type === 'flowchart' ? 'elk' : 'dagre',
+          elk: {
+            mergeEdges: false,
+            nodePlacementStrategy: 'NETWORK_SIMPLEX',
+            cycleBreakingStrategy: 'GREEDY'
+          },
           flowchart: {
             curve: 'linear',
             htmlLabels: false,
             padding: 14,
             nodeSpacing: 34,
-            rankSpacing: 64,
+            rankSpacing: 60,
             subGraphTitleMargin: { top: 8, bottom: 12 }
           },
           sequence: { useMaxWidth: false, actorMargin: 44, messageMargin: 34 },
