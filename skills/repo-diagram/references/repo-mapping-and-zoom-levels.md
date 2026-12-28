@@ -46,11 +46,16 @@ Never dump every file of a repo into a single chart. Split by zoom level:
 | **L2: Module / Flow Deep-Dive** | Explain one rich feature (OAuth login, webhook, upload, triage) | **6-14 nodes** / participants | 0-3 | `sequenceDiagram` or `flowchart LR` |
 | **L3: Data & State** | Understand schema relations or lifecycle statuses | **5-18 entities / states** | 0 | `erDiagram` or `stateDiagram-v2` |
 
-### Grouping Rules for L1
-- **Collapse sibling utilities:** group `crypto.ts`, `cookies.ts`, `sessions.ts` into one `auth_helpers` node unless the diagram is specifically about authentication.
-- **Separate external SaaS into one right-hand/bottom subgraph:** (`External Services`: OAuth, CDN/Storage, Payments, Notifications, Scrapers).
-- **Show shared contracts cleanly:** if `shared/` connects both Frontend and Backend, put it in a slim `Shared Contracts` group or connect with subtle dashed arrows (`-.->`) labeled `"Zod / Types"` so the flow stays untangled.
-- **Keep CI/CD & companion apps subtle or tabbed:** put `.github/workflows`, `video/`, or `docs/` in a compact `Tooling & Sub-projects` subgraph (or a separate tab in the HTML explorer) rather than mixing them into runtime request arrows.
+### Grouping & Story-Map Accuracy Rules for L1
+- **Start with real actors, end with real destinations:** place human roles (`User`, `Admin`, `Moderator`) as rounded/circle nodes at the top of `flowchart TB`. Include final publication/output channels (even manual ones, explicitly labeled `"manual copy"` or `"manual review"`) so readers immediately grasp the product story.
+- **Show concrete primary filenames on node labels:** write `"Messages API (messages.ts)"` or `"D1 Schema (schema.ts)"` instead of vague boxes like `"Core Module"`. Keep grouped boxes honest by listing their primary file or folder.
+- **Never misplace helpers inside `Storage`:** keep crypto, upload-signing, notification-sender, and triage libraries out of the `Data / Storage` box. Group databases/persistent stores separately from `Libraries / Shared Rules` (e.g., `triage.ts`, `crypto.ts`, `cloudinary.ts`, `web-push.ts`).
+- **Verify arrow direction and trigger ownership (no guessed edges):** check the real import/call site for every arrow before drawing it (e.g., which route writes subscriptions vs. which helper sends notifications; every route that triggers alerts; inbound sources for every webhook route).
+- **Float external SaaS cleanly outside core code groups:** (`OAuth`, `Turnstile`, `CDN/Media`, `Webhooks Source`, `Scraper`, `Alert Sink`) so users can distinguish owned code from third-party dependencies at a glance.
+- **Keep critical runtime subsystems visible:** include Edge Cache, Cron Triggers, and secondary public features when they materially change how the system runs (collapse minor sibling utilities instead of hiding whole features).
+- **Show shared contracts cleanly:** connect `shared/` with subtle dashed arrows (`-.->`) labeled `"Zod / Types"` or `"Scores triage"`.
+- **Keep CI/CD & companion apps subtle or tabbed:** put `.github/workflows`, `video/`, or `docs/` in a compact `Tooling & Sub-projects` subgraph (or separate tab) rather than mixing them into runtime request arrows.
+- **Check `.gitignore` before README embedding:** when placing diagrams in `README.md` (and `README.id.md` if bilingual), prefer native `mermaid` blocks for instant GitHub rendering; if committing a `.svg`/`.png` file instead, confirm the target folder is not gitignored.
 
 ## 4. Monorepo Strategy
 

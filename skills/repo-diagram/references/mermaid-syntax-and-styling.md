@@ -83,44 +83,67 @@ Important rendering caveats:
 
 ## 4. Clean Recipes by Diagram Type
 
-### A. L1 System Overview (`flowchart TB`)
+### A. L1 Story-Map System Overview (`flowchart TB`)
+Start with human actors at the top (`(("..."))`), flow downward through portals, middleware/API routes, pure logic/helpers, and real data stores, and keep external dependencies outside owned-code boxes:
+
 ```mermaid
 flowchart TB
-    subgraph layer_client ["Client Layer"]
-        web_ui["Astro Pages & React UI"]
+    actor_user(("User"))
+    actor_admin(("Admin"))
+
+    subgraph layer_client ["Portals & UI"]
+        web_ui["Submit Portal (KirimPortal.tsx)"]
+        admin_ui["Admin Queue (ModerationQueuePanel.tsx)"]
     end
 
-    subgraph layer_api ["API & Security Layer"]
-        sec_mw["Security & CSRF Middleware"]
-        api_router["Hono API Routes"]
+    subgraph layer_api ["Worker API & Middleware"]
+        sec_mw["Security & Session MW (auth.ts)"]
+        msg_api["Messages API (messages.ts)"]
+        admin_api["Admin API (admin.ts)"]
+        auth_api["Auth API (auth.ts)"]
     end
 
-    subgraph layer_data ["Data Layer"]
-        db_main[("Cloudflare D1 (SQLite)")]
+    subgraph layer_logic ["Shared Rules & Helpers"]
+        triage_lib["Triage Rules (shared/triage.ts)"]
+        crypto_lib["Crypto & Sessions (crypto.ts)"]
     end
 
-    subgraph layer_ext ["External Services"]
-        oauth_google["Google OAuth 2.0"]
-        media_cdn["Cloudinary Media"]
+    subgraph layer_data ["Data Store"]
+        db_main[("Cloudflare D1 (schema.ts)")]
     end
 
+    oauth_google["Google OAuth 2.0"]
+    media_cdn["Cloudinary Media"]
+    wa_channel["WhatsApp Channel"]
+
+    actor_user -->|"Submits"| web_ui
+    actor_admin -->|"Reviews"| admin_ui
     web_ui -->|"HTTPS / JSON"| sec_mw
-    sec_mw --> api_router
-    api_router -->|"Drizzle ORM"| db_main
-    api_router -.->|"OIDC Login"| oauth_google
-    web_ui -.->|"Signed Upload"| media_cdn
+    admin_ui -->|"Session cookie"| sec_mw
+    sec_mw --> msg_api
+    sec_mw --> admin_api
+    sec_mw -.->|"Signs in"| auth_api
+    auth_api -->|"Hashes email"| crypto_lib
+    auth_api -.->|"OIDC login"| oauth_google
+    msg_api -.->|"Scores risk"| triage_lib
+    msg_api -->|"Saves message"| db_main
+    admin_api -->|"Updates status"| db_main
+    admin_api -.->|"Manual copy"| wa_channel
+    web_ui -.->|"Signed upload"| media_cdn
 
     classDef client fill:#E0F2FE,stroke:#0284C7,stroke-width:1.5px,color:#0C4A6E
     classDef backend fill:#E0E7FF,stroke:#4F46E5,stroke-width:1.5px,color:#1E1B4B
     classDef data fill:#DCFCE7,stroke:#16A34A,stroke-width:1.5px,color:#14532D
     classDef external fill:#FEF3C7,stroke:#D97706,stroke-width:1.5px,color:#78350F
     classDef security fill:#FFE4E6,stroke:#E11D48,stroke-width:1.5px,color:#881337
+    classDef infra fill:#F1F5F9,stroke:#475569,stroke-width:1.5px,color:#0F172A
 
-    class web_ui client
-    class api_router backend
+    class actor_user,actor_admin,web_ui,admin_ui client
+    class msg_api,admin_api,auth_api backend
     class sec_mw security
+    class triage_lib,crypto_lib infra
     class db_main data
-    class oauth_google,media_cdn external
+    class oauth_google,media_cdn,wa_channel external
 ```
 
 ### B. L2 Request / Integration Flow (`sequenceDiagram`)
