@@ -2,7 +2,19 @@
 
 A **GitDiagram-inspired** AI agent skill for turning any codebase or system spec into **verified, readable, clickable architecture diagrams** using Mermaid.js and a standalone pan/zoom HTML explorer.
 
-Works for GitHub READMEs, technical design docs, onboarding walkthroughs, PR architecture reviews, and self-contained interactive browser explorers with search, theme switching, click-to-inspect file drawers, and SVG export.
+Works for GitHub READMEs, technical design docs, onboarding walkthroughs, PR architecture reviews, and self-contained interactive browser explorers with search, theme switching, click-to-inspect file drawers, and SVG/PNG/PDF export.
+
+---
+
+## Live Preview
+
+Try the generated output directly without installing: **[Open Interactive Architecture Explorer](https://mufath.github.io/agent-skills/architecture-diagram.html)** (rendered from this repository itself).
+
+| Light Paper (`Overview L1`) | Dark Slate (`Overview L1`) |
+| :---: | :---: |
+| [![Light Paper overview preview](../../docs/previews/repo-diagram-light.png)](https://mufath.github.io/agent-skills/architecture-diagram.html) | [![Dark Slate overview preview](../../docs/previews/repo-diagram-dark.png)](https://mufath.github.io/agent-skills/architecture-diagram.html) |
+| **Click-to-Inspect Drawer** | **Sequence Flow (`L2`)** |
+| [![Inspector drawer preview](../../docs/previews/repo-diagram-drawer.png)](https://mufath.github.io/agent-skills/architecture-diagram.html) | [![L2 sequence preview](../../docs/previews/repo-diagram-sequence.png)](https://mufath.github.io/agent-skills/architecture-diagram.html) |
 
 ---
 

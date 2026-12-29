@@ -8,6 +8,7 @@
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" /></a>
   <img src="https://img.shields.io/badge/Kompatibel-Antigravity%20%7C%20Claude%20Code%20%7C%20Codex-0F172A" alt="Kompatibilitas Agen" />
   <img src="https://img.shields.io/badge/Pola-Progressive%20Disclosure-10B981" alt="Progressive Disclosure" />
+  <a href="https://mufath.github.io/agent-skills/architecture-diagram.html"><img src="https://img.shields.io/badge/Live%20Demo-Interactive%20Diagram-2563EB" alt="Live Demo: Diagram Interaktif" /></a>
 </p>
 
 Koleksi kurasi *AI agent skills* modular yang telah teruji produksi untuk **Google Antigravity** (serta ekosistem *Agent Skills* yang kompatibel seperti **Claude Code** dan **Codex**).
@@ -93,7 +94,17 @@ agent-skills/
 
 ## Arsitektur
 
-`agent-skills` dirancang sebagai registri **progressive disclosure** modular: saat sesi dimulai, agen AI hanya membaca `name` dan `description` singkat dari frontmatter tiap `SKILL.md`, lalu memuat alur kerja penuh, folder `references/`, template `assets/`, serta `scripts/` opsional hanya ketika tugas benar-benar membutuhkan skill tersebut. Buka [penjelajah arsitektur interaktif](./docs/architecture-diagram.html) di browser untuk fitur pan/zoom, pencarian node, tampilan **L1/L2/L3** (Overview, alur Progressive Disclosure, Anatomi Skill), mode Terang/Gelap, dan ekspor **SVG/PNG/PDF**.
+`agent-skills` dirancang sebagai registri **progressive disclosure** modular: saat sesi dimulai, agen AI hanya membaca `name` dan `description` singkat dari frontmatter tiap `SKILL.md`, lalu memuat alur kerja penuh, folder `references/`, template `assets/`, serta `scripts/` opsional hanya ketika tugas benar-benar membutuhkan skill tersebut.
+
+Coba langsung [Penjelajah Arsitektur Interaktif (Live Demo)](https://mufath.github.io/agent-skills/architecture-diagram.html) di browser (atau buka [`./docs/architecture-diagram.html`](./docs/architecture-diagram.html) secara lokal) untuk fitur pan/zoom, pencarian node, tampilan **L1/L2/L3** (Overview, alur Progressive Disclosure, Anatomi Skill), mode Terang/Gelap, dan ekspor **SVG/PNG/PDF**.
+
+### Preview Output Interaktif (`repo-diagram`)
+
+| Light Paper (`Overview L1`) | Dark Slate (`Overview L1`) |
+| :---: | :---: |
+| [![Preview Light Paper overview](./docs/previews/repo-diagram-light.png)](https://mufath.github.io/agent-skills/architecture-diagram.html) | [![Preview Dark Slate overview](./docs/previews/repo-diagram-dark.png)](https://mufath.github.io/agent-skills/architecture-diagram.html) |
+| **Drawer Inspeksi Node (`repo-diagram`)** | **Alur Sekuens (`Progressive Disclosure L2`)** |
+| [![Preview drawer inspeksi](./docs/previews/repo-diagram-drawer.png)](https://mufath.github.io/agent-skills/architecture-diagram.html) | [![Preview sekuens L2](./docs/previews/repo-diagram-sequence.png)](https://mufath.github.io/agent-skills/architecture-diagram.html) |
 
 ```mermaid
 flowchart TB

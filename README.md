@@ -8,6 +8,7 @@
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" /></a>
   <img src="https://img.shields.io/badge/Compatible-Antigravity%20%7C%20Claude%20Code%20%7C%20Codex-0F172A" alt="Agent Compatibility" />
   <img src="https://img.shields.io/badge/Pattern-Progressive%20Disclosure-10B981" alt="Progressive Disclosure" />
+  <a href="https://mufath.github.io/agent-skills/architecture-diagram.html"><img src="https://img.shields.io/badge/Live%20Demo-Interactive%20Diagram-2563EB" alt="Live Demo: Interactive Diagram" /></a>
 </p>
 
 A curated collection of modular, production-tested AI agent skills for **Google Antigravity** (and compatible Agent Skills workflows such as **Claude Code** and **Codex**).
@@ -93,7 +94,17 @@ agent-skills/
 
 ## Architecture
 
-`agent-skills` is organized as a modular **progressive disclosure** registry: at session start an AI agent indexes only the short `name` and `description` from each `SKILL.md` frontmatter, loading the full workflow, domain `references/`, reusable `assets/`, and optional `scripts/` only when a task matches that skill. Open the standalone [interactive architecture explorer](./docs/architecture-diagram.html) in a browser for pan/zoom, live node search, **L1/L2/L3** views (Overview, Progressive Disclosure sequence, Skill Anatomy), Light/Dark mode, and **SVG/PNG/PDF** export.
+`agent-skills` is organized as a modular **progressive disclosure** registry: at session start an AI agent indexes only the short `name` and `description` from each `SKILL.md` frontmatter, loading the full workflow, domain `references/`, reusable `assets/`, and optional `scripts/` only when a task matches that skill.
+
+Try the live [Interactive Architecture Explorer](https://mufath.github.io/agent-skills/architecture-diagram.html) directly in your browser (or open [`./docs/architecture-diagram.html`](./docs/architecture-diagram.html) locally) for pan/zoom, live node search, **L1/L2/L3** views (Overview, Progressive Disclosure sequence, Skill Anatomy), Light/Dark mode, and **SVG/PNG/PDF** export.
+
+### Interactive Output Previews (`repo-diagram`)
+
+| Light Paper (`Overview L1`) | Dark Slate (`Overview L1`) |
+| :---: | :---: |
+| [![Light Paper overview preview](./docs/previews/repo-diagram-light.png)](https://mufath.github.io/agent-skills/architecture-diagram.html) | [![Dark Slate overview preview](./docs/previews/repo-diagram-dark.png)](https://mufath.github.io/agent-skills/architecture-diagram.html) |
+| **Click-to-Inspect Drawer (`repo-diagram`)** | **Sequence Flow (`Progressive Disclosure L2`)** |
+| [![Inspector drawer preview](./docs/previews/repo-diagram-drawer.png)](https://mufath.github.io/agent-skills/architecture-diagram.html) | [![L2 sequence preview](./docs/previews/repo-diagram-sequence.png)](https://mufath.github.io/agent-skills/architecture-diagram.html) |
 
 ```mermaid
 flowchart TB
