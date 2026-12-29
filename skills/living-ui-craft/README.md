@@ -6,6 +6,18 @@ Distilled from real multi-project iterative UI/UX sessions: escaping both generi
 
 ---
 
+## Live Preview (Illustrative)
+
+Compare the same release-tracker UI as generic AI slop vs crafted with `living-ui-craft`: **[Open Interactive Before/After Demo](https://mufath.github.io/agent-skills/demos/living-ui-craft-compare.html)**
+
+[![living-ui-craft before vs after preview](../../docs/previews/living-ui-craft-before-after.png)](https://mufath.github.io/agent-skills/demos/living-ui-craft-compare.html)
+
+**Example Prompt -> Output:**
+- **Prompt:** `"Redesign this dashboard screen so it drops the neon AI-slop look and keeps warm editorial hierarchy."`
+- **What you get:** Cohesive `DESIGN.md` tokens, grounded palette, clean display/body pairing, hairline dividers over nested boxes, modern controls, and mobile + desktop QA notes.
+
+---
+
 ## Installation
 
 ### Antigravity (Global - Available in All Projects)

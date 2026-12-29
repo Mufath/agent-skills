@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>motion-craft: Easing &amp; SFX Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 28px 32px;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: #FAF8F5;
+      background-image: radial-gradient(rgba(28, 25, 23, 0.08) 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: #1C1917;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .head h1 { margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
+    .head p { margin: 3px 0 0; font-size: 12.5px; color: #57534E; }
+    .play-btn {
+      border: 1px solid #1D4ED8;
+      background: #1D4ED8;
+      color: #FFFFFF;
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .play-btn:hover { background: #1E40AF; }
+    .panel {
+      background: #FFFFFF;
+      border: 1px solid rgba(28, 25, 23, 0.12);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(28, 25, 23, 0.05);
+    }
+    .panel-title {
+      margin: 0 0 12px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #57534E;
+    }
+    .curve-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .curve-row {
+      display: grid;
+      grid-template-columns: 200px 64px 1fr 180px;
+      align-items: center;
+      gap: 14px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(28, 25, 23, 0.08);
+      background: #FAF8F5;
+      cursor: pointer;
+    }
+    .curve-row:hover { border-color: #93C5FD; background: #F8FAFC; }
+    .cname { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; color: #0F172A; }
+    .cvals { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #64748B; text-align: right; }
+    .track {
+      height: 28px;
+      border-radius: 999px;
+      background: #E7E5E4;
+      position: relative;
+      overflow: hidden;
+      padding: 4px;
+    }
+    .puck {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: #1D4ED8;
+      transform: translateX(0);
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 16px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid #E2E8F0; }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: #64748B; }
+    code { font-family: 'JetBrains Mono', monospace; font-size: 11px; background: #F1F5F9; padding: 1px 5px; border-radius: 4px; }
+    .sfx-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .sfx-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid rgba(28, 25, 23, 0.12);
+      background: #FAF8F5;
+      color: #1C1917;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.2px;
+      cursor: pointer;
+    }
+    .sfx-btn:hover { border-color: #1D4ED8; color: #1D4ED8; background: #EFF6FF; }
+    .sfx-note { margin: 10px 0 0; font-size: 11.5px; color: #57534E; }
+    @media (max-width: 820px) {
+      .curve-row { grid-template-columns: 1fr 56px; }
+      .track, .cvals { grid-column: 1 / -1; }
+      .two-col { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="head">
+      <div>
+        <h1>motion-craft: Live Easing &amp; SFX Explorer</h1>
+        <p>Powered directly by tokens from <code>skills/motion-craft/assets/easing-tokens.json</code> and 6 bundled CC0 SFX samples</p>
+      </div>
+      <button class="play-btn" id="play-all" type="button">Play All Curves</button>
+    </header>
+
+    <section class="panel">
+      <h2 class="panel-title">Cubic-Bezier Easing Curves (Click any row or Play All)</h2>
+      <div class="curve-grid" id="curves"></div>
+    </section>
+
+    <div class="two-col">
+      <section class="panel" style="margin-bottom:0">
+        <h2 class="panel-title">Archetype Hold &amp; Loudness Targets</h2>
+        <table>
+          <tr><th>Archetype</th><th>Hold %</th><th>FPS</th><th>LUFS</th></tr>
+          <tr><td><code>A_ui_morph</code></td><td>55-78%</td><td>30 / 60</td><td>-14</td></tr>
+          <tr><td><code>B_brand_flip</code></td><td>42-74%</td><td>30 / 60</td><td>-14</td></tr>
+          <tr><td><code>C_minimal_editorial</code></td><td>78-88%</td><td>30 / 60</td><td>-14</td></tr>
+          <tr><td><code>D_lyric_amv_pop</code></td><td>12-49%</td><td>60</td><td>-14</td></tr>
+          <tr><td><code>F_stage_bumper</code></td><td>60-94%</td><td>30</td><td>-16</td></tr>
+          <tr><td><code>G_procedural_design_film</code></td><td>55-68%</td><td>30 / 60</td><td>-14</td></tr>
+        </table>
+      </section>
+
+      <section class="panel" style="margin-bottom:0">
+        <h2 class="panel-title">CC0 SFX Preview Rack (6 of 112 Bundled)</h2>
+        <div class="sfx-grid" id="sfx-grid"></div>
+        <p class="sfx-note">Audio streams directly from <code>skills/motion-craft/assets/audio/</code> on GitHub. All 112 WAV/MP3 files are CC0 1.0.</p>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const CURVES = [
+      ['md3_emphasized', [0.2, 0.0, 0.0, 1.0]],
+      ['md3_emphasized_decel', [0.05, 0.7, 0.1, 1.0]],
+      ['snappy_expo_out', [0.16, 1.0, 0.3, 1.0]],
+      ['whip_in_out', [0.76, 0.0, 0.24, 1.0]],
+      ['gentle_settle', [0.25, 0.1, 0.25, 1.0]]
+    ];
+
+    const SFX = [
+      'click-button-soft.wav',
+      'whoosh-fast-soft.wav',
+      'pop-medium-in.wav',
+      'impact-light-firm.wav',
+      'riser-1s-soft.wav',
+      'notification-success-chime.wav'
+    ];
+
+    const RAW_AUDIO_BASE = 'https://raw.githubusercontent.com/Mufath/agent-skills/main/skills/motion-craft/assets/audio/';
+    const curvesEl = document.getElementById('curves');
+
+    function miniSvg(b) {
+      const [x1, y1, x2, y2] = b;
+      const sx = (v) => 6 + v * 44;
+      const sy = (v) => 38 - v * 32;
+      return `<svg width="56" height="44" viewBox="0 0 56 44" aria-hidden="true">
+        <rect x="6" y="6" width="44" height="32" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+        <path d="M ${sx(0)} ${sy(0)} C ${sx(x1)} ${sy(y1)}, ${sx(x2)} ${sy(y2)}, ${sx(1)} ${sy(1)}" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>`;
+    }
+
+    function animateRow(row, bezier) {
+      const track = row.querySelector('.track');
+      const puck = row.querySelector('.puck');
+      const dist = Math.max(80, track.clientWidth - 28);
+      puck.style.transition = 'none';
+      puck.style.transform = 'translateX(0px)';
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          puck.style.transition = `transform 900ms cubic-bezier(${bezier.join(',')})`;
+          puck.style.transform = `translateX(${dist}px)`;
+        });
+      });
+    }
+
+    CURVES.forEach(([name, b]) => {
+      const row = document.createElement('div');
+      row.className = 'curve-row';
+      row.innerHTML = `
+        <span class="cname">${name}</span>
+        ${miniSvg(b)}
+        <div class="track"><div class="puck"></div></div>
+        <span class="cvals">[${b.join(', ')}]</span>
+      `;
+      row.addEventListener('click', () => animateRow(row, b));
+      curvesEl.appendChild(row);
+    });
+
+    function playAll() {
+      document.querySelectorAll('.curve-row').forEach((row, i) => animateRow(row, CURVES[i][1]));
+    }
+    document.getElementById('play-all').addEventListener('click', playAll);
+
+    const sfxGrid = document.getElementById('sfx-grid');
+    let currentAudio = null;
+    SFX.forEach((file) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sfx-btn';
+      btn.innerHTML = `<span>${file.replace('.wav', '')}</span><span>Play</span>`;
+      btn.addEventListener('click', () => {
+        if (currentAudio) currentAudio.pause();
+        currentAudio = new Audio(RAW_AUDIO_BASE + file);
+        currentAudio.play().catch(() => { btn.lastChild.textContent = 'Blocked'; });
+      });
+      sfxGrid.appendChild(btn);
+    });
+
+    // Show mid-flight staggered positions when ?snapshot=1 is passed for static preview captures
+    if (new URLSearchParams(location.search).get('snapshot') === '1') {
+      const pcts = [0.76, 0.88, 0.92, 0.42, 0.61];
+      document.querySelectorAll('.curve-row').forEach((row, i) => {
+        const track = row.querySelector('.track');
+        const puck = row.querySelector('.puck');
+        const dist = Math.max(80, track.clientWidth - 28);
+        puck.style.transform = `translateX(${Math.round(dist * pcts[i])}px)`;
+      });
+    }
+  </script>
+</body>
+</html>

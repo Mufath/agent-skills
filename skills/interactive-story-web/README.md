@@ -6,6 +6,18 @@ Distilled from real production recap engineering: chaptered pacing with anti-ski
 
 ---
 
+## Live Preview (Illustrative)
+
+Step through a playable 4-chapter mobile story with seeded `Mulberry32` bars and offline Canvas PNG share card export: **[Open Live Story Demo](https://mufath.github.io/agent-skills/demos/interactive-story-demo.html)**
+
+[![interactive-story-web demo preview](../../docs/previews/interactive-story-web-preview.png)](https://mufath.github.io/agent-skills/demos/interactive-story-demo.html)
+
+**Example Prompt -> Output:**
+- **Prompt:** `"Build a 4-chapter mobile-first Wrapped recap with seeded data charts and a downloadable 4:5 share card."`
+- **What you get:** Fullscreen `9:16` chapter player, progress bars, deterministic `Mulberry32` visuals, GPU-safe backdrops, optional ducked Web Audio controller, and offline Canvas PNG download.
+
+---
+
 ## Installation
 
 ### Antigravity (Global - Available in All Projects)

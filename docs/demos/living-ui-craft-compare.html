@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>living-ui-craft: Before vs After Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 28px 32px;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: #FAF8F5;
+      background-image: radial-gradient(rgba(28, 25, 23, 0.08) 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: #1C1917;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      max-width: 1180px;
+      margin: 0 auto 18px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: #57534E;
+    }
+    .controls {
+      display: flex;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 10px;
+      background: #F4F0E8;
+      border: 1px solid rgba(28, 25, 23, 0.12);
+    }
+    .mode-btn {
+      border: 0;
+      background: transparent;
+      color: #57534E;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .mode-btn[aria-pressed="true"] {
+      background: #FFFFFF;
+      color: #1C1917;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+    .grid {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .grid.only-before { grid-template-columns: 1fr; max-width: 680px; }
+    .grid.only-before .col-after { display: none; }
+    .grid.only-after { grid-template-columns: 1fr; max-width: 680px; }
+    .grid.only-after .col-before { display: none; }
+    .col-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .pill-bad {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #FEE2E2;
+      color: #991B1B;
+      border: 1px solid #FCA5A5;
+      font-size: 11px;
+    }
+    .pill-good {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #DCFCE7;
+      color: #166534;
+      border: 1px solid #86EFAC;
+      font-size: 11px;
+    }
+
+    /* BEFORE: Intentional AI slop anti-pattern example */
+    .slop-shell {
+      border-radius: 20px;
+      padding: 20px;
+      background: linear-gradient(135deg, #1E103C 0%, #3B0764 48%, #0F172A 100%);
+      border: 2px solid #A855F7;
+      box-shadow: 0 0 32px rgba(168, 85, 247, 0.35);
+      color: #E2E8F0;
+      min-height: 410px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slop-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: linear-gradient(90deg, #EC4899, #8B5CF6);
+      color: #FFFFFF;
+      margin-bottom: 8px;
+    }
+    .slop-title {
+      margin: 0 0 6px;
+      font-size: 24px;
+      font-weight: 800;
+      background: linear-gradient(90deg, #F0ABFC, #67E8F9);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .slop-sub {
+      margin: 0 0 14px;
+      font-size: 12.5px;
+      color: #94A3B8;
+      line-height: 1.4;
+    }
+    .slop-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .slop-kpi {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(236, 72, 153, 0.45);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .slop-kpi strong { display: block; font-size: 19px; color: #F5D0FE; }
+    .slop-kpi span { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: #94A3B8; }
+    .slop-row {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .slop-cta {
+      width: 100%;
+      margin-top: 8px;
+      border: 0;
+      padding: 11px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+      color: #FFFFFF;
+      background: linear-gradient(90deg, #9333EA, #EC4899, #06B6D4);
+      box-shadow: 0 0 18px rgba(236, 72, 153, 0.5);
+    }
+    .slop-notes {
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: #991B1B;
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      border-radius: 10px;
+      padding: 9px 12px;
+      line-height: 1.5;
+    }
+
+    /* AFTER: living-ui-craft grounded editorial workspace */
+    .craft-shell {
+      border-radius: 20px;
+      padding: 24px;
+      background: #FFFFFF;
+      border: 1px solid rgba(28, 25, 23, 0.12);
+      box-shadow: 0 10px 30px rgba(28, 25, 23, 0.06);
+      color: #1C1917;
+      min-height: 410px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .craft-eyebrow {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #1D4ED8;
+      margin-bottom: 6px;
+    }
+    .craft-title {
+      margin: 0 0 6px;
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 31px;
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: #1C1917;
+    }
+    .craft-sub {
+      margin: 0 0 18px;
+      font-size: 13px;
+      color: #57534E;
+      line-height: 1.5;
+    }
+    .craft-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #FAF8F5;
+      border: 1px solid rgba(28, 25, 23, 0.08);
+      margin-bottom: 16px;
+    }
+    .craft-kpi strong {
+      display: block;
+      font-size: 21px;
+      font-weight: 700;
+      color: #1C1917;
+      font-variant-numeric: tabular-nums;
+    }
+    .craft-kpi span {
+      font-size: 11.5px;
+      color: #57534E;
+    }
+    .craft-list {
+      border-top: 1px solid rgba(28, 25, 23, 0.09);
+      margin-bottom: 16px;
+    }
+    .craft-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 2px;
+      border-bottom: 1px solid rgba(28, 25, 23, 0.09);
+      font-size: 13px;
+    }
+    .craft-row small { color: #78716C; font-size: 11.5px; }
+    .status-dot {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .s-ready { background: #DCFCE7; color: #166534; }
+    .s-review { background: #FEF3C7; color: #92400E; }
+    .craft-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .craft-btn-primary {
+      flex: 1;
+      border: 1px solid #1C1917;
+      background: #1C1917;
+      color: #FFFFFF;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .craft-btn-secondary {
+      border: 1px solid rgba(28, 25, 23, 0.16);
+      background: #FFFFFF;
+      color: #1C1917;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .craft-notes {
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: #14532D;
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      border-radius: 10px;
+      padding: 9px 12px;
+      line-height: 1.5;
+    }
+    .footer-note {
+      max-width: 1180px;
+      margin: 14px auto 0;
+      font-size: 11.5px;
+      color: #57534E;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>living-ui-craft: Before vs After Comparison</h1>
+      <p>Same release-tracker content rendered as generic AI slop vs warm, grounded editorial UI</p>
+    </div>
+    <div class="controls" role="group" aria-label="View mode">
+      <button class="mode-btn" data-mode="split" aria-pressed="true" type="button">Split View</button>
+      <button class="mode-btn" data-mode="before" aria-pressed="false" type="button">Before Only</button>
+      <button class="mode-btn" data-mode="after" aria-pressed="false" type="button">After Only</button>
+    </div>
+  </header>
+
+  <main class="grid" id="grid">
+    <section class="col-before">
+      <div class="col-label">
+        <span>Before: Typical AI-Generated UI</span>
+        <span class="pill-bad">Slop Anti-Patterns</span>
+      </div>
+      <div class="slop-shell">
+        <div>
+          <span class="slop-badge">New AI Workspace v3.0</span>
+          <h2 class="slop-title">Supercharge Your Launches!</h2>
+          <p class="slop-sub">Revolutionize your team velocity - faster, smarter, better shipping with seamless AI synergy.</p>
+          <div class="slop-kpis">
+            <div class="slop-kpi"><strong>+340%</strong><span>VELOCITY</span></div>
+            <div class="slop-kpi"><strong>18</strong><span>TASKS</span></div>
+            <div class="slop-kpi"><strong>99.9%</strong><span>MAGIC</span></div>
+          </div>
+          <div class="slop-row"><span>Auth API Audit</span><span>DONE</span></div>
+          <div class="slop-row"><span>Landing Copy Polish</span><span>IN REVIEW</span></div>
+          <div class="slop-row"><span>Mobile Nav Spacing</span><span>READY</span></div>
+        </div>
+        <button class="slop-cta" type="button">Launch Rocket Now</button>
+      </div>
+      <div class="slop-notes">
+        <strong>Tells removed:</strong> purple-pink neon glow, gradient heading text, "v3.0" hype badge, fake "+340%" metrics, tracked uppercase micro-labels, boxed card clones, and vague hype copy.
+      </div>
+    </section>
+
+    <section class="col-after">
+      <div class="col-label">
+        <span>After: Crafted with living-ui-craft</span>
+        <span class="pill-good">Illustrative Sample</span>
+      </div>
+      <div class="craft-shell">
+        <div>
+          <div class="craft-eyebrow">Q4 Release Checklist</div>
+          <h2 class="craft-title">Shipping readiness at a glance.</h2>
+          <p class="craft-sub">Three items remain before tagging v1.4. Assign owners or export the release summary.</p>
+          <div class="craft-kpis">
+            <div class="craft-kpi"><strong>12</strong><span>Completed</span></div>
+            <div class="craft-kpi"><strong>2</strong><span>Ready to merge</span></div>
+            <div class="craft-kpi"><strong>1</strong><span>In review</span></div>
+          </div>
+          <div class="craft-list">
+            <div class="craft-row">
+              <div><strong>Auth session audit</strong><br /><small>Updated 2h ago</small></div>
+              <span class="status-dot s-ready">Ready</span>
+            </div>
+            <div class="craft-row">
+              <div><strong>Release notes (EN / ID)</strong><br /><small>Updated yesterday</small></div>
+              <span class="status-dot s-review">In review</span>
+            </div>
+            <div class="craft-row">
+              <div><strong>Mobile drawer spacing</strong><br /><small>Verified at 390px</small></div>
+              <span class="status-dot s-ready">Ready</span>
+            </div>
+          </div>
+        </div>
+        <div class="craft-actions">
+          <button class="craft-btn-primary" type="button">Approve release v1.4</button>
+          <button class="craft-btn-secondary" type="button">Export notes</button>
+        </div>
+      </div>
+      <div class="craft-notes">
+        <strong>What changed:</strong> warm paper ground (<code>#FAF8F5</code>), Instrument Serif display paired with Plus Jakarta Sans, tabular numbers, hairline row dividers instead of nested boxes, real metrics, and calm button hierarchy.
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-note">
+    <span>Illustrative sample demonstrating rules from Mufath/agent-skills/skills/living-ui-craft</span>
+    <span>No neon glows | No card clones | Clear hierarchy | Responsive at mobile widths</span>
+  </footer>
+
+  <script>
+    const grid = document.getElementById('grid');
+    document.querySelectorAll('.mode-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.mode;
+        grid.className = mode === 'split' ? 'grid' : `grid only-${mode}`;
+        document.querySelectorAll('.mode-btn').forEach((b) => {
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
+      });
+    });
+  </script>
+</body>
+</html>

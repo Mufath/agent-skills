@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>launch-video-studio: Storyboard &amp; Beat Sheet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 28px 32px;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: #FAF8F5;
+      background-image: radial-gradient(rgba(28, 25, 23, 0.08) 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: #1C1917;
+    }
+    .wrap { max-width: 1160px; margin: 0 auto; }
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .head h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+    .head p { margin: 2px 0 0; font-size: 12.5px; color: #57534E; }
+    .badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .frame {
+      background: #FFFFFF;
+      border: 1px solid rgba(28, 25, 23, 0.12);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(28, 25, 23, 0.05);
+      cursor: pointer;
+      transition: border-color 140ms ease, transform 140ms ease;
+    }
+    .frame:hover, .frame.active { border-color: #1D4ED8; transform: translateY(-2px); }
+    .canvas {
+      aspect-ratio: 16 / 9;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      border-bottom: 1px solid rgba(28, 25, 23, 0.08);
+    }
+    .c-warm { background: #FAF8F5; }
+    .c-blue { background: #EFF6FF; }
+    .c-green { background: #F0FDF4; }
+    .c-amber { background: #FFFBEB; }
+    .c-ink { background: #1C1917; color: #FFFFFF; }
+    .tc {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      color: #64748B;
+      display: flex;
+      justify-content: space-between;
+    }
+    .c-ink .tc { color: #94A3B8; }
+    .mock-title {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 24px;
+      line-height: 1.05;
+      margin: 0;
+    }
+    .mock-pill {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #FDE68A;
+    }
+    .mock-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(28, 25, 23, 0.12);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 10.5px;
+      color: #334155;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.04);
+    }
+    .bento-mini {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+    .bento-mini span {
+      height: 22px;
+      border-radius: 5px;
+      background: #E0E7FF;
+      border: 1px solid #C7D2FE;
+    }
+    .meta { padding: 11px 13px; }
+    .meta h3 { margin: 0 0 3px; font-size: 13px; font-weight: 700; }
+    .meta p { margin: 0; font-size: 11.5px; color: #57534E; line-height: 1.45; }
+    .meta code { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; background: #F1F5F9; padding: 1px 4px; border-radius: 4px; }
+    .timeline {
+      background: #FFFFFF;
+      border: 1px solid rgba(28, 25, 23, 0.12);
+      border-radius: 14px;
+      padding: 14px 18px;
+    }
+    .tl-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 8px;
+    }
+    .tl-bar {
+      display: grid;
+      grid-template-columns: 5.5fr 4fr 4.2fr 12.6fr 8.4fr 3.4fr 3fr;
+      gap: 4px;
+      height: 28px;
+    }
+    .seg {
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      color: #1C1917;
+      border: 1px solid rgba(28, 25, 23, 0.12);
+    }
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="head">
+      <div>
+        <h1>launch-video-studio: 45s Launch Arc Storyboard</h1>
+        <p>Illustrative beat sheet directly from <code>references/storyboarding-and-hooks.md</code> and <code>assets/motion.ts</code> (60fps Remotion + Python DSP)</p>
+      </div>
+      <span class="badge">ILLUSTRATIVE STORYBOARD | 45s @ 60FPS</span>
+    </header>
+
+    <main class="grid">
+      <article class="frame active">
+        <div class="canvas c-warm">
+          <div class="tc"><span>S1 | 0.0s - 5.5s</span><span>3-BEAT HOOK</span></div>
+          <p class="mock-title">Still tracking releases in five messy tabs?</p>
+          <div class="mock-card">Pain anchor + 0.85s opaque hold + <code>HighlightSweep</code></div>
+        </div>
+        <div class="meta">
+          <h3>S1: High-Retention Opening Hook</h3>
+          <p>Immediate anchor by <code>f2</code>, contrast punchline smear via <code>DirectionalBlur</code>, payoff glow into Title Reveal.</p>
+        </div>
+      </article>
+
+      <article class="frame">
+        <div class="canvas c-ink">
+          <div class="tc"><span>S2 | 5.5s - 9.5s</span><span>BUILD-UP</span></div>
+          <p class="mock-title">[ Product Wordmark ]</p>
+          <div class="mock-pill">Faster. Cleaner. Safer.</div>
+        </div>
+        <div class="meta">
+          <h3>S2: Brand Reveal -> Beat Drop</h3>
+          <p><code>WordBlurReveal</code> lockup plus 3 rapid rhythm chips ramping directly into the musical drop at <code>9.5s</code>.</p>
+        </div>
+      </article>
+
+      <article class="frame">
+        <div class="canvas c-blue">
+          <div class="tc"><span>S3 | 9.5s - 13.7s</span><span>BEAT DROP</span></div>
+          <p class="mock-title">Hero Living Showcase</p>
+          <div class="mock-card">Mac cursor sweeps in via <code>expApproach()</code> -> CTA ripple zoom</div>
+        </div>
+        <div class="meta">
+          <h3>S3: Hero Lands on the Drop</h3>
+          <p>Continuous keynote exponential easing moves camera into the real product interface without abrupt linear stops.</p>
+        </div>
+      </article>
+
+      <article class="frame">
+        <div class="canvas c-green">
+          <div class="tc"><span>S6 | 22.1s - 27.1s</span><span>CORE DEMO</span></div>
+          <p class="mock-title">Live Composer Typing</p>
+          <div class="mock-card"><code>typedSlice(text, frame, start, 26, 60)</code> + keyboard foley</div>
+        </div>
+        <div class="meta">
+          <h3>S6: Interactive Flow Demonstration</h3>
+          <p>Real typing pace synced with low-passed stereo foley and thumbnail selection before submit.</p>
+        </div>
+      </article>
+
+      <article class="frame">
+        <div class="canvas c-amber">
+          <div class="tc"><span>S10 | 38.7s - 42.1s</span><span>CLIMAX</span></div>
+          <div class="bento-mini"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="mock-card">6 concise tiles collapse into central brand disc</div>
+        </div>
+        <div class="meta">
+          <h3>S10: Bento Convergence</h3>
+          <p>Pulls key capabilities rapidly inward on the final musical swell, blooming cleanly into the end card.</p>
+        </div>
+      </article>
+
+      <article class="frame">
+        <div class="canvas c-warm">
+          <div class="tc"><span>S11 | 42.1s - 45.1s</span><span>FINALE</span></div>
+          <p class="mock-title">Short. Memorable. Clear.</p>
+          <div class="mock-card" style="background:#1C1917;color:#FFFFFF;border-color:#1C1917;text-align:center;">domain.tld -></div>
+        </div>
+        <div class="meta">
+          <h3>S11: Bright Brand End Card</h3>
+          <p>Logo wordmark + crisp tagline + dark ink URL pill. Companion outputs: <code>4:5</code> carousel + <code>9:16</code> Story loop.</p>
+        </div>
+      </article>
+    </main>
+
+    <section class="timeline">
+      <div class="tl-head">
+        <span>Macro Musical &amp; Scene Pacing (41.1s - 45.1s Target Launch Cut)</span>
+        <span style="font-family:'JetBrains Mono',monospace;">Audio: 2-pass EBU R128 + sidechain ducking</span>
+      </div>
+      <div class="tl-bar">
+        <div class="seg" style="background:#FEF3C7;">S1 Hook</div>
+        <div class="seg" style="background:#E2E8F0;">S2 Title</div>
+        <div class="seg" style="background:#DBEAFE;">S3 Drop</div>
+        <div class="seg" style="background:#DCFCE7;">S4-S6 Capabilities</div>
+        <div class="seg" style="background:#E0E7FF;">S7-S9 Guards &amp; Output</div>
+        <div class="seg" style="background:#FFE4E6;">S10</div>
+        <div class="seg" style="background:#F4F0E8;">S11</div>
+      </div>
+    </section>
+  </div>
+  <script>
+    document.querySelectorAll('.frame').forEach((f) => {
+      f.addEventListener('click', () => {
+        document.querySelectorAll('.frame').forEach((x) => x.classList.remove('active'));
+        f.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

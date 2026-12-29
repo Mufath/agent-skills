@@ -6,6 +6,18 @@ Distilled from real iterative production workflows: grounded UI & brand fidelity
 
 ---
 
+## Live Preview (Illustrative Storyboard)
+
+Browse the 45-second macro pacing and scene beat sheet modeled on `references/storyboarding-and-hooks.md` and `assets/motion.ts`: **[Open Interactive Storyboard](https://mufath.github.io/agent-skills/demos/launch-video-storyboard.html)**
+
+[![launch-video-studio storyboard preview](../../docs/previews/launch-video-studio-storyboard.png)](https://mufath.github.io/agent-skills/demos/launch-video-storyboard.html)
+
+**Example Prompt -> Output:**
+- **Prompt:** `"Storyboard and build a 45s Remotion launch video synced to a beat drop with companion 4:5 carousel frames."`
+- **What you get:** 11-scene timing arc with read-time hold math, Remotion primitives (`expApproach`, `WordBlurReveal`, `DirectionalBlur`, `typedSlice`), Python DSP BGM/SFX mixer kit, and social kit layout specs.
+
+---
+
 ## Installation
 
 ### Antigravity (Global - Available in All Projects)
