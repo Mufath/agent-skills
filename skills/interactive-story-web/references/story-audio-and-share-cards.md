@@ -22,6 +22,7 @@ Navigation best practices:
   - **Multi-reveal card slide:** lock until all surprise cards (e.g., 3/3) are tapped.
   - **Persona/result reveal:** lock until the reveal button is tapped.
 - Show a gentle inline hint when locked instead of silently ignoring taps.
+- For timed multi-page flows, store a namespaced `startMs` timestamp and compute `Math.max(0, durationSec - Math.floor((Date.now() - startMs) / 1000))` on each tick so navigating between pages or reloading never resets or drifts the clock.
 
 ## 2. Deterministic Minigames (`Mulberry32`)
 
@@ -58,6 +59,7 @@ Design a dedicated class (`story-audio.ts`) with zero external audio framework o
 - **SFX auto-ducking:** keep a small `Set<StorySfxId>` of hero cues (chime, reveal bloom, count tick) that temporarily duck `bgmEl.volume` down and smoothly restore it with a timer.
 - **Soft mood toggle:** drop BGM volume automatically on emotional letter/closing slides.
 - **Tab/app lifecycle pause:** register `visibilitychange` (`document.hidden`) and `pagehide` listeners to pause BGM immediately when the user switches apps, plus a clean `dispose()` method on unmount.
+- **Singleton `AudioContext` for synthesized SFX:** if using the Web Audio API instead of audio files, create and reuse one lazy singleton `AudioContext` unlocked on the first user gesture (never call `new AudioContext()` per click, which hits browser context limits and silently stops audio).
 
 ## 4. GPU-Compositor-Only Motion Backdrops
 
@@ -68,6 +70,7 @@ Keep motion smooth on entry-level mobile phones:
   - `story-motion-active`
   - `story-motion-paused` (set `animation-play-state: paused` when paused or backgrounded)
   - `story-motion-off` (when `prefers-reduced-motion: reduce` matches)
+- Precompute or `useMemo` ambient particle coordinates, delays, and durations (with a seeded PRNG) so unrelated timer/state ticks never make elements jump.
 
 ## 5. Deterministic Offline Character Avatars
 
@@ -84,6 +87,7 @@ Give users effortless sharing without exposing private identity data:
    - Try `navigator.share({ files: [pngFile], text, url })` when `navigator.canShare?.({ files: [pngFile] })` is true.
    - Otherwise offer one-tap PNG download + pre-filled copyable fallback caption textarea.
 4. Keep expensive server-side recap recomputations (e.g., `?fresh=1`) strictly gated behind auth/admin so viral sharing traffic hits Edge Cache instead of scanning the database.
+5. For interactive `<canvas>` pads (signatures, drawing, drag overlays), scale backing dimensions by `window.devicePixelRatio` on mount/resize and listen to `pointer*` events (`pointerdown`/`pointermove`) instead of `mousemove` alone so touch screens work identically to desktops.
 
 ## 7. Recommended File Split
 

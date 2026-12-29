@@ -58,6 +58,14 @@ const RULES = [
     test: (line) => /(?:^|[^\w.])(?:window\.)?(?:alert|confirm|prompt)\s*\(/.test(line) && !/\/\//.test(line.split(/(?:alert|confirm|prompt)\s*\(/)[0]),
   },
   {
+    id: 'global-storage-clear',
+    severity: 'warn',
+    message: 'Global localStorage.clear()/sessionStorage.clear() wipes unrelated keys on the same origin. Remove only namespaced keys owned by this app.',
+    test: (line) =>
+      /\b(?:localStorage|sessionStorage)\.clear\s*\(/.test(line) &&
+      !/\/\//.test(line.split(/(?:localStorage|sessionStorage)\.clear\s*\(/)[0]),
+  },
+  {
     id: 'inter-only-stack',
     severity: 'info',
     message: 'Inter-only font-family declaration detected. Consider pairing an intentional display font with UI sans + mono.',

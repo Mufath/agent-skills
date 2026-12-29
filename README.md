@@ -45,6 +45,7 @@ Each skill lives in its own isolated subfolder under `skills/<skill-name>/` and 
 | [`business-ops-erp`](./skills/business-ops-erp/SKILL.md) | Business Ops, Ledger & ERP | Universal, stack- and region-agnostic patterns for POS, inventory, procurement, billing, and mini-ERP apps: append-only movement ledgers, canonical state machines, tenant-scoped atomic updates, cash-reserve/MOQ reorder math, staged CSV/XLSX imports, and tested pure invariants. |
 | [`cloudflare-edge-fullstack`](./skills/cloudflare-edge-fullstack/SKILL.md) | Edge Backend, Security & D1 | Risk-scoped (Tier 1 MVP to Tier 3 high-trust) architecture for single-origin Cloudflare Workers, Hono, D1 (Drizzle ORM), and static frontends: opt-in blind-identity auth, hashed sessions, Edge Cache safety, SQLite constraints, defensive webhooks/uploads/Web Push, and shared `node:sqlite` D1 testing. |
 | [`interactive-story-web`](./skills/interactive-story-web/SKILL.md) | Interactive Web Stories & Recaps | Mobile-first, fullscreen interactive web recaps ("Wrapped" style): chapter pacing, anti-skip reveals, deterministic `Mulberry32` minigames, gesture-gated audio with SFX auto-ducking, GPU-compositor backdrops, offline avatars, and privacy-safe Canvas share cards. |
+| [`interactive-sim-game`](./skills/interactive-sim-game/SKILL.md) | Interactive Sims & Serious Games | Universal architecture for browser simulations and serious games (triage queues, dispatch, clinic trainers, logistics, edutainment): decoupled pure engine, canonical catalogs, structured rule checks, reservation-aware stock, escalating event directors, cross-page timers, and printable evaluation reports. |
 | [`geospatial-web-map`](./skills/geospatial-web-map/SKILL.md) | Interactive Web Maps & GeoJSON | Engineering and UX workflow for MapLibre GL, Leaflet, OSM, GeoJSON, and H3 maps: strict `[lng, lat]` contract, `validate-geojson.mjs` integrity and U-turn spike checker, OSM centerline vs routing rules, dual-theme basemaps, anti-overlap pins, and WebGL `ErrorBoundary` resilience. |
 
 ---
@@ -71,8 +72,9 @@ Judge what these skills produce before installing. Below are real script executi
 | `launch-video-studio` | Interactive 45s launch storyboard | [Live Demo](https://mufath.github.io/agent-skills/demos/launch-video-storyboard.html) · [Primitives](./skills/launch-video-studio/assets/StudioPrimitives.tsx) |
 | `geospatial-web-map` | GeoJSON & U-turn spike validator | [Validator](./skills/geospatial-web-map/scripts/validate-geojson.mjs) · [Tests](./skills/geospatial-web-map/scripts/validate-geojson.test.mjs) |
 | `business-ops-erp` | Ledger, ROP & cash-reserve invariants | [Helpers](./skills/business-ops-erp/scripts/erp-invariants.mjs) · [Tests](./skills/business-ops-erp/scripts/erp-invariants.test.mjs) |
+| `interactive-sim-game` | Pure sim engine, rules & scoring helpers | [Helpers](./skills/interactive-sim-game/scripts/sim-engine.mjs) · [Tests](./skills/interactive-sim-game/scripts/sim-engine.test.mjs) |
 
-All **12/12 skills** ship with verifiable scripts, runnable samples, starter assets, or live browser demos hosted on GitHub Pages.
+All **13/13 skills** ship with verifiable scripts, runnable samples, starter assets, or live browser demos hosted on GitHub Pages.
 
 ---
 
@@ -120,6 +122,11 @@ agent-skills/
     │   ├── README.md
     │   ├── references/
     │   ├── assets/
+    │   └── scripts/
+    ├── interactive-sim-game/
+    │   ├── SKILL.md
+    │   ├── README.md
+    │   ├── references/
     │   └── scripts/
     ├── interactive-story-web/
     │   ├── SKILL.md
@@ -183,6 +190,7 @@ flowchart TB
     sk_video["launch-video-studio (SKILL.md)"]
     sk_motion["motion-craft (SKILL.md)"]
     sk_story["interactive-story-web (SKILL.md)"]
+    sk_sim["interactive-sim-game (SKILL.md)"]
     sk_geo["geospatial-web-map (SKILL.md)"]
   end
 
@@ -217,6 +225,7 @@ flowchart TB
   skill_index --> sk_video
   skill_index --> sk_motion
   skill_index --> sk_story
+  skill_index --> sk_sim
   skill_index --> sk_geo
   skill_index --> sk_backend
   skill_index --> sk_erp
@@ -237,6 +246,8 @@ flowchart TB
   sk_motion -->|"Runs analyzer"| res_scripts
   sk_story -.->|"On-demand"| res_refs
   sk_story -.->|"On-demand"| res_assets
+  sk_sim -.->|"On-demand"| res_refs
+  sk_sim -->|"Tests engine"| res_scripts
   sk_geo -.->|"On-demand"| res_refs
   sk_geo -->|"Validates GeoJSON"| res_scripts
   sk_backend -.->|"On-demand"| res_refs
@@ -261,7 +272,7 @@ flowchart TB
 
   class actor_dev,actor_agent client
   class npx_cli,skill_index,res_scripts infra
-  class sk_ui,sk_video,sk_motion,sk_story,sk_geo,sk_backend,sk_erp,sk_edge,sk_apsi,sk_disc,sk_diagram,sk_github backend
+  class sk_ui,sk_video,sk_motion,sk_story,sk_sim,sk_geo,sk_backend,sk_erp,sk_edge,sk_apsi,sk_disc,sk_diagram,sk_github backend
   class res_refs,res_assets data
   class ext_runtimes,ext_outputs external
 
@@ -278,6 +289,7 @@ flowchart TB
   click sk_video "https://github.com/Mufath/agent-skills/blob/main/skills/launch-video-studio/SKILL.md" "Open launch-video-studio"
   click sk_motion "https://github.com/Mufath/agent-skills/blob/main/skills/motion-craft/SKILL.md" "Open motion-craft"
   click sk_story "https://github.com/Mufath/agent-skills/blob/main/skills/interactive-story-web/SKILL.md" "Open interactive-story-web"
+  click sk_sim "https://github.com/Mufath/agent-skills/blob/main/skills/interactive-sim-game/SKILL.md" "Open interactive-sim-game"
   click sk_geo "https://github.com/Mufath/agent-skills/blob/main/skills/geospatial-web-map/SKILL.md" "Open geospatial-web-map"
   click sk_backend "https://github.com/Mufath/agent-skills/blob/main/skills/backend-architecture/SKILL.md" "Open backend-architecture"
   click sk_erp "https://github.com/Mufath/agent-skills/blob/main/skills/business-ops-erp/SKILL.md" "Open business-ops-erp"
@@ -296,13 +308,13 @@ flowchart TB
 | Component | Layer | Repository Path(s) | Role |
 | :--- | :--- | :--- | :--- |
 | Installer & Docs | Infra | [`README.md`](https://github.com/Mufath/agent-skills/blob/main/README.md), [`README.id.md`](https://github.com/Mufath/agent-skills/blob/main/README.id.md), [`LICENSE`](https://github.com/Mufath/agent-skills/blob/main/LICENSE) | Bilingual setup instructions (`npx skills` and manual copy) |
-| SKILL.md Index | Infra | [`skills/`](https://github.com/Mufath/agent-skills/tree/main/skills) | Root container for all 12 isolated skill directories |
-| UI, Video, Story & Map Skills | Backend | [`living-ui-craft`](https://github.com/Mufath/agent-skills/blob/main/skills/living-ui-craft/SKILL.md), [`launch-video-studio`](https://github.com/Mufath/agent-skills/blob/main/skills/launch-video-studio/SKILL.md), [`motion-craft`](https://github.com/Mufath/agent-skills/blob/main/skills/motion-craft/SKILL.md), [`interactive-story-web`](https://github.com/Mufath/agent-skills/blob/main/skills/interactive-story-web/SKILL.md), [`geospatial-web-map`](https://github.com/Mufath/agent-skills/blob/main/skills/geospatial-web-map/SKILL.md) | Interface craft, launch videos, motion graphics, interactive web recaps, and geospatial maps |
+| SKILL.md Index | Infra | [`skills/`](https://github.com/Mufath/agent-skills/tree/main/skills) | Root container for all 13 isolated skill directories |
+| UI, Video, Story & Map Skills | Backend | [`living-ui-craft`](https://github.com/Mufath/agent-skills/blob/main/skills/living-ui-craft/SKILL.md), [`launch-video-studio`](https://github.com/Mufath/agent-skills/blob/main/skills/launch-video-studio/SKILL.md), [`motion-craft`](https://github.com/Mufath/agent-skills/blob/main/skills/motion-craft/SKILL.md), [`interactive-story-web`](https://github.com/Mufath/agent-skills/blob/main/skills/interactive-story-web/SKILL.md), [`interactive-sim-game`](https://github.com/Mufath/agent-skills/blob/main/skills/interactive-sim-game/SKILL.md), [`geospatial-web-map`](https://github.com/Mufath/agent-skills/blob/main/skills/geospatial-web-map/SKILL.md) | Interface craft, launch videos, motion graphics, interactive web recaps, browser simulations, and geospatial maps |
 | Architecture & Formal Docs | Backend | [`backend-architecture`](https://github.com/Mufath/agent-skills/blob/main/skills/backend-architecture/SKILL.md), [`business-ops-erp`](https://github.com/Mufath/agent-skills/blob/main/skills/business-ops-erp/SKILL.md), [`cloudflare-edge-fullstack`](https://github.com/Mufath/agent-skills/blob/main/skills/cloudflare-edge-fullstack/SKILL.md), [`apsi-srs-craft`](https://github.com/Mufath/agent-skills/blob/main/skills/apsi-srs-craft/SKILL.md) | Backend blueprints, universal ERP/ledger invariants, Cloudflare Workers/D1 security, and formal APSI/SRS docs |
 | Discipline, Diagrams & Git | Backend | [`engineering-discipline`](https://github.com/Mufath/agent-skills/blob/main/skills/engineering-discipline/SKILL.md), [`repo-diagram`](https://github.com/Mufath/agent-skills/blob/main/skills/repo-diagram/SKILL.md), [`github-craft`](https://github.com/Mufath/agent-skills/blob/main/skills/github-craft/SKILL.md) | YAGNI/TDD delivery discipline, verified diagrams, repo hygiene, guardrails, and CI |
-| References Layer | Data | [`repo-diagram/references/`](https://github.com/Mufath/agent-skills/tree/main/skills/repo-diagram/references), [`living-ui-craft/references/`](https://github.com/Mufath/agent-skills/tree/main/skills/living-ui-craft/references), [`engineering-discipline/references/`](https://github.com/Mufath/agent-skills/tree/main/skills/engineering-discipline/references) | On-demand domain checklists and rules present across all 12 skills |
-| Templates & Assets Layer | Data | [`repo-diagram/assets/`](https://github.com/Mufath/agent-skills/tree/main/skills/repo-diagram/assets), [`living-ui-craft/assets/`](https://github.com/Mufath/agent-skills/tree/main/skills/living-ui-craft/assets), [`interactive-story-web/assets/`](https://github.com/Mufath/agent-skills/tree/main/skills/interactive-story-web/assets) | Reusable starters, `PRODUCT.md`/`DESIGN.md`, tokens, and HTML/Markdown templates (9 of 12 skills) |
-| Validators & Scripts Layer | Infra | [`repo-diagram/scripts/`](https://github.com/Mufath/agent-skills/tree/main/skills/repo-diagram/scripts), [`living-ui-craft/scripts/`](https://github.com/Mufath/agent-skills/tree/main/skills/living-ui-craft/scripts), [`geospatial-web-map/scripts/`](https://github.com/Mufath/agent-skills/tree/main/skills/geospatial-web-map/scripts), [`business-ops-erp/scripts/`](https://github.com/Mufath/agent-skills/tree/main/skills/business-ops-erp/scripts), [`github-craft/scripts/`](https://github.com/Mufath/agent-skills/tree/main/skills/github-craft/scripts) | Deterministic Node.js, PowerShell, and Python checks/helpers (7 of 12 skills) |
+| References Layer | Data | [`repo-diagram/references/`](https://github.com/Mufath/agent-skills/tree/main/skills/repo-diagram/references), [`living-ui-craft/references/`](https://github.com/Mufath/agent-skills/tree/main/skills/living-ui-craft/references), [`engineering-discipline/references/`](https://github.com/Mufath/agent-skills/tree/main/skills/engineering-discipline/references) | On-demand domain checklists and rules present across all 13 skills |
+| Templates & Assets Layer | Data | [`repo-diagram/assets/`](https://github.com/Mufath/agent-skills/tree/main/skills/repo-diagram/assets), [`living-ui-craft/assets/`](https://github.com/Mufath/agent-skills/tree/main/skills/living-ui-craft/assets), [`interactive-story-web/assets/`](https://github.com/Mufath/agent-skills/tree/main/skills/interactive-story-web/assets) | Reusable starters, `PRODUCT.md`/`DESIGN.md`, tokens, and HTML/Markdown templates (9 of 13 skills) |
+| Validators & Scripts Layer | Infra | [`repo-diagram/scripts/`](https://github.com/Mufath/agent-skills/tree/main/skills/repo-diagram/scripts), [`living-ui-craft/scripts/`](https://github.com/Mufath/agent-skills/tree/main/skills/living-ui-craft/scripts), [`geospatial-web-map/scripts/`](https://github.com/Mufath/agent-skills/tree/main/skills/geospatial-web-map/scripts), [`business-ops-erp/scripts/`](https://github.com/Mufath/agent-skills/tree/main/skills/business-ops-erp/scripts), [`interactive-sim-game/scripts/`](https://github.com/Mufath/agent-skills/tree/main/skills/interactive-sim-game/scripts), [`github-craft/scripts/`](https://github.com/Mufath/agent-skills/tree/main/skills/github-craft/scripts) | Deterministic Node.js, PowerShell, and Python checks/helpers (8 of 13 skills) |
 
 ---
 

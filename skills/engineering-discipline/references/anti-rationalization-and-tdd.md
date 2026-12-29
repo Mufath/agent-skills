@@ -37,9 +37,13 @@ For purely cosmetic UI changes where unit tests add little value, replace step 1
 | "I'll turn on `ignoreBuildErrors` / `ignoreDuringBuilds` to deploy faster." | Disabled build gates silently ship schema-vs-code mismatches and runtime crashes. Fix the type/lint errors instead of bypassing the gate. |
 | "The service module is written, so the feature is done (route can return mock data for now)." | Dead services create an illusion of completeness. Trace every module end-to-end from UI/API to storage, and never label random/mock outputs as real algorithms or AI. |
 | "I installed this helper library earlier; leaving it unused in `package.json` is harmless." | Unused dependencies bloat installs, lockfiles, and security advisories. Remove unused packages (or use them instead of hand-rolling fragile parsers like `split(',')` for CSV). |
+| "I'll duplicate this entity list or scoring/total formula in the second page for speed." | Parallel key lists and copied calculations drift silently (a typo like `"item_a: "` under `if (map[k] !== undefined)` becomes a silent no-op). Share one canonical catalog and pure helper, and match rules by structured IDs rather than free-text `.includes()`. |
+| "Calling `localStorage.clear()` is the cleanest way to reset state or recover in an `ErrorBoundary`." | Global `clear()` wipes unrelated keys on the same origin (preferences, other sessions, dev apps on the same port). Use a namespaced key registry and remove only owned session keys explicitly. |
+| "My interval/timeout or `Math.random()` inside render is fine for a small UI widget." | Uncleaned nested timers leak after unmount, unstable `useEffect` deps tear down intervals on every click, and render-time randomness causes jitter on every state tick. Clean up every timer/listener and memoize or seed random positions/values. |
 
 ## 4. Pre-Push & Runtime Resilience Baseline
 
 Before pushing frontend or full-stack changes to production:
 - Run real `typecheck` + `build` commands (e.g., `tsc --noEmit && npm run build`) to catch missing hook imports, unused symbols, and broken types before deployment crashes.
 - Wrap top-level routes and heavy client-only widgets (maps, WebGL/canvas, rich editors) in an `ErrorBoundary` with a calm recovery action instead of leaving users on a blank white screen.
+- Keep static assets durable (local `public/` files or stable permanent storage, never expiring preview/hotlink URLs), and delete unused starter leftovers, dead refs, and unused imports before shipping.

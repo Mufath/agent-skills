@@ -70,3 +70,21 @@ test('allows accessible viewport meta tags with viewport-fit=cover', () => {
     assert.match(res.stdout, /Scan PASSED/);
   });
 });
+
+test('flags global localStorage.clear() and sessionStorage.clear() under --strict', () => {
+  const js = `export const reset = () => { localStorage.clear(); sessionStorage.clear(); };\n`;
+  withTempFile('storage.js', js, (filePath) => {
+    const res = runScan([filePath, '--strict']);
+    assert.equal(res.status, 1);
+    assert.match(res.stdout, /global-storage-clear/);
+  });
+});
+
+test('allows namespaced removeItem and commented clear()', () => {
+  const js = `// Avoid localStorage.clear()\nexport const reset = () => localStorage.removeItem('app_session');\n`;
+  withTempFile('storage-ok.js', js, (filePath) => {
+    const res = runScan([filePath, '--strict']);
+    assert.equal(res.status, 0, res.stdout + res.stderr);
+    assert.match(res.stdout, /Scan PASSED/);
+  });
+});

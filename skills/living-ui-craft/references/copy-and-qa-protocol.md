@@ -53,5 +53,6 @@ Before reporting a UI task complete, run through every item below on desktop (`~
 - [ ] **Spatial Coherence:** Zero overlapping icons/illustrations, zero clipped diorama edges, clean spacing on mobile.
 - [ ] **Interactive Controls:** Dropdowns, date/time pickers, tabs, modals, sliding indicators, and live previews all work smoothly and feel modern.
 - [ ] **Scroll & Runtime Performance:** Scrolling feels smooth on mobile and desktop (no heavy full-screen SVG filters or runaway animations).
-- [ ] **Cross-Page Consistency:** Secondary pages (`/admin`, forms, settings, error states) share the same visual craft as the homepage.
+- [ ] **Cross-Page Consistency:** Secondary pages (`/admin`, forms, settings, `ErrorBoundary`, and empty/error states) share the same visual tokens and theme polarity as the main app.
+- [ ] **Print Readiness (when printable):** Any screen offering `window.print()` (reports, invoices, certificates) defines `@media print` styles that hide action buttons/chrome and switch dark full-bleed backgrounds to readable light print colors.
 - [ ] **SSOT Updated:** New tokens, layout rules, or constraints are recorded in the project's `DESIGN.md`.

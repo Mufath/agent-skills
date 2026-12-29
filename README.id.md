@@ -45,6 +45,7 @@ Setiap skill berada di subfoldernya sendiri di dalam `skills/<skill-name>/` dan 
 | [`business-ops-erp`](./skills/business-ops-erp/SKILL.md) | Operasi Bisnis, Ledger & ERP | Pola universal lintas stack, mata uang, dan wilayah untuk POS, inventori, pengadaan, penagihan, dan mini-ERP: ledger mutasi *append-only*, state machine kanonik, update atomik berlingkup tenant, perhitungan *reorder* berbasis cadangan kas/MOQ, pipeline impor CSV/XLSX bertahap, dan helper invarian teruji. |
 | [`cloudflare-edge-fullstack`](./skills/cloudflare-edge-fullstack/SKILL.md) | Backend Edge, Keamanan & D1 | Arsitektur berbasis risiko (Tier 1 MVP hingga Tier 3 *high-trust*) untuk aplikasi fullstack single-origin di Cloudflare Workers, Hono, D1 (Drizzle ORM), dan frontend statis: *blind identity* opsional, sesi hash D1, keamanan Edge Cache, constraint SQLite, webhook/upload/Web Push defensif, dan testing D1 `node:sqlite` bersama. |
 | [`interactive-story-web`](./skills/interactive-story-web/SKILL.md) | Cerita Web Interaktif & Rekap | Rekap web interaktif layar penuh ramah ponsel (gaya *Wrapped*): ritme bab, *anti-skip reveal*, minigame deterministik `Mulberry32`, audio berbasis gestur dengan *auto-ducking* SFX, latar *GPU-compositor*, avatar offline, dan kartu bagikan Canvas ramah privasi. |
+| [`interactive-sim-game`](./skills/interactive-sim-game/SKILL.md) | Simulasi Interaktif & Serious Game | Arsitektur universal untuk simulasi browser dan *serious game* (antrean triase, *dispatch*, pelatihan klinik, logistik, edutainment): *engine* murni terpisah, katalog kanonik, aturan terstruktur, stok sadar-reservasi, *event director* bereskalasi, timer lintas halaman, dan laporan evaluasi siap cetak. |
 | [`geospatial-web-map`](./skills/geospatial-web-map/SKILL.md) | Peta Web Interaktif & GeoJSON | Alur rekayasa dan UX untuk peta MapLibre GL, Leaflet, OSM, GeoJSON, dan H3: kontrak ketat `[lng, lat]`, validator `validate-geojson.mjs` untuk cek integritas & spike U-turn, aturan centerline OSM vs routing, basemap dual-theme, pin anti-overlap, dan `ErrorBoundary` WebGL. |
 
 ---
@@ -71,8 +72,9 @@ Ingin melihat kualitas hasil tiap skill sebelum memasangnya? Berikut eksekusi sk
 | `launch-video-studio` | Storyboard interaktif arc 45 detik | [Live Demo](https://mufath.github.io/agent-skills/demos/launch-video-storyboard.html) · [Primitives](./skills/launch-video-studio/assets/StudioPrimitives.tsx) |
 | `geospatial-web-map` | Validator GeoJSON & spike U-turn | [Validator](./skills/geospatial-web-map/scripts/validate-geojson.mjs) · [Tests](./skills/geospatial-web-map/scripts/validate-geojson.test.mjs) |
 | `business-ops-erp` | Invarian ledger, ROP & cadangan kas | [Helpers](./skills/business-ops-erp/scripts/erp-invariants.mjs) · [Tests](./skills/business-ops-erp/scripts/erp-invariants.test.mjs) |
+| `interactive-sim-game` | Engine simulasi murni, aturan & skor | [Helpers](./skills/interactive-sim-game/scripts/sim-engine.mjs) · [Tests](./skills/interactive-sim-game/scripts/sim-engine.test.mjs) |
 
-Seluruh **12/12 skill** dilengkapi skrip terverifikasi, contoh runnable, starter asset, atau demo browser interaktif di GitHub Pages.
+Seluruh **13/13 skill** dilengkapi skrip terverifikasi, contoh runnable, starter asset, atau demo browser interaktif di GitHub Pages.
 
 ---
 
@@ -120,6 +122,11 @@ agent-skills/
     │   ├── README.md
     │   ├── references/
     │   ├── assets/
+    │   └── scripts/
+    ├── interactive-sim-game/
+    │   ├── SKILL.md
+    │   ├── README.md
+    │   ├── references/
     │   └── scripts/
     ├── interactive-story-web/
     │   ├── SKILL.md
@@ -183,6 +190,7 @@ flowchart TB
     sk_video["launch-video-studio (SKILL.md)"]
     sk_motion["motion-craft (SKILL.md)"]
     sk_story["interactive-story-web (SKILL.md)"]
+    sk_sim["interactive-sim-game (SKILL.md)"]
     sk_geo["geospatial-web-map (SKILL.md)"]
   end
 
@@ -217,6 +225,7 @@ flowchart TB
   skill_index --> sk_video
   skill_index --> sk_motion
   skill_index --> sk_story
+  skill_index --> sk_sim
   skill_index --> sk_geo
   skill_index --> sk_backend
   skill_index --> sk_erp
@@ -237,6 +246,8 @@ flowchart TB
   sk_motion -->|"Runs analyzer"| res_scripts
   sk_story -.->|"On-demand"| res_refs
   sk_story -.->|"On-demand"| res_assets
+  sk_sim -.->|"On-demand"| res_refs
+  sk_sim -->|"Tests engine"| res_scripts
   sk_geo -.->|"On-demand"| res_refs
   sk_geo -->|"Validates GeoJSON"| res_scripts
   sk_backend -.->|"On-demand"| res_refs
@@ -261,7 +272,7 @@ flowchart TB
 
   class actor_dev,actor_agent client
   class npx_cli,skill_index,res_scripts infra
-  class sk_ui,sk_video,sk_motion,sk_story,sk_geo,sk_backend,sk_erp,sk_edge,sk_apsi,sk_disc,sk_diagram,sk_github backend
+  class sk_ui,sk_video,sk_motion,sk_story,sk_sim,sk_geo,sk_backend,sk_erp,sk_edge,sk_apsi,sk_disc,sk_diagram,sk_github backend
   class res_refs,res_assets data
   class ext_runtimes,ext_outputs external
 
@@ -278,6 +289,7 @@ flowchart TB
   click sk_video "https://github.com/Mufath/agent-skills/blob/main/skills/launch-video-studio/SKILL.md" "Open launch-video-studio"
   click sk_motion "https://github.com/Mufath/agent-skills/blob/main/skills/motion-craft/SKILL.md" "Open motion-craft"
   click sk_story "https://github.com/Mufath/agent-skills/blob/main/skills/interactive-story-web/SKILL.md" "Open interactive-story-web"
+  click sk_sim "https://github.com/Mufath/agent-skills/blob/main/skills/interactive-sim-game/SKILL.md" "Open interactive-sim-game"
   click sk_geo "https://github.com/Mufath/agent-skills/blob/main/skills/geospatial-web-map/SKILL.md" "Open geospatial-web-map"
   click sk_backend "https://github.com/Mufath/agent-skills/blob/main/skills/backend-architecture/SKILL.md" "Open backend-architecture"
   click sk_erp "https://github.com/Mufath/agent-skills/blob/main/skills/business-ops-erp/SKILL.md" "Open business-ops-erp"
@@ -296,13 +308,13 @@ flowchart TB
 | Komponen | Lapisan | Path Repositori | Peran |
 | :--- | :--- | :--- | :--- |
 | Installer & Dokumentasi | Infra | [`README.md`](https://github.com/Mufath/agent-skills/blob/main/README.md), [`README.id.md`](https://github.com/Mufath/agent-skills/blob/main/README.id.md), [`LICENSE`](https://github.com/Mufath/agent-skills/blob/main/LICENSE) | Panduan instalasi dwibahasa (`npx skills` dan salin manual) |
-| Indeks SKILL.md | Infra | [`skills/`](https://github.com/Mufath/agent-skills/tree/main/skills) | Direktori utama untuk seluruh 12 skill terisolasi |
-| Skill UI, Video, Cerita & Peta | Backend | [`living-ui-craft`](https://github.com/Mufath/agent-skills/blob/main/skills/living-ui-craft/SKILL.md), [`launch-video-studio`](https://github.com/Mufath/agent-skills/blob/main/skills/launch-video-studio/SKILL.md), [`motion-craft`](https://github.com/Mufath/agent-skills/blob/main/skills/motion-craft/SKILL.md), [`interactive-story-web`](https://github.com/Mufath/agent-skills/blob/main/skills/interactive-story-web/SKILL.md), [`geospatial-web-map`](https://github.com/Mufath/agent-skills/blob/main/skills/geospatial-web-map/SKILL.md) | Desain antarmuka, video peluncuran, motion graphics, rekap web interaktif, dan peta geospasial |
+| Indeks SKILL.md | Infra | [`skills/`](https://github.com/Mufath/agent-skills/tree/main/skills) | Direktori utama untuk seluruh 13 skill terisolasi |
+| Skill UI, Video, Cerita & Peta | Backend | [`living-ui-craft`](https://github.com/Mufath/agent-skills/blob/main/skills/living-ui-craft/SKILL.md), [`launch-video-studio`](https://github.com/Mufath/agent-skills/blob/main/skills/launch-video-studio/SKILL.md), [`motion-craft`](https://github.com/Mufath/agent-skills/blob/main/skills/motion-craft/SKILL.md), [`interactive-story-web`](https://github.com/Mufath/agent-skills/blob/main/skills/interactive-story-web/SKILL.md), [`interactive-sim-game`](https://github.com/Mufath/agent-skills/blob/main/skills/interactive-sim-game/SKILL.md), [`geospatial-web-map`](https://github.com/Mufath/agent-skills/blob/main/skills/geospatial-web-map/SKILL.md) | Desain antarmuka, video peluncuran, motion graphics, rekap web interaktif, simulasi browser, dan peta geospasial |
 | Arsitektur & Dokumen Formal | Backend | [`backend-architecture`](https://github.com/Mufath/agent-skills/blob/main/skills/backend-architecture/SKILL.md), [`business-ops-erp`](https://github.com/Mufath/agent-skills/blob/main/skills/business-ops-erp/SKILL.md), [`cloudflare-edge-fullstack`](https://github.com/Mufath/agent-skills/blob/main/skills/cloudflare-edge-fullstack/SKILL.md), [`apsi-srs-craft`](https://github.com/Mufath/agent-skills/blob/main/skills/apsi-srs-craft/SKILL.md) | Blueprint backend, invarian ERP/ledger universal, keamanan Cloudflare Workers/D1, dan dokumen APSI/SRS formal |
 | Disiplin, Diagram & Git | Backend | [`engineering-discipline`](https://github.com/Mufath/agent-skills/blob/main/skills/engineering-discipline/SKILL.md), [`repo-diagram`](https://github.com/Mufath/agent-skills/blob/main/skills/repo-diagram/SKILL.md), [`github-craft`](https://github.com/Mufath/agent-skills/blob/main/skills/github-craft/SKILL.md) | Disiplin YAGNI/TDD, diagram terverifikasi, kebersihan repo, guardrails, dan CI |
-| Lapisan Referensi | Data | [`repo-diagram/references/`](https://github.com/Mufath/agent-skills/tree/main/skills/repo-diagram/references), [`living-ui-craft/references/`](https://github.com/Mufath/agent-skills/tree/main/skills/living-ui-craft/references), [`engineering-discipline/references/`](https://github.com/Mufath/agent-skills/tree/main/skills/engineering-discipline/references) | Daftar periksa dan aturan domain sesuai kebutuhan (ada di seluruh 12 skill) |
-| Lapisan Template & Aset | Data | [`repo-diagram/assets/`](https://github.com/Mufath/agent-skills/tree/main/skills/repo-diagram/assets), [`living-ui-craft/assets/`](https://github.com/Mufath/agent-skills/tree/main/skills/living-ui-craft/assets), [`interactive-story-web/assets/`](https://github.com/Mufath/agent-skills/tree/main/skills/interactive-story-web/assets) | Starter, `PRODUCT.md`/`DESIGN.md`, token, dan template HTML/Markdown siap pakai (9 dari 12 skill) |
-| Lapisan Validator & Skrip | Infra | [`repo-diagram/scripts/`](https://github.com/Mufath/agent-skills/tree/main/skills/repo-diagram/scripts), [`living-ui-craft/scripts/`](https://github.com/Mufath/agent-skills/tree/main/skills/living-ui-craft/scripts), [`geospatial-web-map/scripts/`](https://github.com/Mufath/agent-skills/tree/main/skills/geospatial-web-map/scripts), [`business-ops-erp/scripts/`](https://github.com/Mufath/agent-skills/tree/main/skills/business-ops-erp/scripts), [`github-craft/scripts/`](https://github.com/Mufath/agent-skills/tree/main/skills/github-craft/scripts) | Skrip validasi/otomasi Node.js, PowerShell, dan Python (7 dari 12 skill) |
+| Lapisan Referensi | Data | [`repo-diagram/references/`](https://github.com/Mufath/agent-skills/tree/main/skills/repo-diagram/references), [`living-ui-craft/references/`](https://github.com/Mufath/agent-skills/tree/main/skills/living-ui-craft/references), [`engineering-discipline/references/`](https://github.com/Mufath/agent-skills/tree/main/skills/engineering-discipline/references) | Daftar periksa dan aturan domain sesuai kebutuhan (ada di seluruh 13 skill) |
+| Lapisan Template & Aset | Data | [`repo-diagram/assets/`](https://github.com/Mufath/agent-skills/tree/main/skills/repo-diagram/assets), [`living-ui-craft/assets/`](https://github.com/Mufath/agent-skills/tree/main/skills/living-ui-craft/assets), [`interactive-story-web/assets/`](https://github.com/Mufath/agent-skills/tree/main/skills/interactive-story-web/assets) | Starter, `PRODUCT.md`/`DESIGN.md`, token, dan template HTML/Markdown siap pakai (9 dari 13 skill) |
+| Lapisan Validator & Skrip | Infra | [`repo-diagram/scripts/`](https://github.com/Mufath/agent-skills/tree/main/skills/repo-diagram/scripts), [`living-ui-craft/scripts/`](https://github.com/Mufath/agent-skills/tree/main/skills/living-ui-craft/scripts), [`geospatial-web-map/scripts/`](https://github.com/Mufath/agent-skills/tree/main/skills/geospatial-web-map/scripts), [`business-ops-erp/scripts/`](https://github.com/Mufath/agent-skills/tree/main/skills/business-ops-erp/scripts), [`interactive-sim-game/scripts/`](https://github.com/Mufath/agent-skills/tree/main/skills/interactive-sim-game/scripts), [`github-craft/scripts/`](https://github.com/Mufath/agent-skills/tree/main/skills/github-craft/scripts) | Skrip validasi/otomasi Node.js, PowerShell, dan Python (8 dari 13 skill) |
 
 ---
 
