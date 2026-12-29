@@ -15,7 +15,7 @@
 
   <!-- Header -->
   <text x="38" y="46" font-family="Bricolage Grotesque, Plus Jakarta Sans, -apple-system, sans-serif" font-size="22" font-weight="700" fill="#141210" letter-spacing="-0.025em">Real &amp; Runnable Sample Outputs</text>
-  <text x="38" y="68" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="13" fill="#57534E">Artifacts across all 15 skills: static scanners, 360/spatial graph checks, LLM guards, GeoJSON, ERP invariants, sim tests, SQLite tests, living UI, and BPMN 2.0.</text>
+  <text x="38" y="68" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="13" fill="#57534E">Artifacts across all 16 skills: static scanners, 360/spatial checks, auction/queue tests, LLM guards, GeoJSON, ERP invariants, SQLite, UI, and BPMN 2.0.</text>
 
   <!-- Top Row (3 asymmetric bento tiles) -->
   <!-- Tile 1: living-ui-craft (wide) -->
@@ -159,64 +159,76 @@
     <text x="125" y="178" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#A7F3D0">AUDIT PASSED: 0 issues</text>
   </g>
 
-  <!-- Spotlight Row: geospatial-web-map, spatial-360-twin, business-ops-erp, interactive-sim-game & llm-app-integration -->
+  <!-- Spotlight Row: 6 compact tiles (174px wide, 16px gap = 1124px) -->
   <g transform="translate(38, 544)" filter="url(#lift)">
     <!-- Spotlight 1: geospatial-web-map -->
-    <rect width="212" height="162" rx="20" fill="#FFFFFF" stroke="#000000" stroke-opacity="0.08"/>
-    <rect x="14" y="16" width="136" height="22" rx="11" fill="#DCFCE7"/>
-    <text x="82" y="31" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#14532D">geospatial-web-map</text>
-    <text x="14" y="60" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="#1D1D1F">OSM &amp; GeoJSON Check</text>
-    <rect x="14" y="74" width="184" height="72" rx="12" fill="#0F172A"/>
-    <text x="24" y="96" font-family="JetBrains Mono, monospace" font-size="8.6" fill="#4ADE80">[OK] bbox &amp; rings</text>
-    <text x="24" y="114" font-family="JetBrains Mono, monospace" font-size="8.6" fill="#FBBF24">[CHK] &gt;155 deg spike</text>
-    <text x="24" y="132" font-family="JetBrains Mono, monospace" font-size="8" fill="#94A3B8">5 tests | validate-geojson</text>
+    <rect width="174" height="162" rx="20" fill="#FFFFFF" stroke="#000000" stroke-opacity="0.08"/>
+    <rect x="12" y="16" width="128" height="22" rx="11" fill="#DCFCE7"/>
+    <text x="76" y="31" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.6" font-weight="700" fill="#14532D">geospatial-web-map</text>
+    <text x="12" y="60" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#1D1D1F">OSM &amp; GeoJSON</text>
+    <rect x="12" y="74" width="150" height="72" rx="12" fill="#0F172A"/>
+    <text x="20" y="96" font-family="JetBrains Mono, monospace" font-size="8" fill="#4ADE80">[OK] bbox &amp; rings</text>
+    <text x="20" y="114" font-family="JetBrains Mono, monospace" font-size="8" fill="#FBBF24">[CHK] &gt;155 deg</text>
+    <text x="20" y="132" font-family="JetBrains Mono, monospace" font-size="7.6" fill="#94A3B8">5 tests | geojson</text>
   </g>
 
-  <g transform="translate(266, 544)" filter="url(#lift)">
+  <g transform="translate(228, 544)" filter="url(#lift)">
     <!-- Spotlight 2: spatial-360-twin -->
-    <rect width="212" height="162" rx="20" fill="#FFFFFF" stroke="#000000" stroke-opacity="0.08"/>
-    <rect x="14" y="16" width="126" height="22" rx="11" fill="#E0F2FE"/>
-    <text x="77" y="31" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#0C4A6E">spatial-360-twin</text>
-    <text x="14" y="60" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="#1D1D1F">360 Graph &amp; LRU Math</text>
-    <rect x="14" y="74" width="184" height="72" rx="12" fill="#0F172A"/>
-    <text x="24" y="96" font-family="JetBrains Mono, monospace" font-size="8.6" fill="#4ADE80">[OK] BFS &amp; asset MB</text>
-    <text x="24" y="114" font-family="JetBrains Mono, monospace" font-size="8.6" fill="#38BDF8">[OK] northOffset + LRU</text>
-    <text x="24" y="132" font-family="JetBrains Mono, monospace" font-size="8" fill="#94A3B8">9 tests | spatial-math</text>
+    <rect width="174" height="162" rx="20" fill="#FFFFFF" stroke="#000000" stroke-opacity="0.08"/>
+    <rect x="12" y="16" width="118" height="22" rx="11" fill="#E0F2FE"/>
+    <text x="71" y="31" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.6" font-weight="700" fill="#0C4A6E">spatial-360-twin</text>
+    <text x="12" y="60" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#1D1D1F">360 Graph &amp; LRU</text>
+    <rect x="12" y="74" width="150" height="72" rx="12" fill="#0F172A"/>
+    <text x="20" y="96" font-family="JetBrains Mono, monospace" font-size="8" fill="#4ADE80">[OK] BFS &amp; MB cap</text>
+    <text x="20" y="114" font-family="JetBrains Mono, monospace" font-size="8" fill="#38BDF8">[OK] northOffset</text>
+    <text x="20" y="132" font-family="JetBrains Mono, monospace" font-size="7.6" fill="#94A3B8">9 tests | spatial</text>
   </g>
 
-  <g transform="translate(494, 544)" filter="url(#lift)">
+  <g transform="translate(418, 544)" filter="url(#lift)">
     <!-- Spotlight 3: business-ops-erp -->
-    <rect width="212" height="162" rx="20" fill="#FFFFFF" stroke="#000000" stroke-opacity="0.08"/>
-    <rect x="14" y="16" width="126" height="22" rx="11" fill="#DCFCE7"/>
-    <text x="77" y="31" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#14532D">business-ops-erp</text>
-    <text x="14" y="60" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="#1D1D1F">Ledgers &amp; ROP Math</text>
-    <rect x="14" y="74" width="184" height="72" rx="12" fill="#0F172A"/>
-    <text x="24" y="96" font-family="JetBrains Mono, monospace" font-size="8.6" fill="#4ADE80">[OK] PO transition</text>
-    <text x="24" y="114" font-family="JetBrains Mono, monospace" font-size="8.6" fill="#4ADE80">[OK] MOQ &amp; reserve</text>
-    <text x="24" y="132" font-family="JetBrains Mono, monospace" font-size="8" fill="#94A3B8">5 tests | erp-invariants</text>
+    <rect width="174" height="162" rx="20" fill="#FFFFFF" stroke="#000000" stroke-opacity="0.08"/>
+    <rect x="12" y="16" width="118" height="22" rx="11" fill="#DCFCE7"/>
+    <text x="71" y="31" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.6" font-weight="700" fill="#14532D">business-ops-erp</text>
+    <text x="12" y="60" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#1D1D1F">Ledgers &amp; ROP</text>
+    <rect x="12" y="74" width="150" height="72" rx="12" fill="#0F172A"/>
+    <text x="20" y="96" font-family="JetBrains Mono, monospace" font-size="8" fill="#4ADE80">[OK] PO state</text>
+    <text x="20" y="114" font-family="JetBrains Mono, monospace" font-size="8" fill="#4ADE80">[OK] MOQ reserve</text>
+    <text x="20" y="132" font-family="JetBrains Mono, monospace" font-size="7.6" fill="#94A3B8">5 tests | erp</text>
   </g>
 
-  <g transform="translate(722, 544)" filter="url(#lift)">
+  <g transform="translate(608, 544)" filter="url(#lift)">
     <!-- Spotlight 4: interactive-sim-game -->
-    <rect width="212" height="162" rx="20" fill="#FFFFFF" stroke="#000000" stroke-opacity="0.08"/>
-    <rect x="14" y="16" width="144" height="22" rx="11" fill="#FEF0C7"/>
-    <text x="86" y="31" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#92400E">interactive-sim-game</text>
-    <text x="14" y="60" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="#1D1D1F">Sim Engine &amp; Rules</text>
-    <rect x="14" y="74" width="184" height="72" rx="12" fill="#0F172A"/>
-    <text x="24" y="96" font-family="JetBrains Mono, monospace" font-size="8.6" fill="#4ADE80">[OK] stock reserve</text>
-    <text x="24" y="114" font-family="JetBrains Mono, monospace" font-size="8.6" fill="#38BDF8">[OK] startMs timer</text>
-    <text x="24" y="132" font-family="JetBrains Mono, monospace" font-size="8" fill="#94A3B8">8 tests | sim-engine</text>
+    <rect width="174" height="162" rx="20" fill="#FFFFFF" stroke="#000000" stroke-opacity="0.08"/>
+    <rect x="12" y="16" width="136" height="22" rx="11" fill="#FEF0C7"/>
+    <text x="80" y="31" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.4" font-weight="700" fill="#92400E">interactive-sim-game</text>
+    <text x="12" y="60" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#1D1D1F">Sim Engine &amp; Rules</text>
+    <rect x="12" y="74" width="150" height="72" rx="12" fill="#0F172A"/>
+    <text x="20" y="96" font-family="JetBrains Mono, monospace" font-size="8" fill="#4ADE80">[OK] stock lock</text>
+    <text x="20" y="114" font-family="JetBrains Mono, monospace" font-size="8" fill="#38BDF8">[OK] startMs tick</text>
+    <text x="20" y="132" font-family="JetBrains Mono, monospace" font-size="7.6" fill="#94A3B8">8 tests | sim</text>
   </g>
 
-  <g transform="translate(950, 544)" filter="url(#lift)">
+  <g transform="translate(798, 544)" filter="url(#lift)">
     <!-- Spotlight 5: llm-app-integration -->
-    <rect width="212" height="162" rx="20" fill="#FFFFFF" stroke="#000000" stroke-opacity="0.08"/>
-    <rect x="14" y="16" width="142" height="22" rx="11" fill="#DBEAFE"/>
-    <text x="85" y="31" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#1E40AF">llm-app-integration</text>
-    <text x="14" y="60" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="#1D1D1F">LLM &amp; Bot Guardrails</text>
-    <rect x="14" y="74" width="184" height="72" rx="12" fill="#0F172A"/>
-    <text x="24" y="96" font-family="JetBrains Mono, monospace" font-size="8.6" fill="#4ADE80">[OK] JSON bounds</text>
-    <text x="24" y="114" font-family="JetBrains Mono, monospace" font-size="8.6" fill="#38BDF8">[OK] match &amp; backoff</text>
-    <text x="24" y="132" font-family="JetBrains Mono, monospace" font-size="8" fill="#94A3B8">4 tests | llm-guards</text>
+    <rect width="174" height="162" rx="20" fill="#FFFFFF" stroke="#000000" stroke-opacity="0.08"/>
+    <rect x="12" y="16" width="132" height="22" rx="11" fill="#DBEAFE"/>
+    <text x="78" y="31" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.4" font-weight="700" fill="#1E40AF">llm-app-integration</text>
+    <text x="12" y="60" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#1D1D1F">LLM &amp; Bot Guards</text>
+    <rect x="12" y="74" width="150" height="72" rx="12" fill="#0F172A"/>
+    <text x="20" y="96" font-family="JetBrains Mono, monospace" font-size="8" fill="#4ADE80">[OK] JSON bounds</text>
+    <text x="20" y="114" font-family="JetBrains Mono, monospace" font-size="8" fill="#38BDF8">[OK] match retry</text>
+    <text x="20" y="132" font-family="JetBrains Mono, monospace" font-size="7.6" fill="#94A3B8">4 tests | llm</text>
+  </g>
+
+  <g transform="translate(988, 544)" filter="url(#lift)">
+    <!-- Spotlight 6: realtime-auction-queue -->
+    <rect width="174" height="162" rx="20" fill="#FFFFFF" stroke="#000000" stroke-opacity="0.08"/>
+    <rect x="12" y="16" width="146" height="22" rx="11" fill="#FFE4E6"/>
+    <text x="85" y="31" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.1" font-weight="700" fill="#9F1239">realtime-auction-queue</text>
+    <text x="12" y="60" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#1D1D1F">Queue &amp; Soft Close</text>
+    <rect x="12" y="74" width="150" height="72" rx="12" fill="#0F172A"/>
+    <text x="20" y="96" font-family="JetBrains Mono, monospace" font-size="8" fill="#4ADE80">[OK] capped close</text>
+    <text x="20" y="114" font-family="JetBrains Mono, monospace" font-size="8" fill="#38BDF8">[OK] CSV &amp; mask</text>
+    <text x="20" y="132" font-family="JetBrains Mono, monospace" font-size="7.6" fill="#94A3B8">5 tests | queue</text>
   </g>
 </svg>

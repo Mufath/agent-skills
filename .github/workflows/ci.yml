@@ -32,6 +32,7 @@ jobs:
           node --check skills/llm-app-integration/scripts/llm-guards.mjs
           node --check skills/spatial-360-twin/scripts/spatial-math.mjs
           node --check skills/spatial-360-twin/scripts/validate-spatial-graph.mjs
+          node --check skills/realtime-auction-queue/scripts/auction-queue.mjs
 
       - name: Verify skill frontmatter and README hygiene
         run: node scripts/verify-repo.mjs
@@ -47,6 +48,7 @@ jobs:
             skills/llm-app-integration/scripts/llm-guards.test.mjs \
             skills/spatial-360-twin/scripts/spatial-math.test.mjs \
             skills/spatial-360-twin/scripts/validate-spatial-graph.test.mjs \
+            skills/realtime-auction-queue/scripts/auction-queue.test.mjs \
             skills/cloudflare-edge-fullstack/examples/sample-d1.test.mjs
 
       - name: Validate interactive architecture explorer (strict)
