@@ -52,3 +52,21 @@ test('flags em-dash, transition:all, and hype badge copy under --strict', () => 
     assert.match(res.stdout, /hype-badge-copy/);
   });
 });
+
+test('flags viewport meta tags that disable pinch-to-zoom under --strict', () => {
+  const html = `<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" /></head></html>\n`;
+  withTempFile('nozoom.html', html, (filePath) => {
+    const res = runScan([filePath, '--strict']);
+    assert.equal(res.status, 1);
+    assert.match(res.stdout, /viewport-no-zoom/);
+  });
+});
+
+test('allows accessible viewport meta tags with viewport-fit=cover', () => {
+  const html = `<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" /></head></html>\n`;
+  withTempFile('okzoom.html', html, (filePath) => {
+    const res = runScan([filePath, '--strict']);
+    assert.equal(res.status, 0, res.stdout + res.stderr);
+    assert.match(res.stdout, /Scan PASSED/);
+  });
+});

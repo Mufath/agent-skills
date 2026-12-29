@@ -47,6 +47,16 @@ Best for: IDE themes, audio/video editors, analytics command centers, developer 
 
 ---
 
+## Recipe 5: Modular Bento Widget Board *(Optional: Telemetry & Glanceable Dashboards)*
+Best for: mobile-first dashboards, weather/air/health trackers, IoT control panels, KPI snapshots where users scan status in under 2 seconds.
+- **Canvas:** Neutral grouped background (`#F2F2F7` light) with tight consistent bento gaps (`12px-16px`) and continuous squircle radii (`22px-26px`).
+- **2-Tier Card Contrast (avoid flat all-white grids AND washed pastel cards):**
+  - **Atmospheric / Hero Widgets:** Rich solid system colors (e.g., cobalt `#0A84FF`, emerald `#059669`, amber `#f59e0b` with **dark ink**, crimson `#e11d48`) with translucent inner chips (`white/15` on dark fills, `black/10` on amber). Never fill an entire card with weak pastel washes (`bg-green-50`, `bg-red-50`).
+  - **Data / Action Widgets:** Pure `#FFFFFF` surface, whisper-soft shadow (`0 4px 20px rgba(0,0,0,0.04)`), hairline `1px solid rgba(0,0,0,0.04)`.
+- **Typography & Controls:** System sans (`SF Pro` / `Inter`) with tight display numerals (`32px-40px` bold **`tabular-nums`**) and automatic unit/currency conversions paired inline so users avoid mental math. Use single-track segmented controls (`useSlidingPill`) instead of rows of loose filter pills ("chip soup").
+
+---
+
 ## Quick Anti-Generic Sanity Check (Before Writing CSS)
 1. **Can you name the physical material?** (Warm paper, frosted glass, linen, matte obsidian.) If not, it will look AI-generic.
 2. **Are headings tighter (`-0.02em` to `-0.03em`) and numbers `tabular-nums`?**

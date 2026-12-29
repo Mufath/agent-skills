@@ -32,3 +32,11 @@ For purely cosmetic UI changes where unit tests add little value, replace step 1
 | "I'll catch and ignore this error so the UI won't crash." | Silent catches hide real outages. Handle the expected failure explicitly and surface safe feedback. |
 | "CI/lint warnings are annoying; I'll disable the rule." | Never weaken gates to get green. Fix the issue or report pre-existing lint debt transparently. |
 | "Looks close enough in code; no need to open the browser." | Visual bugs (clipping, hover contrast, overflow, broken curves) only show up rendered. Inspect it. |
+| "My threshold `if` branches look obvious; no need for boundary tests." | Identical return paths and silent dead-zones (e.g., `0.05 <= rms < 0.15` falling through to `pass`) slip past eyeballing. Test lower bound, dead-zone, upper bound, and override flags. |
+| "I'll paste this multi-thousand-line dataset straight into `.ts`." | Huge inline arrays bloat bundles, diffs, and editor load times. Store large static datasets as `.json`/`.geojson` under `public/data/` and load on demand. |
+
+## 4. Pre-Push & Runtime Resilience Baseline
+
+Before pushing frontend or full-stack changes to production:
+- Run real `typecheck` + `build` commands (e.g., `tsc --noEmit && npm run build`) to catch missing hook imports, unused symbols, and broken types before deployment crashes.
+- Wrap top-level routes and heavy client-only widgets (maps, WebGL/canvas, rich editors) in an `ErrorBoundary` with a calm recovery action instead of leaving users on a blank white screen.

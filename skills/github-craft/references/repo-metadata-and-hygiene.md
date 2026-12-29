@@ -59,3 +59,10 @@ If build outputs or `.env` were accidentally committed earlier:
 
 - Default to a root `LICENSE` file using the **MIT License** with the current year and author name (`Muhammad Fathurrabbany Muhasiby (Mufath)`) unless the project explicitly uses another license.
 - Verify GitHub recognizes `spdx_id: MIT` after pushing.
+
+## 7. Public Web SEO & Binary Asset Hygiene (Optional)
+
+For deployed public web apps (SPAs, landing pages, portfolios):
+- Include `robots.txt`, `sitemap.xml`, `<link rel="canonical">`, Open Graph / Twitter metadata, and clean `favicon`/`apple-touch-icon` links.
+- Remove commented verification placeholders (e.g., commented `google-site-verification` meta tags) once HTML file or DNS verification is active.
+- Avoid committing identical copies of large binary logos/images across multiple folders (`public/`, `src/assets/`, `native/`); keep one canonical source or copy during build.

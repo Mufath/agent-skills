@@ -608,13 +608,13 @@
   "repo": "Mufath/agent-skills",
   "branch": "main",
   "githubBaseUrl": "https://github.com/Mufath/agent-skills",
-  "summary": "Modular registry of 10 AI agent skills using progressive disclosure: short SKILL.md frontmatter is indexed upfront, while domain references, starter assets, and deterministic validator scripts load on demand.",
+  "summary": "Modular registry of 11 AI agent skills using progressive disclosure: short SKILL.md frontmatter is indexed upfront, while domain references, starter assets, and deterministic validator scripts load on demand.",
   "views": [
     {
       "id": "overview",
       "label": "Overview (L1)",
       "type": "flowchart",
-      "mermaid": "flowchart TB\n  actor_dev((\"Developer\"))\n  actor_agent((\"AI Agent\"))\n\n  subgraph layer_entry [\"Entry & Discovery\"]\n    npx_cli[\"Installer & Docs (README.md)\"]\n    skill_index[\"SKILL.md Index (skills/)\"]\n  end\n\n  subgraph layer_ui [\"UI, Video & Story Skills\"]\n    sk_ui[\"living-ui-craft (SKILL.md)\"]\n    sk_video[\"launch-video-studio (SKILL.md)\"]\n    sk_motion[\"motion-craft (SKILL.md)\"]\n    sk_story[\"interactive-story-web (SKILL.md)\"]\n  end\n\n  subgraph layer_arch [\"Architecture & Formal Docs\"]\n    sk_backend[\"backend-architecture (SKILL.md)\"]\n    sk_edge[\"cloudflare-edge-fullstack (SKILL.md)\"]\n    sk_apsi[\"apsi-srs-craft (SKILL.md)\"]\n  end\n\n  subgraph layer_devtools [\"Discipline, Diagrams & Git\"]\n    sk_disc[\"engineering-discipline (SKILL.md)\"]\n    sk_diagram[\"repo-diagram (SKILL.md)\"]\n    sk_github[\"github-craft (SKILL.md)\"]\n  end\n\n  subgraph layer_resources [\"On-Demand Skill Layers\"]\n    res_refs[\"References (references/)\"]\n    res_assets[\"Templates & Assets (assets/)\"]\n    res_scripts[\"Validators & Scripts (scripts/)\"]\n  end\n\n  ext_runtimes[\"Global / Project Skills Dir\"]\n  ext_outputs[\"Verified Artifacts & PRs\"]\n\n  actor_dev -->|\"Installs skills\"| npx_cli\n  actor_agent -->|\"Scans frontmatter\"| skill_index\n  npx_cli -->|\"Copies folders\"| ext_runtimes\n  ext_runtimes -.->|\"Exposes metadata\"| skill_index\n\n  skill_index --> sk_ui\n  skill_index --> sk_video\n  skill_index --> sk_motion\n  skill_index --> sk_story\n  skill_index --> sk_backend\n  skill_index --> sk_edge\n  skill_index --> sk_apsi\n  skill_index --> sk_disc\n  skill_index --> sk_diagram\n  skill_index --> sk_github\n\n  sk_ui -.->|\"On-demand\"| res_refs\n  sk_ui -.->|\"On-demand\"| res_assets\n  sk_ui -->|\"Runs scanner\"| res_scripts\n  sk_video -.->|\"On-demand\"| res_refs\n  sk_video -.->|\"On-demand\"| res_assets\n  sk_video -->|\"Runs DSP/Lottie\"| res_scripts\n  sk_motion -.->|\"On-demand\"| res_refs\n  sk_motion -.->|\"On-demand\"| res_assets\n  sk_motion -->|\"Runs analyzer\"| res_scripts\n  sk_story -.->|\"On-demand\"| res_refs\n  sk_story -.->|\"On-demand\"| res_assets\n  sk_backend -.->|\"On-demand\"| res_refs\n  sk_backend -.->|\"On-demand\"| res_assets\n  sk_edge -.->|\"On-demand\"| res_refs\n  sk_edge -.->|\"On-demand\"| res_assets\n  sk_apsi -.->|\"On-demand\"| res_refs\n  sk_apsi -.->|\"On-demand\"| res_assets\n  sk_disc -.->|\"On-demand\"| res_refs\n  sk_diagram -.->|\"On-demand\"| res_refs\n  sk_diagram -.->|\"On-demand\"| res_assets\n  sk_diagram -->|\"Validates IR\"| res_scripts\n  sk_github -.->|\"On-demand\"| res_refs\n  sk_github -.->|\"On-demand\"| res_assets\n  sk_github -->|\"Runs audit PS1\"| res_scripts\n\n  res_refs -->|\"Guides task\"| ext_outputs\n  res_assets -->|\"Templates output\"| ext_outputs\n  res_scripts -->|\"Blocks defects\"| ext_outputs\n\n  class actor_dev,actor_agent client\n  class npx_cli,skill_index,res_scripts infra\n  class sk_ui,sk_video,sk_motion,sk_story,sk_backend,sk_edge,sk_apsi,sk_disc,sk_diagram,sk_github backend\n  class res_refs,res_assets data\n  class ext_runtimes,ext_outputs external"
+      "mermaid": "flowchart TB\n  actor_dev((\"Developer\"))\n  actor_agent((\"AI Agent\"))\n\n  subgraph layer_entry [\"Entry & Discovery\"]\n    npx_cli[\"Installer & Docs (README.md)\"]\n    skill_index[\"SKILL.md Index (skills/)\"]\n  end\n\n  subgraph layer_ui [\"UI, Video, Story & Map Skills\"]\n    sk_ui[\"living-ui-craft (SKILL.md)\"]\n    sk_video[\"launch-video-studio (SKILL.md)\"]\n    sk_motion[\"motion-craft (SKILL.md)\"]\n    sk_story[\"interactive-story-web (SKILL.md)\"]\n    sk_geo[\"geospatial-web-map (SKILL.md)\"]\n  end\n\n  subgraph layer_arch [\"Architecture & Formal Docs\"]\n    sk_backend[\"backend-architecture (SKILL.md)\"]\n    sk_edge[\"cloudflare-edge-fullstack (SKILL.md)\"]\n    sk_apsi[\"apsi-srs-craft (SKILL.md)\"]\n  end\n\n  subgraph layer_devtools [\"Discipline, Diagrams & Git\"]\n    sk_disc[\"engineering-discipline (SKILL.md)\"]\n    sk_diagram[\"repo-diagram (SKILL.md)\"]\n    sk_github[\"github-craft (SKILL.md)\"]\n  end\n\n  subgraph layer_resources [\"On-Demand Skill Layers\"]\n    res_refs[\"References (references/)\"]\n    res_assets[\"Templates & Assets (assets/)\"]\n    res_scripts[\"Validators & Scripts (scripts/)\"]\n  end\n\n  ext_runtimes[\"Global / Project Skills Dir\"]\n  ext_outputs[\"Verified Artifacts & PRs\"]\n\n  actor_dev -->|\"Installs skills\"| npx_cli\n  actor_agent -->|\"Scans frontmatter\"| skill_index\n  npx_cli -->|\"Copies folders\"| ext_runtimes\n  ext_runtimes -.->|\"Exposes metadata\"| skill_index\n\n  skill_index --> sk_ui\n  skill_index --> sk_video\n  skill_index --> sk_motion\n  skill_index --> sk_story\n  skill_index --> sk_geo\n  skill_index --> sk_backend\n  skill_index --> sk_edge\n  skill_index --> sk_apsi\n  skill_index --> sk_disc\n  skill_index --> sk_diagram\n  skill_index --> sk_github\n\n  sk_ui -.->|\"On-demand\"| res_refs\n  sk_ui -.->|\"On-demand\"| res_assets\n  sk_ui -->|\"Runs scanner\"| res_scripts\n  sk_video -.->|\"On-demand\"| res_refs\n  sk_video -.->|\"On-demand\"| res_assets\n  sk_video -->|\"Runs DSP/Lottie\"| res_scripts\n  sk_motion -.->|\"On-demand\"| res_refs\n  sk_motion -.->|\"On-demand\"| res_assets\n  sk_motion -->|\"Runs analyzer\"| res_scripts\n  sk_story -.->|\"On-demand\"| res_refs\n  sk_story -.->|\"On-demand\"| res_assets\n  sk_geo -.->|\"On-demand\"| res_refs\n  sk_geo -->|\"Validates GeoJSON\"| res_scripts\n  sk_backend -.->|\"On-demand\"| res_refs\n  sk_backend -.->|\"On-demand\"| res_assets\n  sk_edge -.->|\"On-demand\"| res_refs\n  sk_edge -.->|\"On-demand\"| res_assets\n  sk_apsi -.->|\"On-demand\"| res_refs\n  sk_apsi -.->|\"On-demand\"| res_assets\n  sk_disc -.->|\"On-demand\"| res_refs\n  sk_diagram -.->|\"On-demand\"| res_refs\n  sk_diagram -.->|\"On-demand\"| res_assets\n  sk_diagram -->|\"Validates IR\"| res_scripts\n  sk_github -.->|\"On-demand\"| res_refs\n  sk_github -.->|\"On-demand\"| res_assets\n  sk_github -->|\"Runs audit PS1\"| res_scripts\n\n  res_refs -->|\"Guides task\"| ext_outputs\n  res_assets -->|\"Templates output\"| ext_outputs\n  res_scripts -->|\"Blocks defects\"| ext_outputs\n\n  class actor_dev,actor_agent client\n  class npx_cli,skill_index,res_scripts infra\n  class sk_ui,sk_video,sk_motion,sk_story,sk_geo,sk_backend,sk_edge,sk_apsi,sk_disc,sk_diagram,sk_github backend\n  class res_refs,res_assets data\n  class ext_runtimes,ext_outputs external"
     },
     {
       "id": "progressive_disclosure",
@@ -694,7 +694,7 @@
     "skill_index": {
       "label": "SKILL.md Index (skills/)",
       "layer": "infra",
-      "summary": "Top-level directory holding 10 isolated, self-contained skills discovered via SKILL.md frontmatter.",
+      "summary": "Top-level directory holding 11 isolated, self-contained skills discovered via SKILL.md frontmatter.",
       "paths": [
         {
           "path": "skills",
@@ -711,6 +711,7 @@
           "sk_video",
           "sk_motion",
           "sk_story",
+          "sk_geo",
           "sk_backend",
           "sk_edge",
           "sk_apsi",
@@ -723,7 +724,7 @@
     "sk_ui": {
       "label": "living-ui-craft (SKILL.md)",
       "layer": "backend",
-      "summary": "UI/UX craftsmanship with PRODUCT.md & DESIGN.md templates, 10 steering modes, 4 visual recipes, living starter kit, and static anti-slop scanner.",
+      "summary": "UI/UX craftsmanship with PRODUCT.md & DESIGN.md templates, 10 steering modes, 5 visual recipes, living starter kit, and static anti-slop scanner.",
       "paths": [
         {
           "path": "skills/living-ui-craft/SKILL.md",
@@ -816,6 +817,30 @@
         "out": [
           "res_refs",
           "res_assets"
+        ]
+      }
+    },
+    "sk_geo": {
+      "label": "geospatial-web-map (SKILL.md)",
+      "layer": "backend",
+      "summary": "Interactive web maps with MapLibre GL, Leaflet, OSM, GeoJSON, and H3: strict [lng, lat] contract, U-turn spike validator, dual-theme basemaps, and WebGL ErrorBoundary resilience.",
+      "paths": [
+        {
+          "path": "skills/geospatial-web-map/SKILL.md",
+          "kind": "file"
+        },
+        {
+          "path": "skills/geospatial-web-map",
+          "kind": "dir"
+        }
+      ],
+      "connections": {
+        "in": [
+          "skill_index"
+        ],
+        "out": [
+          "res_refs",
+          "res_scripts"
         ]
       }
     },
@@ -967,7 +992,7 @@
     "res_refs": {
       "label": "References (references/)",
       "layer": "data",
-      "summary": "Deep domain checklists, syntax rules, steering vocabularies, and architecture standards across all 10 skills.",
+      "summary": "Deep domain checklists, syntax rules, steering vocabularies, and architecture standards across all 11 skills.",
       "paths": [
         {
           "path": "skills/repo-diagram/references",
@@ -988,6 +1013,7 @@
           "sk_video",
           "sk_motion",
           "sk_story",
+          "sk_geo",
           "sk_backend",
           "sk_edge",
           "sk_apsi",
@@ -1003,7 +1029,7 @@
     "res_assets": {
       "label": "Templates & Assets (assets/)",
       "layer": "data",
-      "summary": "Reusable starters, PRODUCT/DESIGN templates, HTML explorer, CSS/TSX kits, test harness, and Quarto/Draw.io templates (9 of 10 skills).",
+      "summary": "Reusable starters, PRODUCT/DESIGN templates, HTML explorer, CSS/TSX kits, test harness, and Quarto/Draw.io templates (9 of 11 skills).",
       "paths": [
         {
           "path": "skills/repo-diagram/assets",
@@ -1038,7 +1064,7 @@
     "res_scripts": {
       "label": "Validators & Scripts (scripts/)",
       "layer": "infra",
-      "summary": "Zero-dependency validators and helpers in 5 skills: repo-diagram (IR validator), living-ui-craft (anti-slop scan), github-craft (audit PS1), launch-video-studio (DSP/Lottie), motion-craft (analyzer).",
+      "summary": "Zero-dependency validators and helpers in 6 skills: repo-diagram (IR validator), living-ui-craft (anti-slop scan), geospatial-web-map (GeoJSON check), github-craft (audit PS1), launch-video-studio (DSP/Lottie), motion-craft (analyzer).",
       "paths": [
         {
           "path": "skills/repo-diagram/scripts",
@@ -1046,6 +1072,10 @@
         },
         {
           "path": "skills/living-ui-craft/scripts",
+          "kind": "dir"
+        },
+        {
+          "path": "skills/geospatial-web-map/scripts",
           "kind": "dir"
         },
         {
@@ -1058,6 +1088,7 @@
           "sk_ui",
           "sk_video",
           "sk_motion",
+          "sk_geo",
           "sk_diagram",
           "sk_github"
         ],

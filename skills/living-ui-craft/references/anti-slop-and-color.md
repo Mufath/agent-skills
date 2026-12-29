@@ -29,6 +29,11 @@ Generic AI pastels look washed-out and synthetic because they use uniform low-sa
   - **Semantic Actions (Approve / Warn / Delete / Status):** Use calm, readable semantic tints (emerald, amber, rose) instead of neon red/green blobs or identical black pills.
 - Keep interactive state pills (e.g., Open / Busy / Closed) crisp and restrained, never gaudy neon gradients.
 
+### Semantic Status Cards & Amber/Yellow Contrast Trap
+When coloring an entire hero or status card with a semantic fill (e.g., success green, warning amber, danger red):
+- **Never put white text on yellow/amber (`#f59e0b`, `#FFCC00`, or similar mid-high luminance fills).** Switch dynamically to high-contrast dark ink (`#171717` / `text-neutral-900`) with dark-tinted inner chips (`rgba(0,0,0,0.10)`), and reserve white text + translucent white chips (`rgba(255,255,255,0.15)`) for darker saturated fills (emerald, crimson, deep blue, purple).
+- Encode the text-contrast mode right next to the color token (e.g., `contrast: 'dark' | 'light'`) so docs and code never drift out of sync.
+
 ---
 
 ## 3. Zero-Seam Color & Chrome Continuity

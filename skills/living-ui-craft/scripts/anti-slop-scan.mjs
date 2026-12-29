@@ -70,6 +70,12 @@ const RULES = [
     message: 'Avoid "!important" unless overriding a third-party stylesheet or reduced-motion reset.',
     test: (line) => /!important\b/.test(line) && !/prefers-reduced-motion|animation-duration|transition-duration/i.test(line),
   },
+  {
+    id: 'viewport-no-zoom',
+    severity: 'warn',
+    message: 'Viewport meta disables pinch-to-zoom (user-scalable=no or maximum-scale=1). Remove it for WCAG zoom accessibility.',
+    test: (line) => /name=["']viewport["']/i.test(line) && /(?:user-scalable\s*=\s*(?:no|0)|maximum-scale\s*=\s*1(?:\.0+)?(?=["'\s,;]|$))/i.test(line),
+  },
 ];
 
 function parseArgs(argv) {
