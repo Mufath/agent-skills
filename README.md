@@ -315,6 +315,8 @@ You can install **a single skill** or **all skills** into your global Antigravit
 
 > **Repository size note:** The 17 code, UI, docs, and architecture skills total **`~0.66 MB`**. The bundled `motion-craft` CC0 audio pack (112 WAV/MP3 SFX files powering the live browser explorer) accounts for **`~10.29 MB`** (`~10.96 MB` total). For a minimal clone without media assets, use `npx skills add Mufath/agent-skills --skill <name>` or `git clone --depth 1 --filter=blob:none --sparse https://github.com/Mufath/agent-skills.git`.
 
+See [`docs/testing-and-evals.md`](./docs/testing-and-evals.md) for the step-by-step guide to testing in **Claude Code** / **OpenAI Codex** and running periodic **live LLM trigger evals**.
+
 ### Option 1: Install via `npx skills` (Single Skill or All)
 
 Install only one skill:

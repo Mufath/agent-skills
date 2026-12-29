@@ -315,6 +315,8 @@ Anda dapat memasang **satu skill tertentu** atau **seluruh skill** ke folder ski
 
 > **Catatan ukuran repositori:** Ke-17 skill kode, UI, dokumen, dan arsitektur hanya berukuran total **`~0,66 MB`**. Pack audio CC0 bawaan `motion-craft` (112 file SFX WAV/MP3 untuk demo explorer di browser) memakan **`~10,29 MB`** (total `~10,96 MB`). Untuk instalasi ringan tanpa aset audio, gunakan `npx skills add Mufath/agent-skills --skill <nama>` atau `git clone --depth 1 --filter=blob:none --sparse https://github.com/Mufath/agent-skills.git`.
 
+Lihat [`docs/testing-and-evals.md`](./docs/testing-and-evals.md) untuk panduan *step-by-step* menguji di **Claude Code** / **OpenAI Codex** serta menjalankan **evaluasi trigger berkala dengan LLM nyata**.
+
 ### Opsi 1: Instal via `npx skills` (Satuan atau Semua)
 
 Memasang satu skill saja:

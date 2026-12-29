@@ -1,0 +1,53 @@
+name: Live LLM Trigger Eval
+
+on:
+  workflow_dispatch:
+    inputs:
+      provider:
+        description: LLM provider (gemini, openai, anthropic)
+        required: true
+        type: choice
+        options: [gemini, openai, anthropic]
+        default: gemini
+      model:
+        description: Optional model override (leave blank for provider default)
+        required: false
+        type: string
+        default: ''
+      dry_run:
+        description: Preview prompt counts and token estimate without calling API
+        required: false
+        type: boolean
+        default: false
+  # Optional monthly schedule (uncomment after adding an API key secret):
+  # schedule:
+  #   - cron: '0 2 1 * *'
+
+permissions:
+  contents: read
+
+jobs:
+  eval-llm:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run live LLM trigger evaluation
+        env:
+          EVAL_PROVIDER: ${{ inputs.provider || 'gemini' }}
+          EVAL_MODEL: ${{ inputs.model || '' }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            node scripts/eval-triggers-llm.mjs --dry-run
+          else
+            node scripts/eval-triggers-llm.mjs --min-accuracy 90 --max-false-trigger 5
+          fi
