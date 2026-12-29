@@ -12,6 +12,8 @@ description: >-
 
 Build **accurate, fast, legible, and resilient** web maps without burning hours on swapped coordinates, broken routing loops, overlapping markers, or blank WebGL crashes.
 
+*For indoor floor plans, 360° panoramic tours, or multi-floor 3D dollhouse viewers, pair with or switch to `spatial-360-twin`.*
+
 ## Non-Negotiable Principles
 
 1. **One coordinate order across the whole repo: GeoJSON `[lng, lat]`.** Never mix `[lat, lng]` (Leaflet/H3 helpers) and `[lng, lat]` (GeoJSON/MapLibre) silently in the same file or module. Convert only at the library boundary using explicit helper names (`toLatLng`, `toLngLat`).

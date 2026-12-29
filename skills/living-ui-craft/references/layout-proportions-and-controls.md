@@ -38,6 +38,7 @@ Users immediately notice dated or clumsy form controls. Replace raw browser defa
 - **Dropdowns & Selects:** Replace unstyled OS `<select>` menus with custom accessible popovers (Radix / Headless UI / custom ARIA listbox) matching the app's border radius, shadow, hover tint, and smooth entrance motion.
 - **Settings & Configuration Panels:** Group controls cleanly with tactile switches, segmented pills with sliding active indicators, and **smart unit/template calculators** (e.g., pick a preset template + edit quantity to auto-compute total, plus an option to add custom templates) rather than repetitive raw text fields.
 - **Action Consistency:** Every interactive control (tab switcher, filter pill, modal, preview toggle, swipeable card) must genuinely work and update live state. Never ship non-functional preview widgets or dead tabs.
+- **Interactive Pan/Zoom Viewports (Images, Floor Plans, Diagrams):** Apply a small drag threshold (`>= 4px`) plus a brief post-drag click guard (`justDragged`) so panning never accidentally activates pins or buttons underneath. Zoom around the cursor/pinch midpoint rather than the viewport corner, and attach a `ResizeObserver` so overlaid markers stay aligned across window and drawer resizes.
 
 ---
 

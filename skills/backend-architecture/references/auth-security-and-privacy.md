@@ -13,8 +13,11 @@ Pick the simplest mechanism matching your revocation and deployment needs:
 Cookie & OAuth baseline for browser sessions:
 - `HttpOnly`, `Secure` (production HTTPS), `SameSite=Lax` (or `Strict` for sensitive admin tools), narrow `Path=/`.
 - Never store session tokens or refresh tokens in `localStorage` when HttpOnly cookies are usable.
+- Share **one SSOT constant** for auth cookie, header, and token key names across middleware, routes, and client components so login flows and dashboards never read mismatched keys.
+- Never accept API keys or admin secrets in URL query parameters (`?secret=`, `?key=`); URLs leak into server logs, browser history, proxies, and `Referer` headers. Use request headers (`Authorization`, `x-api-key`) or `HttpOnly` cookies.
 - Split session TTLs by privilege (e.g., shorter TTL for admins than regular users).
 - **Never trust cookie presence alone or client-stored ID tokens in middleware.** Short-lived JWT/ID tokens (e.g., 1 hour) saved via client-side cookies with longer expiry drift out of sync and bypass revocation; mint server-verified session cookies (`HttpOnly`) and verify signature/session server-side.
+- **Client-side PIN / `sessionStorage` gates are UX curtains, not authentication.** Checking a hardcoded or `localStorage`-stored password in browser JS offers zero protection against anyone reading the bundle or calling an API directly. Reserve it strictly for local-only authoring conveniences, never for production access control.
 - **OAuth callback & account-linking safety:** bind `state` to a random, single-use nonce tied to the initiating user session on the server (never pass a callback URL or unverified `uid` in query parameters to link accounts). Listen for token-refresh events to persist rotated refresh tokens, and encrypt stored third-party tokens at rest.
 
 ## 2. Authorization: Always Check Server-Side (Default Deny)
@@ -48,9 +51,12 @@ Additional authorization invariants:
 ## 4. Secrets & Environment Hygiene
 
 - Validate all required env vars at startup with a typed schema (Zod/Envalid/Pydantic); fail fast if critical secrets are missing or too short (e.g., signing secrets >= 32 bytes).
+- Never hardcode fallback secrets (`|| "default-secret"`, `DEFAULT_ADMIN_SECRET`) or backdoor keys in auth/diagnostic routes; always **fail closed**.
+- Never disable Row Level Security (RLS) or grant broad `anon` write access as a workaround for permission/env errors; verify which key/role (`service_role` vs `anon`) is loaded and fix the policy itself.
 - Never commit `.env` or `.dev.vars`; ship an up-to-date `.env.example` / `.dev.vars.example`.
 - Use separate secrets and databases per environment (dev, staging, prod). Never point local tests at production data.
 - Guard dev-only helpers (e.g., `/api/auth/dev-login`) behind **both** explicit environment checks and loopback-host verification, returning `404` otherwise.
+- **Local dev-server write endpoints:** when adding dev middleware (such as Vite `configureServer` routes that save JSON or upload assets to disk), never combine them with `host: true` (`0.0.0.0`) without loopback checks, explicit path-traversal guards (`path.basename` + `path.resolve` + `startsWith(root + path.sep)`), extension/MIME allowlists, and request body size caps.
 - Design secrets for rotation (`current` + `previous` key window when rotating webhook/JWT signing secrets).
 
 ## 5. Privacy, Data Minimization & Optional Blind Identity

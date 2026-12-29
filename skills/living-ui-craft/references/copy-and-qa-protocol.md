@@ -31,6 +31,9 @@ AI-written interfaces give themselves away instantly through punctuation, tone, 
 - **Inline Accessible Form Validation (No Native Browser Tooltips):** Add `noValidate` on custom forms where styling and mobile consistency matter, render clear inline errors right beneath the field (with `aria-invalid` / `role="alert"`), and move focus to the first invalid control on submit instead of relying on cramped native browser popups.
 - **Viewport Pinch-to-Zoom Access:** Never disable zoom with `maximum-scale=1.0` or `user-scalable=no` in `<meta name="viewport">`. Keep `width=device-width, initial-scale=1.0, viewport-fit=cover` so low-vision users can zoom freely.
 - **PWA & Service Worker Hygiene:** Never let `sw.js` intercept `/api/` or `/admin` requests; serve `/sw.js` with `Cache-Control: no-cache, must-revalidate`; keep navigation fallbacks network-first to a branded `/offline.html`; and sanitize notification click target URLs (same-origin relative paths only, rejecting `//` and `\`) to prevent open redirects.
+- **Template String & SVG Injection Hygiene:** In vanilla DOM / template-string UIs, escape every interpolated dynamic value (including filenames, toast messages, `<option>` labels, form inputs, and modal subtitles) through one shared `escapeHtml()` helper (or `textContent`) rather than escaping selectively. Never insert fetched raw SVG markup directly into `innerHTML` without sanitization or rendering it via `<img src>`.
+- **Honest Loading Progress:** Never fake percentage progress with random timers that stall at `85%`. Use an indeterminate spinner/skeleton when total work is unknown, or wire real server/stream progress events.
+- **Upload Overlay Hit-Targets:** Keep selected-file lists and remove buttons as **siblings** of any invisible `<input type="file">` drop-zone overlay, never children, so the overlay does not intercept delete clicks.
 
 ---
 
@@ -53,6 +56,7 @@ Before reporting a UI task complete, run through every item below on desktop (`~
 - [ ] **Spatial Coherence:** Zero overlapping icons/illustrations, zero clipped diorama edges, clean spacing on mobile.
 - [ ] **Interactive Controls:** Dropdowns, date/time pickers, tabs, modals, sliding indicators, and live previews all work smoothly and feel modern.
 - [ ] **Scroll & Runtime Performance:** Scrolling feels smooth on mobile and desktop (no heavy full-screen SVG filters or runaway animations).
-- [ ] **Cross-Page Consistency:** Secondary pages (`/admin`, forms, settings, `ErrorBoundary`, and empty/error states) share the same visual tokens and theme polarity as the main app.
+- [ ] **Cross-Page Consistency:** Secondary pages (`/admin`, forms, settings, `ErrorBoundary`, and empty/error states) share the same visual tokens and theme polarity as the main app (watch for half-migrated modals mixing dark containers with leftover light inputs/labels).
+- [ ] **Hydration-Safe Dynamic Time (SSR):** Live countdowns and locale-formatted timestamps guard client-only evaluation (`mounted` state or server-synced timestamp) so SSR never triggers hydration mismatches.
 - [ ] **Print Readiness (when printable):** Any screen offering `window.print()` (reports, invoices, certificates) defines `@media print` styles that hide action buttons/chrome and switch dark full-bleed backgrounds to readable light print colors.
 - [ ] **SSOT Updated:** New tokens, layout rules, or constraints are recorded in the project's `DESIGN.md`.
