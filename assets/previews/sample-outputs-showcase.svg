@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="692" viewBox="0 0 1200 692" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="718" viewBox="0 0 1200 718" fill="none">
   <defs>
-    <linearGradient id="paperBg" x1="0" y1="0" x2="1200" y2="692" gradientUnits="userSpaceOnUse">
+    <linearGradient id="paperBg" x1="0" y1="0" x2="1200" y2="718" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#FAF8F5"/>
       <stop offset="55%" stop-color="#F5F5F7"/>
       <stop offset="100%" stop-color="#EEF4FF"/>
@@ -11,11 +11,11 @@
     </filter>
   </defs>
 
-  <rect width="1200" height="692" rx="28" fill="url(#paperBg)" stroke="#141210" stroke-opacity="0.08"/>
+  <rect width="1200" height="718" rx="28" fill="url(#paperBg)" stroke="#141210" stroke-opacity="0.08"/>
 
   <!-- Header -->
   <text x="38" y="46" font-family="Bricolage Grotesque, Plus Jakarta Sans, -apple-system, sans-serif" font-size="22" font-weight="700" fill="#141210" letter-spacing="-0.025em">Real &amp; Runnable Sample Outputs</text>
-  <text x="38" y="68" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="13" fill="#57534E">Artifacts across all 12 skills: static scanners, GeoJSON checks, ERP ledger invariants, SQLite tests, living UI recipes, easing curves, and BPMN 2.0.</text>
+  <text x="38" y="68" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="13" fill="#57534E">Artifacts across all 13 skills: static scanners, GeoJSON checks, ERP ledger invariants, sim engine tests, SQLite tests, living UI recipes, and BPMN 2.0.</text>
 
   <!-- Top Row (3 asymmetric bento tiles) -->
   <!-- Tile 1: living-ui-craft (wide) -->
@@ -159,37 +159,58 @@
     <text x="125" y="178" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#A7F3D0">AUDIT PASSED: 0 issues</text>
   </g>
 
-  <!-- Spotlight Row: geospatial-web-map & business-ops-erp -->
+  <!-- Spotlight Row: geospatial-web-map, business-ops-erp & interactive-sim-game -->
   <g transform="translate(38, 544)" filter="url(#lift)">
-    <!-- Left spotlight: geospatial-web-map -->
-    <rect width="551" height="114" rx="22" fill="#FFFFFF" stroke="#000000" stroke-opacity="0.08"/>
-    <rect x="18" y="16" width="164" height="82" rx="14" fill="#F2F2F7" stroke="#000000" stroke-opacity="0.07"/>
-    <path d="M18 46 H182 M18 76 H182 M64 16 V98 M128 16 V98" stroke="#D1D5DB" stroke-width="1"/>
-    <path d="M30 78 C 60 74, 84 36, 118 44 S 150 66, 170 30" stroke="#059669" stroke-width="4.5" stroke-linecap="round" fill="none"/>
-    <path d="M30 78 C 60 74, 84 36, 118 44 S 150 66, 170 30" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="4 5" fill="none" opacity="0.65"/>
-    <circle cx="88" cy="46" r="5" fill="#0A84FF" stroke="#FFFFFF" stroke-width="1.8"/>
-    <text x="28" y="90" font-family="JetBrains Mono, monospace" font-size="8.2" fill="#64748B">[lng, lat] GeoJSON</text>
+    <!-- Spotlight 1: geospatial-web-map -->
+    <rect width="362" height="140" rx="22" fill="#FFFFFF" stroke="#000000" stroke-opacity="0.08"/>
+    <rect x="16" y="16" width="126" height="108" rx="14" fill="#F2F2F7" stroke="#000000" stroke-opacity="0.07"/>
+    <path d="M16 52 H142 M16 88 H142 M54 16 V124 M102 16 V124" stroke="#D1D5DB" stroke-width="1"/>
+    <path d="M26 98 C 48 92, 68 42, 94 52 S 118 76, 132 34" stroke="#059669" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <path d="M26 98 C 48 92, 68 42, 94 52 S 118 76, 132 34" stroke="#FFFFFF" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 5" fill="none" opacity="0.7"/>
+    <circle cx="72" cy="54" r="4.5" fill="#0A84FF" stroke="#FFFFFF" stroke-width="1.6"/>
+    <text x="24" y="116" font-family="JetBrains Mono, monospace" font-size="7.8" fill="#64748B">[lng, lat] GeoJSON</text>
 
-    <rect x="198" y="18" width="144" height="22" rx="11" fill="#DCFCE7"/>
-    <text x="270" y="33" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#14532D">geospatial-web-map</text>
-    <text x="198" y="58" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="700" fill="#1D1D1F">OSM &amp; GeoJSON Validator</text>
-    <text x="198" y="77" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#475569">[OK] bbox &amp; closed rings</text>
-    <text x="198" y="94" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#B45309">[CHK] U-turn spike &gt; 155 deg</text>
+    <rect x="156" y="18" width="142" height="22" rx="11" fill="#DCFCE7"/>
+    <text x="227" y="33" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#14532D">geospatial-web-map</text>
+    <text x="156" y="59" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#1D1D1F">OSM &amp; GeoJSON Check</text>
+    <text x="156" y="81" font-family="JetBrains Mono, monospace" font-size="8.8" fill="#475569">[OK] bbox &amp; closed rings</text>
+    <text x="156" y="99" font-family="JetBrains Mono, monospace" font-size="8.8" fill="#B45309">[CHK] U-turn &gt; 155 deg</text>
+    <text x="156" y="117" font-family="JetBrains Mono, monospace" font-size="8.8" fill="#64748B">5 unit tests passing</text>
   </g>
 
-  <g transform="translate(611, 544)" filter="url(#lift)">
-    <!-- Right spotlight: business-ops-erp -->
-    <rect width="551" height="114" rx="22" fill="#FFFFFF" stroke="#000000" stroke-opacity="0.08"/>
-    <rect x="18" y="16" width="164" height="82" rx="14" fill="#0F172A"/>
-    <text x="30" y="36" font-family="JetBrains Mono, monospace" font-size="8.8" fill="#93C5FD">erp-invariants.test</text>
-    <text x="30" y="54" font-family="JetBrains Mono, monospace" font-size="8.8" fill="#4ADE80">[OK] PO state guard</text>
-    <text x="30" y="71" font-family="JetBrains Mono, monospace" font-size="8.8" fill="#4ADE80">[OK] reserve + MOQ</text>
-    <text x="30" y="88" font-family="JetBrains Mono, monospace" font-size="8.8" fill="#FBBF24">[CHK] stockout ratio</text>
+  <g transform="translate(419, 544)" filter="url(#lift)">
+    <!-- Spotlight 2: business-ops-erp -->
+    <rect width="362" height="140" rx="22" fill="#FFFFFF" stroke="#000000" stroke-opacity="0.08"/>
+    <rect x="16" y="16" width="126" height="108" rx="14" fill="#0F172A"/>
+    <text x="26" y="38" font-family="JetBrains Mono, monospace" font-size="8" fill="#93C5FD">erp-invariants</text>
+    <text x="26" y="56" font-family="JetBrains Mono, monospace" font-size="8" fill="#4ADE80">[OK] PO guard</text>
+    <text x="26" y="73" font-family="JetBrains Mono, monospace" font-size="8" fill="#4ADE80">[OK] MOQ math</text>
+    <text x="26" y="90" font-family="JetBrains Mono, monospace" font-size="8" fill="#FBBF24">[CHK] stockout</text>
+    <text x="26" y="110" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#94A3B8">5 tests pass</text>
 
-    <rect x="198" y="18" width="134" height="22" rx="11" fill="#DCFCE7"/>
-    <text x="265" y="33" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#14532D">business-ops-erp</text>
-    <text x="198" y="58" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="700" fill="#1D1D1F">Ledgers, ROP &amp; Imports</text>
-    <text x="198" y="77" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#57534E">Append-only movements, tenant-scoped atomic</text>
-    <text x="198" y="93" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#57534E">writes, cash-aware orders, and staged CSV/XLSX.</text>
+    <rect x="156" y="18" width="132" height="22" rx="11" fill="#DCFCE7"/>
+    <text x="222" y="33" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#14532D">business-ops-erp</text>
+    <text x="156" y="59" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#1D1D1F">Ledgers &amp; ROP Math</text>
+    <text x="156" y="81" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#57534E">Append-only movements,</text>
+    <text x="156" y="98" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#57534E">atomic tenant writes &amp;</text>
+    <text x="156" y="115" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#57534E">staged CSV/XLSX imports.</text>
+  </g>
+
+  <g transform="translate(800, 544)" filter="url(#lift)">
+    <!-- Spotlight 3: interactive-sim-game -->
+    <rect width="362" height="140" rx="22" fill="#FFFFFF" stroke="#000000" stroke-opacity="0.08"/>
+    <rect x="16" y="16" width="126" height="108" rx="14" fill="#0F172A"/>
+    <text x="26" y="38" font-family="JetBrains Mono, monospace" font-size="8" fill="#FDE68A">sim-engine.test</text>
+    <text x="26" y="56" font-family="JetBrains Mono, monospace" font-size="8" fill="#4ADE80">[OK] reserve</text>
+    <text x="26" y="73" font-family="JetBrains Mono, monospace" font-size="8" fill="#4ADE80">[OK] key check</text>
+    <text x="26" y="90" font-family="JetBrains Mono, monospace" font-size="8" fill="#38BDF8">[OK] startMs</text>
+    <text x="26" y="110" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#94A3B8">8 tests pass</text>
+
+    <rect x="156" y="18" width="154" height="22" rx="11" fill="#FEF0C7"/>
+    <text x="233" y="33" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#92400E">interactive-sim-game</text>
+    <text x="156" y="59" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#1D1D1F">Sim Engine &amp; Rules</text>
+    <text x="156" y="81" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#57534E">Canonical catalogs, stock</text>
+    <text x="156" y="98" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#57534E">reservation, scoring &amp;</text>
+    <text x="156" y="115" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#57534E">print-ready reports.</text>
   </g>
 </svg>
