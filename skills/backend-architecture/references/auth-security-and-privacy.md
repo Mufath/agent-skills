@@ -10,10 +10,12 @@ Pick the simplest mechanism matching your revocation and deployment needs:
 | **Short-Lived JWT Access + Rotating Refresh Token** | Distributed APIs across multiple services, mobile apps, third-party API consumers | Harder to revoke immediately (keep access TTL short, e.g., 5-15 min); store refresh token hashed and rotate on use |
 | **Managed Auth / OAuth 2.0 / OIDC** | Fast shipping or SSO (Google, GitHub, corporate SAML) | Always validate full ID token (`iss`, `aud`, `exp`, `nonce`, clock skew) and request minimal scopes (`openid email`) |
 
-Cookie baseline for browser sessions:
+Cookie & OAuth baseline for browser sessions:
 - `HttpOnly`, `Secure` (production HTTPS), `SameSite=Lax` (or `Strict` for sensitive admin tools), narrow `Path=/`.
 - Never store session tokens or refresh tokens in `localStorage` when HttpOnly cookies are usable.
 - Split session TTLs by privilege (e.g., shorter TTL for admins than regular users).
+- **Never trust cookie presence alone or client-stored ID tokens in middleware.** Short-lived JWT/ID tokens (e.g., 1 hour) saved via client-side cookies with longer expiry drift out of sync and bypass revocation; mint server-verified session cookies (`HttpOnly`) and verify signature/session server-side.
+- **OAuth callback & account-linking safety:** bind `state` to a random, single-use nonce tied to the initiating user session on the server (never pass a callback URL or unverified `uid` in query parameters to link accounts). Listen for token-refresh events to persist rotated refresh tokens, and encrypt stored third-party tokens at rest.
 
 ## 2. Authorization: Always Check Server-Side (Default Deny)
 

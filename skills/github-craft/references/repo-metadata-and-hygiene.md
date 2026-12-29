@@ -66,3 +66,11 @@ For deployed public web apps (SPAs, landing pages, portfolios):
 - Include `robots.txt`, `sitemap.xml`, `<link rel="canonical">`, Open Graph / Twitter metadata, and clean `favicon`/`apple-touch-icon` links.
 - Remove commented verification placeholders (e.g., commented `google-site-verification` meta tags) once HTML file or DNS verification is active.
 - Avoid committing identical copies of large binary logos/images across multiple folders (`public/`, `src/assets/`, `native/`); keep one canonical source or copy during build.
+
+## 8. Monorepo, Container & Script Hygiene
+
+- **Single IANA timezone helper:** Format calendar dates with `Intl.DateTimeFormat('en-CA', { timeZone })` in one shared utility rather than scattering manual UTC offset math (e.g., `+ 7 * 60 * 60 * 1000`) across apps.
+- **Cross-platform package scripts:** Avoid shell-specific commands in one workspace (e.g., `powershell` in `web` vs `rm -rf` in `bot`). Use Node one-liners or portable helpers (`rimraf`, `fs.rmSync`) when contributors work on both Windows and POSIX.
+- **Multi-stage Docker lockfile parity:** When a `runner` stage executes a frozen production install (e.g., `pnpm install --prod --frozen-lockfile`), copy the workspace lockfile (`pnpm-lock.yaml` / `package-lock.json`) into that stage before installing.
+- **Prevent dual-instance SDK bugs in monorepos:** Define explicit `exports` (`import`/`require`/`types`) and configure framework bundling (`transpilePackages` / externals) so apps never bypass shared workspace packages due to CJS/ESM mismatch.
+- **Keep ad-hoc scripts out of `src/`:** Place one-off migrations, cleanup scripts, and manual probes under `scripts/` (excluded from production builds), parameterized via CLI args/env vars rather than hardcoded production user IDs.
