@@ -153,6 +153,16 @@
       ]
     },
     {
+      "skill": "skill-distiller",
+      "shouldTrigger": "Audit this finished project and extract universal bug fixes, guardrails, and reusable helpers into our agent-skills repo without leaking project names.",
+      "shouldNotTrigger": "Design a warm editorial landing page hero section with custom typography.",
+      "passCriteria": [
+        "Routes findings honestly between patching an existing skill, creating a new skill, or skipping",
+        "Passes check-skill-leaks.mjs with --deny-terms and --strict (zero leaks, paths, or em-dashes)",
+        "Updates evals/golden-prompts.json and keeps L1 overview diagram within readability limits"
+      ]
+    },
+    {
       "skill": "spatial-360-twin",
       "shouldTrigger": "Build a multi-floor 360-degree panoramic campus tour and 3D dollhouse using one WebGL context, north-offset compass calibration, and shortest-path routing.",
       "shouldNotTrigger": "Draw an outdoor Leaflet city map with H3 hexagon cells.",

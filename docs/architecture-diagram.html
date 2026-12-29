@@ -608,13 +608,13 @@
   "repo": "Mufath/agent-skills",
   "branch": "main",
   "githubBaseUrl": "https://github.com/Mufath/agent-skills",
-  "summary": "Modular registry of 14 AI agent skills using progressive disclosure: short SKILL.md frontmatter is indexed upfront, while domain references, starter assets, and deterministic validator scripts load on demand.",
+  "summary": "Modular registry of 17 universal AI agent skills grouped into 5 scalable domains using progressive disclosure, deterministic zero-dependency validators, golden prompt evals, and auto-discovered CI.",
   "views": [
     {
       "id": "overview",
       "label": "Overview (L1)",
       "type": "flowchart",
-      "mermaid": "flowchart TB\n  actor_dev((\"Developer\"))\n  actor_agent((\"AI Agent\"))\n\n  subgraph layer_entry [\"Entry & Discovery\"]\n    npx_cli[\"Installer & Docs (README.md)\"]\n    skill_index[\"SKILL.md Index (skills/)\"]\n  end\n\n  subgraph layer_ui [\"UI, Video, Story & Map Skills\"]\n    sk_ui[\"living-ui-craft (SKILL.md)\"]\n    sk_video[\"launch-video-studio (SKILL.md)\"]\n    sk_motion[\"motion-craft (SKILL.md)\"]\n    sk_story[\"interactive-story-web (SKILL.md)\"]\n    sk_sim[\"interactive-sim-game (SKILL.md)\"]\n    sk_geo[\"geospatial-web-map (SKILL.md)\"]\n  end\n\n  subgraph layer_arch [\"Architecture, Ops, AI & Docs\"]\n    sk_backend[\"backend-architecture (SKILL.md)\"]\n    sk_llm[\"llm-app-integration (SKILL.md)\"]\n    sk_erp[\"business-ops-erp (SKILL.md)\"]\n    sk_edge[\"cloudflare-edge-fullstack (SKILL.md)\"]\n    sk_apsi[\"apsi-srs-craft (SKILL.md)\"]\n  end\n\n  subgraph layer_devtools [\"Discipline, Diagrams & Git\"]\n    sk_disc[\"engineering-discipline (SKILL.md)\"]\n    sk_diagram[\"repo-diagram (SKILL.md)\"]\n    sk_github[\"github-craft (SKILL.md)\"]\n  end\n\n  subgraph layer_resources [\"On-Demand Skill Layers\"]\n    res_refs[\"References (references/)\"]\n    res_assets[\"Templates & Assets (assets/)\"]\n    res_scripts[\"Validators & Scripts (scripts/)\"]\n  end\n\n  ext_outputs[\"Verified Artifacts & PRs\"]\n\n  actor_dev -->|\"Installs skills\"| npx_cli\n  actor_agent -->|\"Scans frontmatter\"| skill_index\n  npx_cli -->|\"Copies into runtime\"| skill_index\n\n  skill_index --> sk_ui\n  skill_index --> sk_video\n  skill_index --> sk_motion\n  skill_index --> sk_story\n  skill_index --> sk_sim\n  skill_index --> sk_geo\n  skill_index --> sk_backend\n  skill_index --> sk_llm\n  skill_index --> sk_erp\n  skill_index --> sk_edge\n  skill_index --> sk_apsi\n  skill_index --> sk_disc\n  skill_index --> sk_diagram\n  skill_index --> sk_github\n\n  sk_ui -.->|\"On-demand\"| res_refs\n  sk_ui -.->|\"On-demand\"| res_assets\n  sk_ui -->|\"Runs scanner\"| res_scripts\n  sk_video -.->|\"On-demand\"| res_refs\n  sk_video -.->|\"On-demand\"| res_assets\n  sk_video -->|\"Runs DSP/Lottie\"| res_scripts\n  sk_motion -.->|\"On-demand\"| res_refs\n  sk_motion -.->|\"On-demand\"| res_assets\n  sk_motion -->|\"Runs analyzer\"| res_scripts\n  sk_story -.->|\"On-demand\"| res_refs\n  sk_story -.->|\"On-demand\"| res_assets\n  sk_sim -.->|\"On-demand\"| res_refs\n  sk_sim -->|\"Tests engine\"| res_scripts\n  sk_geo -.->|\"On-demand\"| res_refs\n  sk_geo -->|\"Validates GeoJSON\"| res_scripts\n  sk_backend -.->|\"On-demand\"| res_refs\n  sk_backend -.->|\"On-demand\"| res_assets\n  sk_llm -.->|\"On-demand\"| res_refs\n  sk_llm -->|\"Verifies guards\"| res_scripts\n  sk_erp -.->|\"On-demand\"| res_refs\n  sk_erp -->|\"Verifies invariants\"| res_scripts\n  sk_edge -.->|\"On-demand\"| res_refs\n  sk_edge -.->|\"On-demand\"| res_assets\n  sk_apsi -.->|\"On-demand\"| res_refs\n  sk_apsi -.->|\"On-demand\"| res_assets\n  sk_disc -.->|\"On-demand\"| res_refs\n  sk_diagram -.->|\"On-demand\"| res_refs\n  sk_diagram -.->|\"On-demand\"| res_assets\n  sk_diagram -->|\"Validates IR\"| res_scripts\n  sk_github -.->|\"On-demand\"| res_refs\n  sk_github -.->|\"On-demand\"| res_assets\n  sk_github -->|\"Runs audit PS1\"| res_scripts\n\n  res_refs -->|\"Guides task\"| ext_outputs\n  res_assets -->|\"Templates output\"| ext_outputs\n  res_scripts -->|\"Blocks defects\"| ext_outputs\n\n  class actor_dev,actor_agent client\n  class npx_cli,skill_index,res_scripts infra\n  class sk_ui,sk_video,sk_motion,sk_story,sk_sim,sk_geo,sk_backend,sk_llm,sk_erp,sk_edge,sk_apsi,sk_disc,sk_diagram,sk_github backend\n  class res_refs,res_assets data\n  class ext_outputs external"
+      "mermaid": "flowchart TB\n  actor_dev((\"Developer\"))\n  actor_agent((\"AI Agent\"))\n\n  subgraph layer_entry [\"Entry & Discovery\"]\n    npx_cli[\"Installer & Docs (README.md)\"]\n    skill_index[\"SKILL.md Index (skills/)\"]\n  end\n\n  subgraph layer_domains [\"5 Skill Domains (17 Skills)\"]\n    dom_ui[\"UI, Story & Sim (3)\"]\n    dom_spatial[\"Maps & 3D Twins (2)\"]\n    dom_motion[\"Motion & Video (2)\"]\n    dom_backend[\"Backend, AI & Ops (5)\"]\n    dom_meta[\"Meta, Docs & Git (5)\"]\n  end\n\n  subgraph layer_resources [\"On-Demand Skill Layers\"]\n    res_refs[\"References (17/17)\"]\n    res_assets[\"Assets & Kits (9/17)\"]\n    res_scripts[\"Validators & Tests (12/17)\"]\n  end\n\n  ext_runtimes[\"Global / Project Skills Dir\"]\n  ext_outputs[\"CI, Evals & Artifacts\"]\n\n  actor_dev -->|\"Installs\"| npx_cli\n  actor_agent -->|\"Scans metadata\"| skill_index\n  npx_cli -->|\"Copies folders\"| ext_runtimes\n  ext_runtimes -.->|\"Exposes index\"| skill_index\n\n  skill_index --> dom_ui\n  skill_index --> dom_spatial\n  skill_index --> dom_motion\n  skill_index --> dom_backend\n  skill_index --> dom_meta\n\n  dom_ui -.->|\"On-demand\"| res_refs\n  dom_ui -.->|\"Starters\"| res_assets\n  dom_ui -->|\"Scans & tests\"| res_scripts\n  dom_spatial -.->|\"On-demand\"| res_refs\n  dom_spatial -->|\"Geo/graph gate\"| res_scripts\n  dom_motion -.->|\"On-demand\"| res_refs\n  dom_motion -.->|\"SFX & kits\"| res_assets\n  dom_motion -->|\"DSP / analyzer\"| res_scripts\n  dom_backend -.->|\"On-demand\"| res_refs\n  dom_backend -.->|\"Templates\"| res_assets\n  dom_backend -->|\"Domain tests\"| res_scripts\n  dom_meta -.->|\"On-demand\"| res_refs\n  dom_meta -.->|\"Templates\"| res_assets\n  dom_meta -->|\"Audits & leaks\"| res_scripts\n\n  res_refs -->|\"Guides task\"| ext_outputs\n  res_assets -->|\"Templates output\"| ext_outputs\n  res_scripts -->|\"Blocks defects\"| ext_outputs\n\n  class actor_dev,actor_agent client\n  class npx_cli,skill_index,res_scripts infra\n  class dom_ui,dom_spatial,dom_motion,dom_backend,dom_meta backend\n  class res_refs,res_assets data\n  class ext_runtimes,ext_outputs external"
     },
     {
       "id": "progressive_disclosure",
@@ -626,7 +626,7 @@
       "id": "skill_anatomy",
       "label": "Skill Anatomy (L3)",
       "type": "flowchart",
-      "mermaid": "flowchart LR\n  subgraph skill_pkg [\"Standard Skill Folder (skills/skill-name/)\"]\n    meta_doc[\"SKILL.md (Frontmatter + Steps)\"]\n    human_doc[\"README.md (Human Guide)\"]\n    ref_dir[\"references/ (Deep Rules)\"]\n    asset_dir[\"assets/ (Templates & Tokens)\"]\n    script_dir[\"scripts/ (Validators & Helpers)\"]\n  end\n\n  meta_doc -->|\"Phase guides\"| ref_dir\n  meta_doc -->|\"Copy starters\"| asset_dir\n  meta_doc -.->|\"Run checks\"| script_dir\n  human_doc -.->|\"Documents\"| meta_doc\n\n  class meta_doc backend\n  class human_doc infra\n  class ref_dir,asset_dir data\n  class script_dir security"
+      "mermaid": "flowchart LR\n  subgraph skill_pkg [\"Standard Skill Folder (skills/skill-name/)\"]\n    meta_doc[\"SKILL.md (Frontmatter + Steps)\"]\n    human_doc[\"README.md (Human Guide)\"]\n    ref_dir[\"references/ (Deep Rules)\"]\n    asset_dir[\"assets/ (Templates & Tokens)\"]\n    script_dir[\"scripts/ (Validators & Tests)\"]\n  end\n\n  meta_doc -->|\"Phase guides\"| ref_dir\n  meta_doc -->|\"Copy starters\"| asset_dir\n  meta_doc -.->|\"Run checks\"| script_dir\n  human_doc -.->|\"Documents\"| meta_doc\n\n  class meta_doc backend\n  class human_doc infra\n  class ref_dir,asset_dir data\n  class script_dir security"
     }
   ],
   "nodes": {
@@ -667,7 +667,7 @@
     "npx_cli": {
       "label": "Installer & Docs (README.md)",
       "layer": "infra",
-      "summary": "Bilingual installation guides (EN/ID) for global (~/.gemini/config/skills/) or project (.agents/skills/) targets, MIT license, SVG previews, and catalog overview.",
+      "summary": "Bilingual installation guides (EN/ID), MIT license, living SVG showcases, and catalog overview.",
       "paths": [
         {
           "path": "README.md",
@@ -687,14 +687,14 @@
           "actor_dev"
         ],
         "out": [
-          "skill_index"
+          "ext_runtimes"
         ]
       }
     },
     "skill_index": {
       "label": "SKILL.md Index (skills/)",
       "layer": "infra",
-      "summary": "Top-level directory holding 14 isolated, self-contained skills discovered via SKILL.md frontmatter.",
+      "summary": "Top-level directory holding 17 isolated, self-contained skills discovered via SKILL.md frontmatter.",
       "paths": [
         {
           "path": "skills",
@@ -704,137 +704,33 @@
       "connections": {
         "in": [
           "actor_agent",
-          "npx_cli"
+          "ext_runtimes"
         ],
         "out": [
-          "sk_ui",
-          "sk_video",
-          "sk_motion",
-          "sk_story",
-          "sk_sim",
-          "sk_geo",
-          "sk_backend",
-          "sk_llm",
-          "sk_erp",
-          "sk_edge",
-          "sk_apsi",
-          "sk_disc",
-          "sk_diagram",
-          "sk_github"
+          "dom_ui",
+          "dom_spatial",
+          "dom_motion",
+          "dom_backend",
+          "dom_meta"
         ]
       }
     },
-    "sk_ui": {
-      "label": "living-ui-craft (SKILL.md)",
+    "dom_ui": {
+      "label": "UI, Story & Sim (3)",
       "layer": "backend",
-      "summary": "UI/UX craftsmanship with PRODUCT.md & DESIGN.md templates, 10 steering modes, 5 visual recipes, living starter kit, and static anti-slop scanner.",
+      "summary": "Interactive web craft: living-ui-craft (PRODUCT/DESIGN, anti-slop scanner), interactive-story-web (Wrapped recaps, audio ducking), and interactive-sim-game (decoupled pure engines, reservation-aware queues).",
       "paths": [
         {
           "path": "skills/living-ui-craft/SKILL.md",
           "kind": "file"
         },
         {
-          "path": "skills/living-ui-craft",
-          "kind": "dir"
-        }
-      ],
-      "connections": {
-        "in": [
-          "skill_index"
-        ],
-        "out": [
-          "res_refs",
-          "res_assets",
-          "res_scripts"
-        ]
-      }
-    },
-    "sk_video": {
-      "label": "launch-video-studio (SKILL.md)",
-      "layer": "backend",
-      "summary": "Remotion launch videos, social kits, React motion primitives, and Python DSP audio/Lottie scripts.",
-      "paths": [
-        {
-          "path": "skills/launch-video-studio/SKILL.md",
-          "kind": "file"
-        },
-        {
-          "path": "skills/launch-video-studio",
-          "kind": "dir"
-        }
-      ],
-      "connections": {
-        "in": [
-          "skill_index"
-        ],
-        "out": [
-          "res_refs",
-          "res_assets",
-          "res_scripts"
-        ]
-      }
-    },
-    "sk_motion": {
-      "label": "motion-craft (SKILL.md)",
-      "layer": "backend",
-      "summary": "Engine-agnostic motion direction across 8+ archetypes, easing tokens, 112 CC0 SFX, and video analysis script.",
-      "paths": [
-        {
-          "path": "skills/motion-craft/SKILL.md",
-          "kind": "file"
-        },
-        {
-          "path": "skills/motion-craft",
-          "kind": "dir"
-        }
-      ],
-      "connections": {
-        "in": [
-          "skill_index"
-        ],
-        "out": [
-          "res_refs",
-          "res_assets",
-          "res_scripts"
-        ]
-      }
-    },
-    "sk_story": {
-      "label": "interactive-story-web (SKILL.md)",
-      "layer": "backend",
-      "summary": "Mobile-first Wrapped-style interactive web recaps with audio ducking, deterministic minigames, and Canvas share cards.",
-      "paths": [
-        {
           "path": "skills/interactive-story-web/SKILL.md",
           "kind": "file"
         },
         {
-          "path": "skills/interactive-story-web",
-          "kind": "dir"
-        }
-      ],
-      "connections": {
-        "in": [
-          "skill_index"
-        ],
-        "out": [
-          "res_refs",
-          "res_assets"
-        ]
-      }
-    },
-    "sk_sim": {
-      "label": "interactive-sim-game (SKILL.md)",
-      "layer": "backend",
-      "summary": "Universal architecture for browser simulations and serious games: decoupled pure engine, canonical catalogs, structured rule checks, reservation-aware stock, cross-page timers, and scoring.",
-      "paths": [
-        {
           "path": "skills/interactive-sim-game/SKILL.md",
           "kind": "file"
-        },
-        {
-          "path": "skills/interactive-sim-game",
-          "kind": "dir"
         }
       ],
       "connections": {
@@ -843,22 +739,23 @@
         ],
         "out": [
           "res_refs",
+          "res_assets",
           "res_scripts"
         ]
       }
     },
-    "sk_geo": {
-      "label": "geospatial-web-map (SKILL.md)",
+    "dom_spatial": {
+      "label": "Maps & 3D Twins (2)",
       "layer": "backend",
-      "summary": "Interactive web maps with MapLibre GL, Leaflet, OSM, GeoJSON, and H3: strict [lng, lat] contract, U-turn spike validator, dual-theme basemaps, and WebGL ErrorBoundary resilience.",
+      "summary": "Spatial computing on the web: geospatial-web-map (outdoor MapLibre/OSM/GeoJSON validator) and spatial-360-twin (indoor 360 tours, single WebGL context, LRU cache, multi-floor routing).",
       "paths": [
         {
           "path": "skills/geospatial-web-map/SKILL.md",
           "kind": "file"
         },
         {
-          "path": "skills/geospatial-web-map",
-          "kind": "dir"
+          "path": "skills/spatial-360-twin/SKILL.md",
+          "kind": "file"
         }
       ],
       "connections": {
@@ -871,161 +768,18 @@
         ]
       }
     },
-    "sk_backend": {
-      "label": "backend-architecture (SKILL.md)",
+    "dom_motion": {
+      "label": "Motion & Video (2)",
       "layer": "backend",
-      "summary": "Framework-agnostic backend system design across 7 references plus ADR, API contract, and blueprint templates.",
+      "summary": "Programmatic motion production: motion-craft (8 archetypes, easing tokens, 112 CC0 SFX) and launch-video-studio (Remotion launches, Python DSP mixers, IG kits).",
       "paths": [
         {
-          "path": "skills/backend-architecture/SKILL.md",
+          "path": "skills/motion-craft/SKILL.md",
           "kind": "file"
         },
         {
-          "path": "skills/backend-architecture",
-          "kind": "dir"
-        }
-      ],
-      "connections": {
-        "in": [
-          "skill_index"
-        ],
-        "out": [
-          "res_refs",
-          "res_assets"
-        ]
-      }
-    },
-    "sk_llm": {
-      "label": "llm-app-integration (SKILL.md)",
-      "layer": "backend",
-      "summary": "Universal LLM and bot integration guardrails: layered pipeline, swappable mock-to-model contracts, strict JSON validation, ambiguity-aware matching, and bounded retry backoff.",
-      "paths": [
-        {
-          "path": "skills/llm-app-integration/SKILL.md",
+          "path": "skills/launch-video-studio/SKILL.md",
           "kind": "file"
-        },
-        {
-          "path": "skills/llm-app-integration",
-          "kind": "dir"
-        }
-      ],
-      "connections": {
-        "in": [
-          "skill_index"
-        ],
-        "out": [
-          "res_refs",
-          "res_scripts"
-        ]
-      }
-    },
-    "sk_erp": {
-      "label": "business-ops-erp (SKILL.md)",
-      "layer": "backend",
-      "summary": "Universal ledger invariants, state machines, cash-reserve/MOQ reorder math, atomic tenant-scoped writes, and staged CSV/XLSX import pipelines for ERP and ops apps.",
-      "paths": [
-        {
-          "path": "skills/business-ops-erp/SKILL.md",
-          "kind": "file"
-        },
-        {
-          "path": "skills/business-ops-erp",
-          "kind": "dir"
-        }
-      ],
-      "connections": {
-        "in": [
-          "skill_index"
-        ],
-        "out": [
-          "res_refs",
-          "res_scripts"
-        ]
-      }
-    },
-    "sk_edge": {
-      "label": "cloudflare-edge-fullstack (SKILL.md)",
-      "layer": "backend",
-      "summary": "Risk-scoped Cloudflare Workers, Hono, D1 (Drizzle), blind-identity auth, edge cache safety, and node:sqlite test harness.",
-      "paths": [
-        {
-          "path": "skills/cloudflare-edge-fullstack/SKILL.md",
-          "kind": "file"
-        },
-        {
-          "path": "skills/cloudflare-edge-fullstack",
-          "kind": "dir"
-        }
-      ],
-      "connections": {
-        "in": [
-          "skill_index"
-        ],
-        "out": [
-          "res_refs",
-          "res_assets"
-        ]
-      }
-    },
-    "sk_apsi": {
-      "label": "apsi-srs-craft (SKILL.md)",
-      "layer": "backend",
-      "summary": "Formal APSI and SRS/BRD documentation using Quarto Book, SSOT traceability, and monochrome OMG UML/BPMN Draw.io standards.",
-      "paths": [
-        {
-          "path": "skills/apsi-srs-craft/SKILL.md",
-          "kind": "file"
-        },
-        {
-          "path": "skills/apsi-srs-craft",
-          "kind": "dir"
-        }
-      ],
-      "connections": {
-        "in": [
-          "skill_index"
-        ],
-        "out": [
-          "res_refs",
-          "res_assets"
-        ]
-      }
-    },
-    "sk_disc": {
-      "label": "engineering-discipline (SKILL.md)",
-      "layer": "backend",
-      "summary": "Cross-stack lean delivery loop: 6-rung YAGNI complexity ladder, pre-code scoping, TDD slices, and anti-rationalization table.",
-      "paths": [
-        {
-          "path": "skills/engineering-discipline/SKILL.md",
-          "kind": "file"
-        },
-        {
-          "path": "skills/engineering-discipline",
-          "kind": "dir"
-        }
-      ],
-      "connections": {
-        "in": [
-          "skill_index"
-        ],
-        "out": [
-          "res_refs"
-        ]
-      }
-    },
-    "sk_diagram": {
-      "label": "repo-diagram (SKILL.md)",
-      "layer": "backend",
-      "summary": "GitDiagram-style verified Mermaid diagrams, fail-closed JSON-IR validator, ELK HTML explorer, and PNG/SVG/PDF export.",
-      "paths": [
-        {
-          "path": "skills/repo-diagram/SKILL.md",
-          "kind": "file"
-        },
-        {
-          "path": "skills/repo-diagram",
-          "kind": "dir"
         }
       ],
       "connections": {
@@ -1039,18 +793,67 @@
         ]
       }
     },
-    "sk_github": {
-      "label": "github-craft (SKILL.md)",
+    "dom_backend": {
+      "label": "Backend, AI & Ops (5)",
       "layer": "backend",
-      "summary": "Repository hygiene, bilingual README templates, hardened CI templates, /careful & /freeze safety guardrails, and PowerShell audit.",
+      "summary": "Server-side & operational systems: backend-architecture, llm-app-integration, business-ops-erp, realtime-auction-queue, and cloudflare-edge-fullstack (Workers/D1/DO).",
       "paths": [
         {
-          "path": "skills/github-craft/SKILL.md",
+          "path": "skills/backend-architecture/SKILL.md",
           "kind": "file"
         },
         {
-          "path": "skills/github-craft",
-          "kind": "dir"
+          "path": "skills/llm-app-integration/SKILL.md",
+          "kind": "file"
+        },
+        {
+          "path": "skills/business-ops-erp/SKILL.md",
+          "kind": "file"
+        },
+        {
+          "path": "skills/realtime-auction-queue/SKILL.md",
+          "kind": "file"
+        },
+        {
+          "path": "skills/cloudflare-edge-fullstack/SKILL.md",
+          "kind": "file"
+        }
+      ],
+      "connections": {
+        "in": [
+          "skill_index"
+        ],
+        "out": [
+          "res_refs",
+          "res_assets",
+          "res_scripts"
+        ]
+      }
+    },
+    "dom_meta": {
+      "label": "Meta, Docs & Git (5)",
+      "layer": "backend",
+      "summary": "Engineering workflow & tooling: engineering-discipline (YAGNI/TDD), skill-distiller (extract & leak-scan universal skills), repo-diagram (ELK + validator), apsi-srs-craft (Quarto + monochrome UML/BPMN), and github-craft (CI/hygiene/guardrails).",
+      "paths": [
+        {
+          "path": "skills/engineering-discipline/SKILL.md",
+          "kind": "file"
+        },
+        {
+          "path": "skills/skill-distiller/SKILL.md",
+          "kind": "file"
+        },
+        {
+          "path": "skills/repo-diagram/SKILL.md",
+          "kind": "file"
+        },
+        {
+          "path": "skills/apsi-srs-craft/SKILL.md",
+          "kind": "file"
+        },
+        {
+          "path": "skills/github-craft/SKILL.md",
+          "kind": "file"
         }
       ],
       "connections": {
@@ -1065,16 +868,16 @@
       }
     },
     "res_refs": {
-      "label": "References (references/)",
+      "label": "References (17/17)",
       "layer": "data",
-      "summary": "Deep domain checklists, syntax rules, steering vocabularies, and architecture standards across all 14 skills.",
+      "summary": "Deep domain checklists, syntax rules, steering vocabularies, and architecture standards across all 17 skills.",
       "paths": [
         {
-          "path": "skills/repo-diagram/references",
+          "path": "skills/skill-distiller/references",
           "kind": "dir"
         },
         {
-          "path": "skills/living-ui-craft/references",
+          "path": "skills/repo-diagram/references",
           "kind": "dir"
         },
         {
@@ -1084,20 +887,11 @@
       ],
       "connections": {
         "in": [
-          "sk_ui",
-          "sk_video",
-          "sk_motion",
-          "sk_story",
-          "sk_sim",
-          "sk_geo",
-          "sk_backend",
-          "sk_llm",
-          "sk_erp",
-          "sk_edge",
-          "sk_apsi",
-          "sk_disc",
-          "sk_diagram",
-          "sk_github"
+          "dom_ui",
+          "dom_spatial",
+          "dom_motion",
+          "dom_backend",
+          "dom_meta"
         ],
         "out": [
           "ext_outputs"
@@ -1105,9 +899,9 @@
       }
     },
     "res_assets": {
-      "label": "Templates & Assets (assets/)",
+      "label": "Assets & Kits (9/17)",
       "layer": "data",
-      "summary": "Reusable starters, PRODUCT/DESIGN templates, HTML explorer, CSS/TSX kits, test harness, and Quarto/Draw.io templates (9 of 14 skills).",
+      "summary": "Reusable starters, PRODUCT/DESIGN templates, HTML explorer, CSS/TSX kits, D1 test harness, and Quarto/Draw.io templates.",
       "paths": [
         {
           "path": "skills/repo-diagram/assets",
@@ -1124,15 +918,10 @@
       ],
       "connections": {
         "in": [
-          "sk_ui",
-          "sk_video",
-          "sk_motion",
-          "sk_story",
-          "sk_backend",
-          "sk_edge",
-          "sk_apsi",
-          "sk_diagram",
-          "sk_github"
+          "dom_ui",
+          "dom_motion",
+          "dom_backend",
+          "dom_meta"
         ],
         "out": [
           "ext_outputs"
@@ -1140,10 +929,18 @@
       }
     },
     "res_scripts": {
-      "label": "Validators & Scripts (scripts/)",
+      "label": "Validators & Tests (12/17)",
       "layer": "infra",
-      "summary": "Zero-dependency validators and helpers across 9 skills: repo-diagram, living-ui-craft, geospatial-web-map, business-ops-erp, interactive-sim-game, llm-app-integration, github-craft, launch-video-studio, and motion-craft.",
+      "summary": "Zero-dependency Node.js, PowerShell, and Python helpers/validators automatically discovered and tested in GitHub Actions CI.",
       "paths": [
+        {
+          "path": "scripts/verify-repo.mjs",
+          "kind": "file"
+        },
+        {
+          "path": "skills/skill-distiller/scripts",
+          "kind": "dir"
+        },
         {
           "path": "skills/repo-diagram/scripts",
           "kind": "dir"
@@ -1153,54 +950,57 @@
           "kind": "dir"
         },
         {
-          "path": "skills/geospatial-web-map/scripts",
-          "kind": "dir"
-        },
-        {
-          "path": "skills/business-ops-erp/scripts",
-          "kind": "dir"
-        },
-        {
-          "path": "skills/interactive-sim-game/scripts",
-          "kind": "dir"
-        },
-        {
-          "path": "skills/llm-app-integration/scripts",
-          "kind": "dir"
-        },
-        {
           "path": "skills/github-craft/scripts",
           "kind": "dir"
         }
       ],
       "connections": {
         "in": [
-          "sk_ui",
-          "sk_video",
-          "sk_motion",
-          "sk_sim",
-          "sk_geo",
-          "sk_llm",
-          "sk_erp",
-          "sk_diagram",
-          "sk_github"
+          "dom_ui",
+          "dom_spatial",
+          "dom_motion",
+          "dom_backend",
+          "dom_meta"
         ],
         "out": [
           "ext_outputs"
         ]
       }
     },
-    "ext_outputs": {
-      "label": "Verified Artifacts & PRs",
+    "ext_runtimes": {
+      "label": "Global / Project Skills Dir",
       "layer": "external",
-      "summary": "Outputs validated before handoff: interactive ELK diagrams, scanned UI, audited repos, launch media, and formal docs.",
+      "summary": "External runtime destination where skills are installed (~/.gemini/config/skills/ or .agents/skills/) as documented in README.",
       "paths": [
         {
-          "path": "skills/repo-diagram/assets/interactive-diagram-template.html",
+          "path": "README.md",
           "kind": "file"
         },
         {
-          "path": "skills/living-ui-craft/scripts/anti-slop-scan.mjs",
+          "path": "README.id.md",
+          "kind": "file"
+        }
+      ],
+      "connections": {
+        "in": [
+          "npx_cli"
+        ],
+        "out": [
+          "skill_index"
+        ]
+      }
+    },
+    "ext_outputs": {
+      "label": "CI, Evals & Artifacts",
+      "layer": "external",
+      "summary": "Verified outputs gated by auto-discovered GitHub Actions CI, golden prompt evals, and deterministic checks.",
+      "paths": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "kind": "file"
+        },
+        {
+          "path": "evals/golden-prompts.json",
           "kind": "file"
         }
       ],
