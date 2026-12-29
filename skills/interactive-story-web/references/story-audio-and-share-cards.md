@@ -87,7 +87,7 @@ Give users effortless sharing without exposing private identity data:
    - Try `navigator.share({ files: [pngFile], text, url })` when `navigator.canShare?.({ files: [pngFile] })` is true.
    - Otherwise offer one-tap PNG download + pre-filled copyable fallback caption textarea.
 4. Keep expensive server-side recap recomputations (e.g., `?fresh=1`) strictly gated behind auth/admin so viral sharing traffic hits Edge Cache instead of scanning the database.
-5. For interactive `<canvas>` pads (signatures, drawing, drag overlays), scale backing dimensions by `window.devicePixelRatio` on mount/resize and listen to `pointer*` events (`pointerdown`/`pointermove`) instead of `mousemove` alone so touch screens work identically to desktops.
+5. For interactive `<canvas>` pads (signatures, drawing, drag overlays), scale backing dimensions by `Math.min(window.devicePixelRatio || 1, 2)` on mount/resize and listen to `pointer*` events (`pointerdown`/`pointermove`) instead of `mousemove` alone so touch screens work identically to desktops.
 
 ## 7. Recommended File Split
 

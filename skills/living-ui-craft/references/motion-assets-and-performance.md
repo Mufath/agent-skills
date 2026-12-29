@@ -45,6 +45,7 @@ A visually rich UI that stutters when scrolling on a phone or eats 1 GB of RAM i
 - **No dead animation runtimes:** Remove unused heavy runtimes immediately (e.g., remove Rive `.riv` loaders if the project standardized on Lottie/native CSS).
 - **RAM & CPU awareness for desktop widgets/wallpapers:** Keep idle memory lean; prefer lightweight HTML/CSS/Canvas over bloated multi-renderer WebViews or redundant polling loops.
 - **Accessibility:** Respect `prefers-reduced-motion: reduce` globally for both CSS transitions and Lottie/JS loops.
+- **JS / `<canvas>` loop hygiene:** Multiply motion by clamped elapsed time (`dt = Math.min(0.1, deltaSec)`) so speed stays independent of refresh rate and tab resumes never teleport elements; cap backing resolution at `Math.min(window.devicePixelRatio || 1, 2)`; cache layout reads (`getBoundingClientRect()`) and invalidate on `resize` rather than measuring every frame; and stop `requestAnimationFrame` completely while `document.hidden` or paused (restart on `visibilitychange`) instead of spinning empty callbacks.
 
 ---
 
