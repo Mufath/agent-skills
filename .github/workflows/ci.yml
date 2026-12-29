@@ -11,7 +11,11 @@ permissions:
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -21,24 +25,41 @@ jobs:
         with:
           node-version: 22
 
-      - name: Syntax-check all .mjs scripts (auto-discovered)
+      - name: Syntax-check all .mjs scripts (cross-platform auto-discovery)
         run: |
-          set -euo pipefail
-          mapfile -t mjs_files < <(find scripts skills -type f -name '*.mjs' | sort)
-          echo "Checking ${#mjs_files[@]} .mjs files..."
-          for file in "${mjs_files[@]}"; do
-            node --check "$file"
-          done
+          node -e "
+            const fs = require('node:fs');
+            const path = require('node:path');
+            const { execFileSync } = require('node:child_process');
+            const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+              const p = path.join(dir, e.name);
+              return e.isDirectory() ? walk(p) : p.endsWith('.mjs') ? [p] : [];
+            });
+            const files = [...walk('scripts'), ...walk('skills')].sort();
+            console.log('Checking ' + files.length + ' .mjs files...');
+            for (const f of files) execFileSync(process.execPath, ['--check', f], { stdio: 'inherit' });
+          "
 
       - name: Verify skill frontmatter, READMEs, em-dashes, and golden evals
         run: node scripts/verify-repo.mjs
 
-      - name: Run all unit and D1 SQLite tests (auto-discovered)
+      - name: Run deterministic trigger-routing benchmark (strict)
+        run: node scripts/eval-triggers.mjs --strict
+
+      - name: Run all unit and D1 SQLite tests (cross-platform auto-discovery)
         run: |
-          set -euo pipefail
-          mapfile -t test_files < <(find skills -type f -name '*.test.mjs' | sort)
-          echo "Running ${#test_files[@]} test suites..."
-          node --test "${test_files[@]}"
+          node -e "
+            const fs = require('node:fs');
+            const path = require('node:path');
+            const { execFileSync } = require('node:child_process');
+            const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+              const p = path.join(dir, e.name);
+              return e.isDirectory() ? walk(p) : p.endsWith('.test.mjs') ? [p] : [];
+            });
+            const files = [...walk('scripts'), ...walk('skills')].filter((p) => p.endsWith('.test.mjs')).sort();
+            console.log('Running ' + files.length + ' test suites...');
+            execFileSync(process.execPath, ['--test', ...files], { stdio: 'inherit' });
+          "
 
       - name: Validate interactive architecture explorer (strict)
         run: node skills/repo-diagram/scripts/validate-diagram.mjs docs/architecture-diagram.html --root . --strict

@@ -313,6 +313,8 @@ flowchart TB
 
 Anda dapat memasang **satu skill tertentu** atau **seluruh skill** ke folder skill global Antigravity (`~/.gemini/config/skills/`) maupun khusus untuk satu proyek (`.agents/skills/`).
 
+> **Catatan ukuran repositori:** Ke-17 skill kode, UI, dokumen, dan arsitektur hanya berukuran total **`~0,66 MB`**. Pack audio CC0 bawaan `motion-craft` (112 file SFX WAV/MP3 untuk demo explorer di browser) memakan **`~10,29 MB`** (total `~10,96 MB`). Untuk instalasi ringan tanpa aset audio, gunakan `npx skills add Mufath/agent-skills --skill <nama>` atau `git clone --depth 1 --filter=blob:none --sparse https://github.com/Mufath/agent-skills.git`.
+
 ### Opsi 1: Instal via `npx skills` (Satuan atau Semua)
 
 Memasang satu skill saja:
