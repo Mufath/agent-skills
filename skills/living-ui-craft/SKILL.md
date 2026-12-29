@@ -83,4 +83,8 @@ Never declare a UI change done after only reading code or running a build:
 - [references/layout-proportions-and-controls.md](./references/layout-proportions-and-controls.md) - Desktop/mobile balance, card variety, proportion audits, modern custom controls (dropdowns, date/time, templates), and admin UX ergonomics.
 - [references/motion-assets-and-performance.md](./references/motion-assets-and-performance.md) - Open-source asset sourcing, spatial scene coherence, anti-collision rules, scroll-performance budget, and smooth organic motion craft.
 - [references/copy-and-qa-protocol.md](./references/copy-and-qa-protocol.md) - Zero-em-dash UX writing, anti-clutter rules, context-aware navigation, dev preview workflow, and pre-handoff visual QA checklist.
+- [references/direction-recipes.md](./references/direction-recipes.md) - 4 concrete living visual directions (Warm Paper Editorial, Apple-Clean Frost & Ink, Sunlit Botanical, Dark Obsidian Studio) with exact hexes, fonts, and shadows.
 - [assets/DESIGN-TEMPLATE.md](./assets/DESIGN-TEMPLATE.md) - Reusable `DESIGN.md` starter template to lock visual consistency across chats in any project.
+- [assets/living-surfaces.css](./assets/living-surfaces.css) - Drop-in 3-layer CSS starter kit (`.glass-chrome`, `.btn-tactile`, `.living-card`, desktop-only `.paper-grain`, `.num-mono`, directional slide keyframes, reduced-motion guard).
+- [assets/useSlidingPill.ts](./assets/useSlidingPill.ts) - React hook for Apple-smooth sliding pill segmented controls + directional tab panel transitions.
+- [assets/LottieInteractiveProp.tsx](./assets/LottieInteractiveProp.tsx) - Reusable micro-delight prop wrapper (hover/tap spring bounce + speech bubble + replay trigger).

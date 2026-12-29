@@ -1,5 +1,9 @@
 # agent-skills
 
+<p align="center">
+  <img src="./assets/previews/hero-banner.svg" alt="Mufath agent-skills hero showcase" width="100%" />
+</p>
+
 <p>
   <strong>English</strong> · <a href="./README.id.md">Bahasa Indonesia</a>
 </p>
@@ -14,6 +18,14 @@
 A curated collection of modular, production-tested AI agent skills for **Google Antigravity** (and compatible Agent Skills workflows such as **Claude Code** and **Codex**).
 
 Each skill lives in its own isolated subfolder under `skills/<skill-name>/` and follows **progressive disclosure**: only its short `name` and `description` are exposed until a task explicitly needs it, so installing multiple skills does not waste context tokens on unrelated work.
+
+<p align="center">
+  <img src="./assets/previews/skills-ecosystem-preview.svg" alt="9 skills across 4 domains with progressive disclosure" width="100%" />
+</p>
+
+<p align="center">
+  <img src="./assets/previews/ui-directions-showcase.svg" alt="4 living visual directions from living-ui-craft" width="100%" />
+</p>
 
 ---
 
@@ -70,6 +82,8 @@ agent-skills/
 ├── README.md
 ├── README.id.md
 ├── LICENSE
+├── assets/
+│   └── previews/              # Vector hero, ecosystem & UI direction previews
 └── skills/
     ├── apsi-srs-craft/
     │   ├── SKILL.md

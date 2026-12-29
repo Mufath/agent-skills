@@ -1,5 +1,9 @@
 # agent-skills
 
+<p align="center">
+  <img src="./assets/previews/hero-banner.svg" alt="Showcase hero Mufath agent-skills" width="100%" />
+</p>
+
 <p>
   <a href="./README.md">English</a> · <strong>Bahasa Indonesia</strong>
 </p>
@@ -14,6 +18,14 @@
 Koleksi kurasi *AI agent skills* modular yang telah teruji produksi untuk **Google Antigravity** (serta ekosistem *Agent Skills* yang kompatibel seperti **Claude Code** dan **Codex**).
 
 Setiap skill berada di subfoldernya sendiri di dalam `skills/<skill-name>/` dan menerapkan prinsip **progressive disclosure**: hanya `name` dan `description` singkat yang dimuat saat awal sesi sampai tugas benar-benar membutuhkannya, sehingga memasang banyak skill tidak memboroskan token konteks.
+
+<p align="center">
+  <img src="./assets/previews/skills-ecosystem-preview.svg" alt="9 skill dalam 4 domain dengan progressive disclosure" width="100%" />
+</p>
+
+<p align="center">
+  <img src="./assets/previews/ui-directions-showcase.svg" alt="4 arah visual hidup dari living-ui-craft" width="100%" />
+</p>
 
 ---
 
@@ -70,6 +82,8 @@ agent-skills/
 ├── README.md
 ├── README.id.md
 ├── LICENSE
+├── assets/
+│   └── previews/              # Preview vektor hero, ekosistem & arah visual UI
 └── skills/
     ├── apsi-srs-craft/
     │   ├── SKILL.md

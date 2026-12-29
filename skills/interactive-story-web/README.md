@@ -51,3 +51,6 @@ To check this skill into a specific repository for a team:
 | :--- | :--- |
 | `SKILL.md` | Non-negotiable standards, modular folder layout, and 3-phase build/QA workflow |
 | `references/story-audio-and-share-cards.md` | Slide manifest, anti-skip gating, seeded `Mulberry32` minigames, Web Audio ducking controller, offline SVG avatars, GPU backdrops, and Canvas share card patterns |
+| `assets/story-audio.ts` | Generic `StoryAudioController` (gesture unlock, SFX auto-ducking, soft mood, tab-hide pause) |
+| `assets/story-minigames.ts` | Deterministic `Mulberry32` shuffle & numeric decoy generator |
+| `assets/StoryMotionBackdrop.tsx` | Compositor-only chapter backdrop component |

@@ -51,3 +51,6 @@ Read [references/story-audio-and-share-cards.md](./references/story-audio-and-sh
 ## Bundled Files
 
 - [references/story-audio-and-share-cards.md](./references/story-audio-and-share-cards.md) - Fullscreen pacing, anti-skip reveal gates, `Mulberry32` minigames, gesture-gated audio with auto-ducking, offline deterministic avatars, compositor-only backdrops, and privacy-safe Canvas share cards.
+- [assets/story-audio.ts](./assets/story-audio.ts) - Drop-in `StoryAudioController` with gesture unlock, SFX auto-ducking, soft mood shift, and tab-hide pause.
+- [assets/story-minigames.ts](./assets/story-minigames.ts) - Deterministic `Mulberry32` shuffle, nice-number rounding, and distinct numeric decoy builder.
+- [assets/StoryMotionBackdrop.tsx](./assets/StoryMotionBackdrop.tsx) - Lightweight GPU-compositor chapter motif backdrop with pause and reduced-motion states.

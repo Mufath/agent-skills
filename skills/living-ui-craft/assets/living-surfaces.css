@@ -1,0 +1,172 @@
+/* ============================================================================
+ * Living UI Craft: Reusable Tactile & Apple-Clean CSS Starter Kit
+ * ----------------------------------------------------------------------------
+ * Three-layer token architecture + compositor-only physics + zero-seam helpers.
+ * Adapt the primitive palette values to match your project's DESIGN.md.
+ * ============================================================================ */
+
+:root {
+  /* Layer 1: Primitive Paper & Ink */
+  --p-canvas-warm: #FAF8F5;
+  --p-canvas-subtle: #F4F0E8;
+  --p-white: #FFFFFF;
+  --p-ink-950: #141210;
+  --p-ink-700: #44403C;
+  --p-ink-600: #57534E;
+  --p-ink-500: #78716C;
+
+  /* Layer 2: Semantic Surface Tokens */
+  --ui-bg: var(--p-canvas-warm);
+  --ui-bg-subtle: var(--p-canvas-subtle);
+  --ui-surface: var(--p-white);
+  --ui-border: rgba(20, 18, 16, 0.09);
+  --ui-border-strong: rgba(20, 18, 16, 0.16);
+  --ui-specular: rgba(255, 255, 255, 0.72);
+  --ui-text: var(--p-ink-950);
+  --ui-text-secondary: var(--p-ink-600);
+  --ui-text-muted: var(--p-ink-500);
+  --ui-accent: #1D4ED8;
+  --ui-accent-hover: #1E40AF;
+
+  /* Layer 3: Optical Radii, Layered Ambient Shadows & Spring Curves */
+  --radius-control: 12px;
+  --radius-card: 20px;
+  --radius-panel: 26px;
+  --shadow-ambient: 0 1px 2px rgba(20, 18, 16, 0.04), 0 8px 24px rgba(20, 18, 16, 0.05);
+  --shadow-lifted: 0 4px 12px rgba(20, 18, 16, 0.06), 0 18px 40px rgba(20, 18, 16, 0.09);
+  --shadow-glass: 0 1px 1px rgba(20, 18, 16, 0.04), 0 10px 32px rgba(20, 18, 16, 0.08), inset 0 1px 0 var(--ui-specular);
+  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Optical editorial hierarchy */
+.ui-display {
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.num-mono {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Apple-style frosted vibrancy chrome (keep scoped to floating bars/pills!) */
+.glass-chrome {
+  background: color-mix(in srgb, var(--ui-surface) 80%, transparent);
+  backdrop-filter: saturate(180%) blur(18px);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  border: 1px solid var(--ui-border);
+  box-shadow: var(--shadow-glass);
+}
+
+@supports not (backdrop-filter: blur(8px)) {
+  .glass-chrome {
+    background: var(--ui-surface);
+  }
+}
+
+/* Tactile button & interactive press physics (compositor-only) */
+.btn-tactile {
+  transition:
+    transform 220ms var(--ease-spring),
+    background-color 160ms var(--ease-apple),
+    border-color 160ms var(--ease-apple),
+    color 160ms var(--ease-apple),
+    box-shadow 220ms var(--ease-apple);
+}
+
+@media (hover: hover) {
+  .btn-tactile:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+}
+
+.btn-tactile:active:not(:disabled) {
+  transform: translateY(0.5px) scale(0.97);
+}
+
+.btn-tactile:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--ui-accent) 65%, transparent);
+  outline-offset: 2px;
+}
+
+/* Tactile note/feature card with quiet hairline & ambient lift */
+.living-card {
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-ambient);
+  transition: transform 260ms var(--ease-apple), box-shadow 260ms var(--ease-apple), border-color 220ms var(--ease-apple);
+}
+
+@media (hover: hover) {
+  .living-card:hover {
+    transform: translateY(-2.5px);
+    box-shadow: var(--shadow-lifted);
+    border-color: var(--ui-border-strong);
+  }
+}
+
+/* Subtle paper grain texture (desktop-only to protect 60fps mobile scrolling) */
+.paper-grain {
+  position: relative;
+  overflow: hidden;
+  contain: paint;
+}
+
+.paper-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+@media (max-width: 1023px), (pointer: coarse) {
+  .paper-grain::after {
+    content: none;
+    background-image: none;
+  }
+}
+
+/* Subtle living dot-grid atmosphere for open editorial canvases */
+.canvas-dot-grid {
+  background-image: radial-gradient(rgba(20, 18, 16, 0.075) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Directional panel transitions paired with useSlidingPill / useSlideDirection */
+@keyframes ui-slide-forward {
+  from { opacity: 0; transform: translate3d(14px, 0, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes ui-slide-backward {
+  from { opacity: 0; transform: translate3d(-14px, 0, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes ui-panel-enter {
+  from { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.99); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.anim-slide-forward { animation: ui-slide-forward 260ms var(--ease-apple) both; }
+.anim-slide-backward { animation: ui-slide-backward 260ms var(--ease-apple) both; }
+.anim-panel-enter { animation: ui-panel-enter 240ms var(--ease-apple) both; }
+
+/* Respect user motion preferences globally */
+@media (prefers-reduced-motion: reduce) {
+  .btn-tactile,
+  .living-card,
+  .anim-slide-forward,
+  .anim-slide-backward,
+  .anim-panel-enter {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

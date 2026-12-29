@@ -52,7 +52,11 @@ To check this skill into a specific repository for a team:
 | `references/layout-proportions-and-controls.md` | Desktop/mobile balance, card variety, proportion & empty-state audits, modern date/time/dropdown controls, and admin ergonomics |
 | `references/motion-assets-and-performance.md` | Curated open-source asset sourcing, spatial scene coherence, anti-collision rules, 60fps scroll budget, and smooth organic motion |
 | `references/copy-and-qa-protocol.md` | Zero-em-dash UX writing, anti-clutter hygiene, context-aware navigation, localhost dummy preview workflow, and visual QA checklist |
+| `references/direction-recipes.md` | 4 concrete living directions (Warm Paper, Apple-Clean Frost, Sunlit Botanical, Dark Obsidian) with exact palettes & typography |
 | `assets/DESIGN-TEMPLATE.md` | Reusable `DESIGN.md` starter template to lock visual identity across chat sessions |
+| `assets/living-surfaces.css` | Ready-to-copy CSS starter (`.glass-chrome`, `.btn-tactile`, `.living-card`, `.paper-grain`, `.num-mono`, slide keyframes) |
+| `assets/useSlidingPill.ts` | React hook for smooth sliding pill indicators & directional panel animations |
+| `assets/LottieInteractiveProp.tsx` | Micro-delight hover/tap interactive prop with speech bubble & replay trigger |
 
 ---
 
