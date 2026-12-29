@@ -25,7 +25,7 @@ Setiap skill berada di subfoldernya sendiri di dalam `skills/<skill-name>/` dan 
 </p>
 
 <p align="center">
-  <img src="./assets/previews/ui-directions-showcase.svg" alt="4 arah visual hidup dari living-ui-craft" width="100%" />
+  <img src="./assets/previews/ui-directions-showcase.svg" alt="5 arah visual hidup dari living-ui-craft" width="100%" />
 </p>
 
 ---
@@ -34,7 +34,7 @@ Setiap skill berada di subfoldernya sendiri di dalam `skills/<skill-name>/` dan 
 
 | Skill | Fokus | Ringkasan |
 | :--- | :--- | :--- |
-| [`living-ui-craft`](./skills/living-ui-craft/SKILL.md) | Desain UI/UX, Motion & Anti-Slop | Alur kerja UI/UX menyeluruh dengan template `PRODUCT.md` + `DESIGN.md`, 10 mode *steering* (`bolder`, `quieter`, `distill`, `harden`, `clarify`, `polish`), 4 resep visual hidup, starter CSS/TSX, scanner anti-slop statis tanpa LLM, dan QA localhost desktop/mobile. |
+| [`living-ui-craft`](./skills/living-ui-craft/SKILL.md) | Desain UI/UX, Motion & Anti-Slop | Alur kerja UI/UX menyeluruh dengan template `PRODUCT.md` + `DESIGN.md`, 10 mode *steering* (`bolder`, `quieter`, `distill`, `harden`, `clarify`, `polish`), 5 resep visual hidup, starter CSS/TSX, scanner anti-slop statis tanpa LLM, dan QA localhost desktop/mobile. |
 | [`engineering-discipline`](./skills/engineering-discipline/SKILL.md) | YAGNI, TDD & Lean Delivery | Disiplin rekayasa lintas-stack: tangga kompleksitas 6 tingkat (hapus/pakai ulang/stdlib sebelum dependensi baru tanpa mengorbankan keamanan), *scoping* sebelum ngoding, irisan TDD *Red-Green-Refactor*, dan tabel *anti-rationalization*. |
 | [`launch-video-studio`](./skills/launch-video-studio/SKILL.md) | Video Peluncuran & Kit Media Sosial | Alur produksi menyeluruh untuk video peluncuran produk/merek berdurasi 40–60 detik (beserta carousel `4:5`, sampul Reel `9:16`, dan Story loop mulus) menggunakan Remotion dan sintesis audio DSP Python berbasis UI produk nyata. |
 | [`motion-craft`](./skills/motion-craft/SKILL.md) | Motion Graphics Multi-Arketipe | Sistem arahan dan *kinetic craft* lintas-engine untuk 8 arketipe utama (UI morph, iklan brand-flip, editorial minimalis, lyric/AMV/pop 60fps, dunia kamera OS 3D, bumper LED panggung termasuk tirai palindrome `2:1`, film design-system prosedural, dan edit hybrid footage asli) plus bonus B-roll kolase kertas. Mendukung HyperFrames, Remotion, Motion Canvas, Revideo, Manim, GSAP/Playwright, Blender `bpy`, FFmpeg+Python, dan AE ExtendScript. |

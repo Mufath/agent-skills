@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="692" viewBox="0 0 1200 692" fill="none">
   <defs>
-    <linearGradient id="paperBg" x1="0" y1="0" x2="1200" y2="560" gradientUnits="userSpaceOnUse">
+    <linearGradient id="paperBg" x1="0" y1="0" x2="1200" y2="692" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#FAF8F5"/>
       <stop offset="55%" stop-color="#F5F5F7"/>
       <stop offset="100%" stop-color="#EEF4FF"/>
@@ -11,7 +11,7 @@
     </filter>
   </defs>
 
-  <rect width="1200" height="560" rx="28" fill="url(#paperBg)" stroke="#141210" stroke-opacity="0.08"/>
+  <rect width="1200" height="692" rx="28" fill="url(#paperBg)" stroke="#141210" stroke-opacity="0.08"/>
 
   <!-- Header -->
   <text x="38" y="46" font-family="Bricolage Grotesque, Plus Jakarta Sans, -apple-system, sans-serif" font-size="22" font-weight="700" fill="#141210" letter-spacing="-0.025em">Real &amp; Runnable Sample Outputs</text>
@@ -157,5 +157,35 @@
     <text x="20" y="144" font-family="JetBrains Mono, monospace" font-size="10" fill="#FBBF24">[GUARD] /careful + /freeze</text>
     <rect x="20" y="160" width="210" height="28" rx="9" fill="#064E3B"/>
     <text x="125" y="178" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#A7F3D0">AUDIT PASSED: 0 issues</text>
+  </g>
+
+  <!-- Spotlight Row: geospatial-web-map (NEW 11th skill) -->
+  <g transform="translate(38, 544)" filter="url(#lift)">
+    <rect width="1124" height="114" rx="22" fill="#FFFFFF" stroke="#000000" stroke-opacity="0.08"/>
+    <!-- Mini vector corridor map -->
+    <rect x="18" y="16" width="290" height="82" rx="14" fill="#F2F2F7" stroke="#000000" stroke-opacity="0.07"/>
+    <path d="M18 46 H308 M18 76 H308 M96 16 V98 M210 16 V98" stroke="#D1D5DB" stroke-width="1"/>
+    <path d="M38 78 C 88 76, 128 34, 186 42 S 246 66, 286 30" stroke="#059669" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <path d="M38 78 C 88 76, 128 34, 186 42 S 246 66, 286 30" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="4 6" fill="none" opacity="0.65"/>
+    <circle cx="136" cy="46" r="6" fill="#0A84FF" stroke="#FFFFFF" stroke-width="2"/>
+    <rect x="196" y="24" width="54" height="20" rx="10" fill="#0F172A"/>
+    <text x="223" y="38" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF">18.2</text>
+    <text x="30" y="90" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#64748B">[lng, lat] GeoJSON</text>
+
+    <!-- Middle summary -->
+    <rect x="334" y="20" width="150" height="22" rx="11" fill="#DCFCE7"/>
+    <text x="409" y="35" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#14532D">geospatial-web-map</text>
+    <rect x="494" y="20" width="46" height="22" rx="11" fill="#E0F2FE"/>
+    <text x="517" y="35" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" fill="#0369A1">NEW</text>
+    <text x="334" y="61" font-family="Plus Jakarta Sans, sans-serif" font-size="14.5" font-weight="700" fill="#1D1D1F">MapLibre, OSM Centerlines &amp; GeoJSON Validator</text>
+    <text x="334" y="80" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#57534E">Blocks swapped [lat, lng], OSRM U-turn spikes, unclosed</text>
+    <text x="334" y="95" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#57534E">rings, overlapping pins, and unguarded WebGL crashes.</text>
+
+    <!-- Right terminal output -->
+    <rect x="820" y="16" width="286" height="82" rx="14" fill="#0F172A"/>
+    <text x="836" y="37" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#93C5FD">node validate-geojson.mjs --strict</text>
+    <text x="836" y="56" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#4ADE80">[OK] [lng, lat] inside --bbox</text>
+    <text x="836" y="73" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#4ADE80">[OK] closed polygon rings</text>
+    <text x="836" y="90" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#FBBF24">[CHK] U-turn spike &gt; 155 deg</text>
   </g>
 </svg>
