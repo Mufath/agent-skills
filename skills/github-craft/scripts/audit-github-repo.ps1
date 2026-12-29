@@ -72,20 +72,39 @@ if ($RepoPath -ne "") {
         "^\.dev\.vars$",
         "\.db$",
         "\.sqlite3?$",
+        "\.exe$",
+        "\.dll$",
         "\.tsbuildinfo$",
         "(^|/)temp_[^/]+$"
       )
       $badHits = @()
+      $largeHits = @()
+      $hasShellScript = $false
+      $hasBatScript = $false
       foreach ($f in $tracked) {
+        if ($f -match "\.(sh|command)$") { $hasShellScript = $true }
+        if ($f -match "\.bat$") { $hasBatScript = $true }
         foreach ($pat in $badPatterns) {
           if ($f -match $pat) { $badHits += $f; break }
+        }
+        $localFile = Join-Path $fullPath $f
+        if (Test-Path -LiteralPath $localFile -PathType Leaf) {
+          $len = (Get-Item -LiteralPath $localFile).Length
+          if ($len -gt 52428800) { $largeHits += "$f ($([math]::Round($len / 1MB, 1)) MB)" }
         }
       }
       if ($badHits.Count -gt 0) {
         $sample = ($badHits | Select-Object -First 5) -join ", "
-        Add-Issue "Tracked bloat/secret/scratch files detected ($($badHits.Count)): $sample"
+        Add-Issue "Tracked bloat/secret/binary/scratch files detected ($($badHits.Count)): $sample"
       } else {
-        Add-Pass "No tracked node_modules, build outputs, local DBs, temp files, or .env files"
+        Add-Pass "No tracked node_modules, build outputs, local DBs, executables, temp files, or .env files"
+      }
+      if ($largeHits.Count -gt 0) {
+        $sample = ($largeHits | Select-Object -First 5) -join ", "
+        Add-Issue "Tracked files larger than 50 MB detected ($($largeHits.Count)): $sample"
+      }
+      if ($hasShellScript -and $hasBatScript -and -not (Test-Path (Join-Path $fullPath ".gitattributes"))) {
+        Add-Issue "Repo tracks both POSIX (.sh/.command) and Windows (.bat) scripts but lacks .gitattributes EOL pinning"
       }
 
       # Check disabled Next.js build gates
@@ -108,6 +127,47 @@ if ($RepoPath -ne "") {
       }
       if ($usesEnv -and -not $hasEnvExample) {
         Add-Issue "Repository uses environment variables in Prisma schema but lacks .env.example"
+      }
+
+      # Check SQL files for disabled Row Level Security
+      $rlsOffHits = @()
+      foreach ($f in ($tracked | Where-Object { $_ -match '\.sql$' })) {
+        if (-not (Test-Path $f)) { continue }
+        $lines = Get-Content $f
+        for ($i = 0; $i -lt $lines.Count; $i++) {
+          $line = $lines[$i]
+          if ($line -match '^\s*--') { continue }
+          if ($line -match '\bdisable\s+row\s+level\s+security\b') {
+            $rlsOffHits += "$f`:$($i + 1)"
+          }
+        }
+      }
+      if ($rlsOffHits.Count -gt 0) {
+        $sample = ($rlsOffHits | Select-Object -First 5) -join ", "
+        Add-Issue "SQL file disables Row Level Security ($($rlsOffHits.Count)): $sample"
+      }
+
+      # Check non-test source files for hardcoded default secret constants
+      $secretFallbackHits = @()
+      $srcFiles = $tracked | Where-Object {
+        $_ -match '\.(ts|tsx|js|jsx|mjs|cjs)$' -and
+        $_ -notmatch '(^|/)(examples?|tests?|__tests__|docs)/' -and
+        $_ -notmatch '\.(test|spec)\.'
+      }
+      foreach ($f in $srcFiles) {
+        if (-not (Test-Path $f)) { continue }
+        $lines = Get-Content $f
+        for ($i = 0; $i -lt $lines.Count; $i++) {
+          $line = $lines[$i]
+          if ($line -match '^\s*(//|\*)') { continue }
+          if ($line -match '\bDEFAULT_[A-Z0-9_]*(SECRET|API_KEY|PASSWORD|PIN)\s*=\s*[''"][^''"]+[''"]') {
+            $secretFallbackHits += "$f`:$($i + 1)"
+          }
+        }
+      }
+      if ($secretFallbackHits.Count -gt 0) {
+        $sample = ($secretFallbackHits | Select-Object -First 5) -join ", "
+        Add-Issue "Hardcoded default secret constant detected ($($secretFallbackHits.Count)): $sample"
       }
     } finally {
       Pop-Location

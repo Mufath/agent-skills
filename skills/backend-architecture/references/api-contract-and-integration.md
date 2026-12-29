@@ -10,6 +10,11 @@
 | **SSE (Server-Sent Events)** | One-way live streams (AI token streaming, progress updates, notifications) | Reconnects naturally over plain HTTP; simpler than WebSockets when client does not stream back |
 | **WebSockets** | Bidirectional low-latency interactions (chat, collaborative editing, multiplayer) | Stateful connection routing, heartbeats, sticky scaling/Redis pub-sub required |
 
+Realtime stream baseline (SSE / WebSockets):
+- **Single source of truth for event names:** export one shared `EVENTS as const` map imported by server emitters and client listeners (never rely on matching raw string literals like `'ITEM_UPDATED'` vs `'item_updated'`, which fail silently).
+- **Proxy-safe SSE & cleanup:** send `Cache-Control: no-cache, no-transform` and `X-Accel-Buffering: no`, send an initial snapshot plus periodic heartbeat pings, and clean up timers/subscriptions on disconnect/`cancel()`.
+- **No in-memory pub/sub on serverless:** a process-local `Map` breaks across multiple instances/lambdas; back fan-out with Postgres/Supabase Realtime, Redis pub/sub, or Durable Objects.
+
 ## 2. REST Design Conventions
 
 - **Resource-oriented plural nouns:** `/api/orders`, `/api/orders/:id`, `/api/orders/:id/items`. Use sub-resource actions (`POST /api/orders/:id/cancel`) for explicit state transitions rather than ambiguous `PATCH { status }` when side effects differ.
@@ -29,6 +34,7 @@
   { "success": false, "error": "Human-readable message", "code": "COOLDOWN_ACTIVE" }
   ```
   Never leak SQL fragments, stack traces, internal hostnames, or raw SDK errors in `error`. Return stable machine-readable `code` strings so clients branch cleanly without parsing prose.
+- **CSV / spreadsheet exports:** neutralize formula-injection prefixes (`=`, `+`, `-`, `@`, `\t`, `\r`) by prefixing a leading single quote (`'`) on untrusted text cells before quoting, and apply the same public DTO masking used by JSON APIs.
 
 ## 3. Pagination, Filtering & Sorting
 
@@ -81,3 +87,4 @@ Never call another API without guarding against slow hangs or cascading failures
 - Respect upstream `Retry-After` headers.
 - For flaky critical dependencies at Tier 3, add a lightweight **circuit breaker** (open after repeated consecutive failures, return graceful fallback / queue for later, half-open probe after cooldown).
 - Keep slow third-party calls **outside database transactions** so an upstream stall never locks DB connections.
+- **Post-response work on serverless:** never fire-and-forget dangling promises (`.catch(() => {})`) after returning a response; platforms may freeze or kill execution immediately. Use `waitUntil()`, a queue, or a transactional outbox instead.
