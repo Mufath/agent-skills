@@ -69,7 +69,11 @@ if ($RepoPath -ne "") {
         "^\.venv/",
         "^\.env$",
         "^\.env\.local$",
-        "^\.dev\.vars$"
+        "^\.dev\.vars$",
+        "\.db$",
+        "\.sqlite3?$",
+        "\.tsbuildinfo$",
+        "(^|/)temp_[^/]+$"
       )
       $badHits = @()
       foreach ($f in $tracked) {
@@ -79,9 +83,21 @@ if ($RepoPath -ne "") {
       }
       if ($badHits.Count -gt 0) {
         $sample = ($badHits | Select-Object -First 5) -join ", "
-        Add-Issue "Tracked bloat/secret files detected ($($badHits.Count)): $sample"
+        Add-Issue "Tracked bloat/secret/scratch files detected ($($badHits.Count)): $sample"
       } else {
-        Add-Pass "No tracked node_modules, build outputs, or .env files"
+        Add-Pass "No tracked node_modules, build outputs, local DBs, temp files, or .env files"
+      }
+
+      # Check disabled Next.js build gates
+      foreach ($cfg in @("next.config.ts", "next.config.mjs", "next.config.js")) {
+        if (Test-Path $cfg) {
+          $cfgText = Get-Content $cfg -Raw
+          if ($cfgText -match "ignoreBuildErrors\s*:\s*true|ignoreDuringBuilds\s*:\s*true") {
+            Add-Issue "$cfg disables TypeScript or ESLint build gates (ignoreBuildErrors/ignoreDuringBuilds)"
+          } else {
+            Add-Pass "$cfg keeps TypeScript and ESLint build gates enabled"
+          }
+        }
       }
 
       # Check env usage vs .env.example

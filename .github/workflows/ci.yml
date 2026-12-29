@@ -27,6 +27,7 @@ jobs:
           node --check skills/repo-diagram/scripts/validate-diagram.mjs
           node --check skills/living-ui-craft/scripts/anti-slop-scan.mjs
           node --check skills/geospatial-web-map/scripts/validate-geojson.mjs
+          node --check skills/business-ops-erp/scripts/erp-invariants.mjs
 
       - name: Verify skill frontmatter and README hygiene
         run: node scripts/verify-repo.mjs
@@ -37,6 +38,7 @@ jobs:
             skills/repo-diagram/scripts/validate-diagram.test.mjs \
             skills/living-ui-craft/scripts/anti-slop-scan.test.mjs \
             skills/geospatial-web-map/scripts/validate-geojson.test.mjs \
+            skills/business-ops-erp/scripts/erp-invariants.test.mjs \
             skills/cloudflare-edge-fullstack/examples/sample-d1.test.mjs
 
       - name: Validate interactive architecture explorer (strict)

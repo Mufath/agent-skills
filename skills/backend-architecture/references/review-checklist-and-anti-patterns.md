@@ -18,6 +18,7 @@ Run before scaffolding a new backend or major module:
 - [ ] **No external HTTP inside DB transactions:** Slow SDK/webhook calls moved outside `BEGIN...COMMIT`?
 - [ ] **Timeouts on outbound calls:** Every external `fetch`/SDK call has an explicit timeout?
 - [ ] **Atomic transitions & idempotency:** Concurrent clicks/retries cannot double-charge, double-strike, or duplicate records?
+- [ ] **Scoped writes & server-derived values:** Every read/write scopes by tenant/owner ID, totals/prices/discounts are recomputed server-side from authoritative records, and balances/stock decrement atomically inside the transaction?
 - [ ] **Safe errors & logging:** Generic client error envelope with stable `code`; structured server log without PII/secrets?
 - [ ] **Real-DB tests updated:** Migrations and edge cases tested against real SQLite/Postgres via one shared fixture?
 - [ ] **File size healthy:** Did any file bloat past ~500-800 lines with mixed responsibilities?
@@ -47,3 +48,6 @@ Run before scaffolding a new backend or major module:
 | **Drifted Test Fixtures** | Copy-pasting DB test setup/migration lists across files so old suites miss new constraints | Centralize into one shared harness that loads `migrations/*.sql` dynamically |
 | **Floats for Money** | Storing prices/balances as `REAL`/`DOUBLE`/`float` causing rounding drift | Store integer minor units (`amount_cents` / `amount_idr`) with explicit currency |
 | **ORM Leak / Over-Mocking** | Mocking every DB query call in unit tests instead of running real SQL migrations | Keep pure domain tests unit-level and test persistence against real SQLite/Postgres |
+| **Demo Auth Shortcut Leakage** | Storing raw user IDs in unsigned cookies, trusting client-sent `x-user-id` headers, or falling back to `findFirst()` when unauthenticated | Use opaque signed/hashed sessions, fail closed (`401`) on missing auth, and isolate dev preview accounts strictly behind dev-only guards |
+| **Unscoped Tenant Writes & Client-Trusted Totals** | Mutating records by ID alone (`where: { productId }`) without `tenantId`/`businessId`, or trusting client-submitted prices, discounts, and totals | Scope every query to the authenticated tenant/owner, recompute prices/totals from DB rows server-side, and guard decrements with atomic conditions |
+| **Free-Form String Status Drift** | Unconstrained `String` status columns causing silent casing bugs (`'Active'` vs `'ACTIVE'`, `'Received'` vs `'RECEIVED'`) | Define a single DB enum or shared `as const` union type imported across schema, services, API routes, and UI |

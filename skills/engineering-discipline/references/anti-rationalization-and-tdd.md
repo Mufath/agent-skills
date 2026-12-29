@@ -34,6 +34,9 @@ For purely cosmetic UI changes where unit tests add little value, replace step 1
 | "Looks close enough in code; no need to open the browser." | Visual bugs (clipping, hover contrast, overflow, broken curves) only show up rendered. Inspect it. |
 | "My threshold `if` branches look obvious; no need for boundary tests." | Identical return paths and silent dead-zones (e.g., `0.05 <= rms < 0.15` falling through to `pass`) slip past eyeballing. Test lower bound, dead-zone, upper bound, and override flags. |
 | "I'll paste this multi-thousand-line dataset straight into `.ts`." | Huge inline arrays bloat bundles, diffs, and editor load times. Store large static datasets as `.json`/`.geojson` under `public/data/` and load on demand. |
+| "I'll turn on `ignoreBuildErrors` / `ignoreDuringBuilds` to deploy faster." | Disabled build gates silently ship schema-vs-code mismatches and runtime crashes. Fix the type/lint errors instead of bypassing the gate. |
+| "The service module is written, so the feature is done (route can return mock data for now)." | Dead services create an illusion of completeness. Trace every module end-to-end from UI/API to storage, and never label random/mock outputs as real algorithms or AI. |
+| "I installed this helper library earlier; leaving it unused in `package.json` is harmless." | Unused dependencies bloat installs, lockfiles, and security advisories. Remove unused packages (or use them instead of hand-rolling fragile parsers like `split(',')` for CSV). |
 
 ## 4. Pre-Push & Runtime Resilience Baseline
 

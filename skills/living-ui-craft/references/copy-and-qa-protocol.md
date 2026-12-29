@@ -16,6 +16,7 @@ AI-written interfaces give themselves away instantly through punctuation, tone, 
    - Error states, validation hints, rate limits, and rejection reasons must stay calm, clear, and helpful, never blaming or scolding the user.
    - Use concrete, human-readable dates and times (e.g., `4 Juni 2026 pukul 14.30 WIB`).
 6. **Domain Truth Check:** Never invent fake school names, fake metrics, wrong feature descriptions (e.g., calling a manually moderated platform an "autobase" or "bot"), or unverified claims. Verify every proper noun against the actual codebase and user docs.
+7. **Real Wiring & Icon Consistency:** Wire dashboards to real backend endpoints when they exist (never ship static mock numbers or hardcoded notification badges as live state), and reuse the installed icon library instead of duplicated or semantically mismatched inline `<svg>` paths.
 
 ---
 
