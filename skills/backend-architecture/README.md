@@ -6,6 +6,18 @@ Built with **progressive disclosure**: `SKILL.md` acts as a crisp tier-based rou
 
 ---
 
+## Sample Output (Illustrative)
+
+Order Service sample pack filled from the 3 templates in `assets/` ([Blueprint](./examples/sample-architecture-blueprint.md) · [ADR-001](./examples/sample-adr-001-outbox.md) · [API Contract](./examples/sample-api-contract.md)):
+
+![backend-architecture sample pack preview](../../docs/previews/backend-architecture-sample.png)
+
+**Example Prompt -> Output:**
+- **Prompt:** `"Design a Tier 2 Order Service backend with atomic stock reservation, payment webhooks, and zero overselling."`
+- **What you get:** Tier-scoped Architecture Blueprint, ADR with options and revisit triggers, API Contract with AuthZ/ownership matrix and machine-readable error envelope, plus review checklists.
+
+---
+
 ## Installation
 
 ### Antigravity (Global - Available in All Projects)

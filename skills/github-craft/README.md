@@ -4,6 +4,18 @@ A global AI agent skill for maintaining **senior-grade GitHub professionalism, r
 
 ---
 
+## Sample Output
+
+Real output from running `scripts/audit-github-repo.ps1` on `Mufath/agent-skills` (raw log: [`examples/sample-audit-output.txt`](./examples/sample-audit-output.txt)):
+
+![github-craft real audit output](../../docs/previews/github-craft-audit.png)
+
+**Example Prompt -> Output:**
+- **Prompt:** `"Audit this repo before I push and make sure the README, metadata, and CI are clean."`
+- **What you get:** Pre-push `audit-github-repo.ps1` report, updated zero-em-dash bilingual README (`README.md` + `README.id.md`), `gh repo edit` metadata commands (description, 5-9 topics, `https://` homepage), and verified green-only GitHub Actions CI.
+
+---
+
 ## Installation
 
 ### Antigravity (Global - Available in All Projects)

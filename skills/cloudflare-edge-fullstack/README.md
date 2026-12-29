@@ -6,6 +6,18 @@ Distilled from real pre-release security audits and production lessons, organize
 
 ---
 
+## Sample Output (Illustrative)
+
+Real Node.js 22 `node:sqlite` execution against [`examples/migrations/0001_init.sql`](./examples/migrations/0001_init.sql) and [`examples/sample-d1.test.mjs`](./examples/sample-d1.test.mjs) (run locally with `node --test skills/cloudflare-edge-fullstack/examples/sample-d1.test.mjs`):
+
+![cloudflare-edge-fullstack D1 constraint test output](../../docs/previews/cloudflare-edge-d1-test.png)
+
+**Example Prompt -> Output:**
+- **Prompt:** `"Set up a Hono + D1 submission API with one active pending row per user and real SQLite tests."`
+- **What you get:** SQLite migration with `CHECK` / foreign keys / partial unique indexes, hardened auth/session/cache guards, and a shared `createTestD1()` harness running real `BEGIN / COMMIT / ROLLBACK` transactions.
+
+---
+
 ## Installation
 
 ### Antigravity (Global - Available in All Projects)

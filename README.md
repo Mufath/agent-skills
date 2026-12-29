@@ -33,6 +33,28 @@ Each skill lives in its own isolated subfolder under `skills/<skill-name>/` and 
 
 ---
 
+## Sample Outputs & Previews
+
+Want to judge what these skills produce before installing? Below are real executions and clearly labeled **illustrative samples** (not claims about older repositories):
+
+| Skill | Preview Type | Direct Links |
+| :--- | :--- | :--- |
+| `repo-diagram` | Live interactive explorer + 4 screenshots | [Live Demo](https://mufath.github.io/agent-skills/architecture-diagram.html) · [Previews](./skills/repo-diagram/README.md#live-preview) |
+| `github-craft` | Real `audit-github-repo.ps1` run on this repo | [Raw log](./skills/github-craft/examples/sample-audit-output.txt) · [Preview PNG](./docs/previews/github-craft-audit.png) |
+| `backend-architecture` | Illustrative Order Service sample pack | [Blueprint](./skills/backend-architecture/examples/sample-architecture-blueprint.md) · [ADR-001](./skills/backend-architecture/examples/sample-adr-001-outbox.md) · [API Contract](./skills/backend-architecture/examples/sample-api-contract.md) |
+| `cloudflare-edge-fullstack` | Runnable `node:sqlite` D1 constraint test | [Migration](./skills/cloudflare-edge-fullstack/examples/migrations/0001_init.sql) · [Test](./skills/cloudflare-edge-fullstack/examples/sample-d1.test.mjs) · [Preview PNG](./docs/previews/cloudflare-edge-d1-test.png) |
+| `apsi-srs-craft` | Monochrome BPMN 2.0 + SSOT/RTM sample | [SSOT & RTM](./skills/apsi-srs-craft/examples/sample-ssot-and-rtm.md) · [BPMN SVG](./skills/apsi-srs-craft/examples/sample-bpmn-monochrome.svg) · [Preview PNG](./docs/previews/apsi-srs-bpmn-monochrome.png) |
+
+| `github-craft` (Real Audit) | `backend-architecture` (Sample Pack) |
+| :---: | :---: |
+| [![github-craft audit preview](./docs/previews/github-craft-audit.png)](./skills/github-craft/README.md) | [![backend-architecture sample preview](./docs/previews/backend-architecture-sample.png)](./skills/backend-architecture/README.md) |
+| **`cloudflare-edge-fullstack` (`node:sqlite` Tests)** | **`apsi-srs-craft` (Monochrome BPMN 2.0)** |
+| [![cloudflare-edge-fullstack D1 test preview](./docs/previews/cloudflare-edge-d1-test.png)](./skills/cloudflare-edge-fullstack/README.md) | [![apsi-srs-craft monochrome BPMN preview](./docs/previews/apsi-srs-bpmn-monochrome.png)](./skills/apsi-srs-craft/README.md) |
+
+*(Previews for `living-ui-craft`, `interactive-story-web`, `motion-craft`, and `launch-video-studio` can be added next as interactive demos and short GIF/storyboard previews.)*
+
+---
+
 ## Repository Structure
 
 ```text
