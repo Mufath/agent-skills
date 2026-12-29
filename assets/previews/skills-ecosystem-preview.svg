@@ -1,18 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="392" viewBox="0 0 1200 392" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="448" viewBox="0 0 1200 448" fill="none">
   <defs>
     <filter id="card" x="-10%" y="-10%" width="120%" height="130%">
       <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#141210" flood-opacity="0.06"/>
     </filter>
   </defs>
 
-  <rect width="1200" height="392" rx="24" fill="#F5F5F7" stroke="#000000" stroke-opacity="0.08"/>
-  <text x="36" y="40" font-family="Bricolage Grotesque, Plus Jakarta Sans, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#1D1D1F" letter-spacing="-0.02em">14 Skills, 4 Focused Domains, Progressive Disclosure</text>
+  <rect width="1200" height="448" rx="24" fill="#F5F5F7" stroke="#000000" stroke-opacity="0.08"/>
+  <text x="36" y="40" font-family="Bricolage Grotesque, Plus Jakarta Sans, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#1D1D1F" letter-spacing="-0.02em">15 Skills, 4 Focused Domains, Progressive Disclosure</text>
 
   <!-- 4 domain columns -->
   <g transform="translate(36, 62)" filter="url(#card)">
-    <rect width="268" height="260" rx="18" fill="#FFFFFF" stroke="#000000" stroke-opacity="0.07"/>
-    <rect x="16" y="16" width="132" height="22" rx="11" fill="#FEF0C7"/>
-    <text x="82" y="31" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" fill="#92400E">UI, Story, Sim &amp; Maps</text>
+    <rect width="268" height="316" rx="18" fill="#FFFFFF" stroke="#000000" stroke-opacity="0.07"/>
+    <rect x="16" y="16" width="144" height="22" rx="11" fill="#FEF0C7"/>
+    <text x="88" y="31" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" fill="#92400E">UI, Story, Sim &amp; Spatial</text>
     <text x="16" y="66" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#1D1D1F">living-ui-craft</text>
     <text x="16" y="84" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#6E6E73">5 recipes, scanner, PRODUCT.md</text>
     <line x1="16" y1="98" x2="252" y2="98" stroke="#000000" stroke-opacity="0.06"/>
@@ -24,58 +24,61 @@
     <line x1="16" y1="202" x2="252" y2="202" stroke="#000000" stroke-opacity="0.06"/>
     <text x="16" y="222" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#1D1D1F">geospatial-web-map</text>
     <text x="16" y="240" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#6E6E73">MapLibre, OSM &amp; GeoJSON check</text>
+    <line x1="16" y1="254" x2="252" y2="254" stroke="#000000" stroke-opacity="0.06"/>
+    <text x="16" y="274" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#1D1D1F">spatial-360-twin</text>
+    <text x="16" y="292" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#6E6E73">360 tours, dollhouse &amp; routing</text>
   </g>
 
   <g transform="translate(322, 62)" filter="url(#card)">
-    <rect width="268" height="260" rx="18" fill="#FFFFFF" stroke="#000000" stroke-opacity="0.07"/>
+    <rect width="268" height="316" rx="18" fill="#FFFFFF" stroke="#000000" stroke-opacity="0.07"/>
     <rect x="16" y="16" width="174" height="22" rx="11" fill="#9EE2B4" fill-opacity="0.6"/>
     <text x="103" y="31" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" fill="#14532D">Architecture, Ops, AI &amp; Edge</text>
-    <text x="16" y="66" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#1D1D1F">backend-architecture</text>
-    <text x="16" y="84" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#6E6E73">7 guides + ADR / API templates</text>
-    <line x1="16" y1="98" x2="252" y2="98" stroke="#000000" stroke-opacity="0.06"/>
-    <text x="16" y="118" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#1D1D1F">llm-app-integration</text>
-    <text x="16" y="136" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#6E6E73">JSON guards, matching &amp; retry</text>
-    <line x1="16" y1="150" x2="252" y2="150" stroke="#000000" stroke-opacity="0.06"/>
-    <text x="16" y="170" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#1D1D1F">business-ops-erp</text>
-    <text x="16" y="188" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#6E6E73">Ledgers, ROP, MOQ &amp; CSV imports</text>
-    <line x1="16" y1="202" x2="252" y2="202" stroke="#000000" stroke-opacity="0.06"/>
-    <text x="16" y="222" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#1D1D1F">cloudflare-edge-fullstack</text>
-    <text x="16" y="240" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#6E6E73">Tier 1-3 Workers + D1 harness</text>
+    <text x="16" y="76" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#1D1D1F">backend-architecture</text>
+    <text x="16" y="95" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#6E6E73">7 guides + ADR / API templates</text>
+    <line x1="16" y1="114" x2="252" y2="114" stroke="#000000" stroke-opacity="0.06"/>
+    <text x="16" y="138" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#1D1D1F">llm-app-integration</text>
+    <text x="16" y="157" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#6E6E73">JSON guards, matching &amp; retry</text>
+    <line x1="16" y1="176" x2="252" y2="176" stroke="#000000" stroke-opacity="0.06"/>
+    <text x="16" y="200" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#1D1D1F">business-ops-erp</text>
+    <text x="16" y="219" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#6E6E73">Ledgers, ROP, MOQ &amp; CSV imports</text>
+    <line x1="16" y1="238" x2="252" y2="238" stroke="#000000" stroke-opacity="0.06"/>
+    <text x="16" y="262" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#1D1D1F">cloudflare-edge-fullstack</text>
+    <text x="16" y="281" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#6E6E73">Tier 1-3 Workers + D1 harness</text>
   </g>
 
   <g transform="translate(608, 62)" filter="url(#card)">
-    <rect width="268" height="260" rx="18" fill="#FFFFFF" stroke="#000000" stroke-opacity="0.07"/>
+    <rect width="268" height="316" rx="18" fill="#FFFFFF" stroke="#000000" stroke-opacity="0.07"/>
     <rect x="16" y="16" width="102" height="22" rx="11" fill="#D9D6FE"/>
     <text x="67" y="31" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" fill="#5B21B6">Motion &amp; Video</text>
-    <text x="16" y="96" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#1D1D1F">motion-craft</text>
-    <text x="16" y="116" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#6E6E73">8 archetypes + 112 CC0 SFX</text>
-    <line x1="16" y1="146" x2="252" y2="146" stroke="#000000" stroke-opacity="0.06"/>
-    <text x="16" y="180" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#1D1D1F">launch-video-studio</text>
-    <text x="16" y="200" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#6E6E73">Remotion launches &amp; IG kits</text>
+    <text x="16" y="114" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#1D1D1F">motion-craft</text>
+    <text x="16" y="135" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#6E6E73">8 archetypes + 112 CC0 SFX</text>
+    <line x1="16" y1="168" x2="252" y2="168" stroke="#000000" stroke-opacity="0.06"/>
+    <text x="16" y="206" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#1D1D1F">launch-video-studio</text>
+    <text x="16" y="227" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#6E6E73">Remotion launches &amp; IG kits</text>
   </g>
 
   <g transform="translate(894, 62)" filter="url(#card)">
-    <rect width="270" height="260" rx="18" fill="#FFFFFF" stroke="#000000" stroke-opacity="0.07"/>
+    <rect width="270" height="316" rx="18" fill="#FFFFFF" stroke="#000000" stroke-opacity="0.07"/>
     <rect x="16" y="16" width="128" height="22" rx="11" fill="#B9E6FE" fill-opacity="0.7"/>
     <text x="80" y="31" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" fill="#0C4A6E">Discipline, Docs &amp; Git</text>
-    <text x="16" y="82" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#1D1D1F">engineering-discipline</text>
-    <text x="16" y="128" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#1D1D1F">repo-diagram</text>
-    <text x="16" y="174" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#1D1D1F">apsi-srs-craft</text>
-    <text x="16" y="220" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#1D1D1F">github-craft</text>
-    <text x="254" y="82" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#6E6E73">YAGNI &amp; TDD</text>
-    <text x="254" y="128" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#6E6E73">ELK + validator</text>
-    <text x="254" y="174" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#6E6E73">Quarto + UML</text>
-    <text x="254" y="220" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#6E6E73">CI &amp; guardrails</text>
+    <text x="16" y="96" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#1D1D1F">engineering-discipline</text>
+    <text x="16" y="150" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#1D1D1F">repo-diagram</text>
+    <text x="16" y="204" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#1D1D1F">apsi-srs-craft</text>
+    <text x="16" y="258" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#1D1D1F">github-craft</text>
+    <text x="254" y="96" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#6E6E73">YAGNI &amp; TDD</text>
+    <text x="254" y="150" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#6E6E73">ELK + validator</text>
+    <text x="254" y="204" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#6E6E73">Quarto + UML</text>
+    <text x="254" y="258" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#6E6E73">CI &amp; guardrails</text>
   </g>
 
   <!-- Progressive disclosure strip -->
-  <rect x="36" y="340" width="1128" height="32" rx="16" fill="#FFFFFF" stroke="#000000" stroke-opacity="0.07"/>
-  <text x="64" y="360" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600" fill="#1D1D1F">1. Session Start</text>
-  <text x="162" y="360" font-family="JetBrains Mono, monospace" font-size="11" fill="#6E6E73">name + description only</text>
-  <text x="382" y="360" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#94A3B8">-&gt;</text>
-  <text x="418" y="360" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600" fill="#1D1D1F">2. Matched Task</text>
-  <text x="524" y="360" font-family="JetBrains Mono, monospace" font-size="11" fill="#6E6E73">load SKILL.md router</text>
-  <text x="720" y="360" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#94A3B8">-&gt;</text>
-  <text x="756" y="360" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600" fill="#1D1D1F">3. Relevant Phase</text>
-  <text x="870" y="360" font-family="JetBrains Mono, monospace" font-size="11" fill="#6E6E73">load references/ assets/ scripts/</text>
+  <rect x="36" y="396" width="1128" height="32" rx="16" fill="#FFFFFF" stroke="#000000" stroke-opacity="0.07"/>
+  <text x="64" y="416" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600" fill="#1D1D1F">1. Session Start</text>
+  <text x="162" y="416" font-family="JetBrains Mono, monospace" font-size="11" fill="#6E6E73">name + description only</text>
+  <text x="382" y="416" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#94A3B8">-&gt;</text>
+  <text x="418" y="416" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600" fill="#1D1D1F">2. Matched Task</text>
+  <text x="524" y="416" font-family="JetBrains Mono, monospace" font-size="11" fill="#6E6E73">load SKILL.md router</text>
+  <text x="720" y="416" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#94A3B8">-&gt;</text>
+  <text x="756" y="416" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600" fill="#1D1D1F">3. Relevant Phase</text>
+  <text x="870" y="416" font-family="JetBrains Mono, monospace" font-size="11" fill="#6E6E73">load references/ assets/ scripts/</text>
 </svg>
