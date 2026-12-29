@@ -43,6 +43,16 @@
       ]
     },
     {
+      "skill": "context-grounding",
+      "shouldTrigger": "I have a rough idea to improve my app and keep getting generic answers; read the repo first and ask at most 3 decisive questions before building a concrete brief.",
+      "shouldNotTrigger": "Fix this specific off-by-one bug in the pagination helper and re-run its unit test.",
+      "passCriteria": [
+        "Reads existing workspace facts before asking questions",
+        "Asks at most 3 sharp questions with recommended defaults instead of interrogating",
+        "Outputs a compact brief with Goal, Constraints, Assumptions, Non-Goals, and Done When"
+      ]
+    },
+    {
       "skill": "engineering-discipline",
       "shouldTrigger": "Before adding three new npm packages for this refactor, evaluate whether stdlib or existing repo helpers can solve it cleanly with minimal tests.",
       "shouldNotTrigger": "Generate a monochrome Draw.io BPMN 2.0 process diagram for a thesis report.",

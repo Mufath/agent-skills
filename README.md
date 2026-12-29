@@ -21,7 +21,7 @@ A curated collection of modular, production-tested AI agent skills for **Google 
 Each skill lives in its own isolated subfolder under `skills/<skill-name>/` and follows **progressive disclosure**: only its short `name` and `description` are exposed until a task explicitly needs it, so installing multiple skills does not waste context tokens on unrelated work.
 
 <p align="center">
-  <img src="./assets/previews/skills-ecosystem-preview.svg" alt="17 skills across 4 domains with progressive disclosure" width="100%" />
+  <img src="./assets/previews/skills-ecosystem-preview.svg" alt="18 skills across 4 domains with progressive disclosure" width="100%" />
 </p>
 
 <p align="center">
@@ -35,6 +35,7 @@ Each skill lives in its own isolated subfolder under `skills/<skill-name>/` and 
 | Skill | Focus | Summary |
 | :--- | :--- | :--- |
 | [`living-ui-craft`](./skills/living-ui-craft/SKILL.md) | UI/UX Design, Motion & Anti-Slop | End-to-end UI/UX workflow with `PRODUCT.md` + `DESIGN.md` templates, 10 steering modes (`bolder`, `quieter`, `distill`, `harden`, `clarify`, `polish`), 5 living visual recipes, CSS/TSX starter kits, a zero-LLM static anti-slop scanner, and desktop/mobile localhost QA. |
+| [`context-grounding`](./skills/context-grounding/SKILL.md) | Request Grounding & Briefs | Domain-agnostic micro-skill turning broad or vague requests into grounded briefs: reads workspace facts first, asks at most 3 decisive questions with defaults, defines non-goals/done-when, and persists truth in `CONTEXT.md`. |
 | [`engineering-discipline`](./skills/engineering-discipline/SKILL.md) | YAGNI, TDD & Lean Delivery | Cross-stack engineering discipline: 6-rung complexity ladder (skip/reuse/stdlib before dependencies while protecting auth & data safety), pre-code scoping, Red-Green-Refactor slices, and an anti-rationalization table. |
 | [`skill-distiller`](./skills/skill-distiller/SKILL.md) | Project-to-Skill Distillation | Meta-skill to extract universal, leak-free lessons from finished projects into existing skill patches or new tested skills: decision rubric (`Patch` vs `New` vs `Skip`), trigger disambiguation, and `check-skill-leaks.mjs` scanner (`--deny-terms`, local paths, secrets, em-dashes). |
 | [`launch-video-studio`](./skills/launch-video-studio/SKILL.md) | Launch Videos & Social Media Kits | End-to-end production workflow for 40–60s product and brand launch videos (plus cohesive `4:5` carousels, `9:16` Reel covers, and seamless Story loops) using Remotion and Python DSP audio synthesis grounded in real product UI. |
@@ -80,9 +81,10 @@ Judge what these skills produce before installing. Below are real script executi
 | `interactive-sim-game` | Pure sim engine, rules & scoring helpers | [Helpers](./skills/interactive-sim-game/scripts/sim-engine.mjs) · [Tests](./skills/interactive-sim-game/scripts/sim-engine.test.mjs) |
 | `llm-app-integration` | LLM JSON validation, matching & retry guards | [Helpers](./skills/llm-app-integration/scripts/llm-guards.mjs) · [Tests](./skills/llm-app-integration/scripts/llm-guards.test.mjs) |
 | `realtime-auction-queue` | Soft-close, ranking, masking & CSV safety | [Helpers](./skills/realtime-auction-queue/scripts/auction-queue.mjs) · [Tests](./skills/realtime-auction-queue/scripts/auction-queue.test.mjs) |
+| `context-grounding` | Clarification protocol + `CONTEXT.md` brief starter | [Protocol](./skills/context-grounding/references/clarification-and-brief-protocol.md) · [`CONTEXT.md`](./skills/context-grounding/assets/CONTEXT-BRIEF-TEMPLATE.md) |
 | `skill-distiller` | Leak & hygiene scanner + distillation rubric | [Scanner](./skills/skill-distiller/scripts/check-skill-leaks.mjs) · [Tests](./skills/skill-distiller/scripts/check-skill-leaks.test.mjs) |
 
-All **17/17 skills** ship with verifiable scripts, runnable samples, starter assets, golden prompt evals (`evals/golden-prompts.json`), or live browser demos hosted on GitHub Pages.
+All **18/18 skills** ship with verifiable scripts, runnable samples, starter assets, golden prompt evals (`evals/golden-prompts.json`), or live browser demos hosted on GitHub Pages.
 
 ---
 
@@ -112,6 +114,11 @@ agent-skills/
     │   ├── references/
     │   └── scripts/
     ├── cloudflare-edge-fullstack/
+    │   ├── SKILL.md
+    │   ├── README.md
+    │   ├── references/
+    │   └── assets/
+    ├── context-grounding/
     │   ├── SKILL.md
     │   ├── README.md
     │   ├── references/
@@ -213,18 +220,18 @@ flowchart TB
     skill_index["SKILL.md Index (skills/)"]
   end
 
-  subgraph layer_domains ["5 Skill Domains (17 Skills)"]
+  subgraph layer_domains ["5 Skill Domains (18 Skills)"]
     dom_ui["UI, Story & Sim (3)"]
     dom_spatial["Maps & 3D Twins (2)"]
     dom_motion["Motion & Video (2)"]
     dom_backend["Backend, AI & Ops (5)"]
-    dom_meta["Meta, Docs & Git (5)"]
+    dom_meta["Meta, Docs & Git (6)"]
   end
 
   subgraph layer_resources ["On-Demand Skill Layers"]
-    res_refs["References (17/17)"]
-    res_assets["Assets & Kits (9/17)"]
-    res_scripts["Validators & Tests (12/17)"]
+    res_refs["References (18/18)"]
+    res_assets["Assets & Kits (10/18)"]
+    res_scripts["Validators & Tests (12/18)"]
   end
 
   ext_runtimes["Global / Project Skills Dir"]
@@ -290,15 +297,15 @@ flowchart TB
 | Component | Layer | Repository Path(s) | Role |
 | :--- | :--- | :--- | :--- |
 | Installer & Docs | Infra | [`README.md`](https://github.com/Mufath/agent-skills/blob/main/README.md), [`README.id.md`](https://github.com/Mufath/agent-skills/blob/main/README.id.md), [`LICENSE`](https://github.com/Mufath/agent-skills/blob/main/LICENSE) | Bilingual setup instructions (`npx skills` and manual copy) |
-| SKILL.md Index | Infra | [`skills/`](https://github.com/Mufath/agent-skills/tree/main/skills) | Root container for all 17 isolated skill directories |
+| SKILL.md Index | Infra | [`skills/`](https://github.com/Mufath/agent-skills/tree/main/skills) | Root container for all 18 isolated skill directories |
 | UI, Story & Sim (3) | Backend | [`living-ui-craft`](https://github.com/Mufath/agent-skills/blob/main/skills/living-ui-craft/SKILL.md), [`interactive-story-web`](https://github.com/Mufath/agent-skills/blob/main/skills/interactive-story-web/SKILL.md), [`interactive-sim-game`](https://github.com/Mufath/agent-skills/blob/main/skills/interactive-sim-game/SKILL.md) | Interface craft, mobile Wrapped recaps, and decoupled browser simulation games |
 | Maps & 3D Twins (2) | Backend | [`geospatial-web-map`](https://github.com/Mufath/agent-skills/blob/main/skills/geospatial-web-map/SKILL.md), [`spatial-360-twin`](https://github.com/Mufath/agent-skills/blob/main/skills/spatial-360-twin/SKILL.md) | Outdoor MapLibre/GeoJSON maps and indoor 360 panoramic/dollhouse digital twins |
 | Motion & Video (2) | Backend | [`motion-craft`](https://github.com/Mufath/agent-skills/blob/main/skills/motion-craft/SKILL.md), [`launch-video-studio`](https://github.com/Mufath/agent-skills/blob/main/skills/launch-video-studio/SKILL.md) | Engine-agnostic motion archetypes, 112 CC0 SFX, and Remotion launch videos |
 | Backend, AI & Ops (5) | Backend | [`backend-architecture`](https://github.com/Mufath/agent-skills/blob/main/skills/backend-architecture/SKILL.md), [`llm-app-integration`](https://github.com/Mufath/agent-skills/blob/main/skills/llm-app-integration/SKILL.md), [`business-ops-erp`](https://github.com/Mufath/agent-skills/blob/main/skills/business-ops-erp/SKILL.md), [`realtime-auction-queue`](https://github.com/Mufath/agent-skills/blob/main/skills/realtime-auction-queue/SKILL.md), [`cloudflare-edge-fullstack`](https://github.com/Mufath/agent-skills/blob/main/skills/cloudflare-edge-fullstack/SKILL.md) | Backend blueprints, LLM/bot guardrails, ERP ledgers, live queues/auctions, and Cloudflare Workers/D1/DO |
-| Meta, Docs & Git (5) | Backend | [`engineering-discipline`](https://github.com/Mufath/agent-skills/blob/main/skills/engineering-discipline/SKILL.md), [`skill-distiller`](https://github.com/Mufath/agent-skills/blob/main/skills/skill-distiller/SKILL.md), [`repo-diagram`](https://github.com/Mufath/agent-skills/blob/main/skills/repo-diagram/SKILL.md), [`apsi-srs-craft`](https://github.com/Mufath/agent-skills/blob/main/skills/apsi-srs-craft/SKILL.md), [`github-craft`](https://github.com/Mufath/agent-skills/blob/main/skills/github-craft/SKILL.md) | YAGNI/TDD discipline, skill extraction/leak scanning, ELK diagrams, Quarto/UML specs, and GitHub CI/hygiene |
-| References Layer | Data | `skills/*/references/` | On-demand domain checklists and rules across all **17/17** skills |
-| Templates & Assets Layer | Data | `skills/*/assets/` | Reusable starters, `PRODUCT.md`/`DESIGN.md`, tokens, and HTML/Markdown kits (**9/17** skills) |
-| Validators & Scripts Layer | Infra | [`scripts/verify-repo.mjs`](https://github.com/Mufath/agent-skills/blob/main/scripts/verify-repo.mjs), `skills/*/scripts/` | Zero-dependency Node.js, PowerShell, and Python checks/helpers auto-discovered by CI (**12/17** skills) |
+| Meta, Docs & Git (6) | Backend | [`context-grounding`](https://github.com/Mufath/agent-skills/blob/main/skills/context-grounding/SKILL.md), [`engineering-discipline`](https://github.com/Mufath/agent-skills/blob/main/skills/engineering-discipline/SKILL.md), [`skill-distiller`](https://github.com/Mufath/agent-skills/blob/main/skills/skill-distiller/SKILL.md), [`repo-diagram`](https://github.com/Mufath/agent-skills/blob/main/skills/repo-diagram/SKILL.md), [`apsi-srs-craft`](https://github.com/Mufath/agent-skills/blob/main/skills/apsi-srs-craft/SKILL.md), [`github-craft`](https://github.com/Mufath/agent-skills/blob/main/skills/github-craft/SKILL.md) | Context grounding/briefs, YAGNI/TDD discipline, skill extraction/leak scanning, ELK diagrams, Quarto/UML specs, and GitHub CI/hygiene |
+| References Layer | Data | `skills/*/references/` | On-demand domain checklists and rules across all **18/18** skills |
+| Templates & Assets Layer | Data | `skills/*/assets/` | Reusable starters, `CONTEXT.md`/`PRODUCT.md`/`DESIGN.md`, tokens, and HTML/Markdown kits (**10/18** skills) |
+| Validators & Scripts Layer | Infra | [`scripts/verify-repo.mjs`](https://github.com/Mufath/agent-skills/blob/main/scripts/verify-repo.mjs), `skills/*/scripts/` | Zero-dependency Node.js, PowerShell, and Python checks/helpers auto-discovered by CI (**12/18** skills) |
 
 ---
 

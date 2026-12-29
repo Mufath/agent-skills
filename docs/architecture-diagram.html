@@ -608,13 +608,13 @@
   "repo": "Mufath/agent-skills",
   "branch": "main",
   "githubBaseUrl": "https://github.com/Mufath/agent-skills",
-  "summary": "Modular registry of 17 universal AI agent skills grouped into 5 scalable domains using progressive disclosure, deterministic zero-dependency validators, golden prompt evals, and auto-discovered CI.",
+  "summary": "Modular registry of 18 universal AI agent skills grouped into 5 scalable domains using progressive disclosure, deterministic zero-dependency validators, golden prompt evals, and auto-discovered CI.",
   "views": [
     {
       "id": "overview",
       "label": "Overview (L1)",
       "type": "flowchart",
-      "mermaid": "flowchart TB\n  actor_dev((\"Developer\"))\n  actor_agent((\"AI Agent\"))\n\n  subgraph layer_entry [\"Entry & Discovery\"]\n    npx_cli[\"Installer & Docs (README.md)\"]\n    skill_index[\"SKILL.md Index (skills/)\"]\n  end\n\n  subgraph layer_domains [\"5 Skill Domains (17 Skills)\"]\n    dom_ui[\"UI, Story & Sim (3)\"]\n    dom_spatial[\"Maps & 3D Twins (2)\"]\n    dom_motion[\"Motion & Video (2)\"]\n    dom_backend[\"Backend, AI & Ops (5)\"]\n    dom_meta[\"Meta, Docs & Git (5)\"]\n  end\n\n  subgraph layer_resources [\"On-Demand Skill Layers\"]\n    res_refs[\"References (17/17)\"]\n    res_assets[\"Assets & Kits (9/17)\"]\n    res_scripts[\"Validators & Tests (12/17)\"]\n  end\n\n  ext_runtimes[\"Global / Project Skills Dir\"]\n  ext_outputs[\"CI, Evals & Artifacts\"]\n\n  actor_dev -->|\"Installs\"| npx_cli\n  actor_agent -->|\"Scans metadata\"| skill_index\n  npx_cli -->|\"Copies folders\"| ext_runtimes\n  ext_runtimes -.->|\"Exposes index\"| skill_index\n\n  skill_index --> dom_ui\n  skill_index --> dom_spatial\n  skill_index --> dom_motion\n  skill_index --> dom_backend\n  skill_index --> dom_meta\n\n  dom_ui -.->|\"On-demand\"| res_refs\n  dom_ui -.->|\"Starters\"| res_assets\n  dom_ui -->|\"Scans & tests\"| res_scripts\n  dom_spatial -.->|\"On-demand\"| res_refs\n  dom_spatial -->|\"Geo/graph gate\"| res_scripts\n  dom_motion -.->|\"On-demand\"| res_refs\n  dom_motion -.->|\"SFX & kits\"| res_assets\n  dom_motion -->|\"DSP / analyzer\"| res_scripts\n  dom_backend -.->|\"On-demand\"| res_refs\n  dom_backend -.->|\"Templates\"| res_assets\n  dom_backend -->|\"Domain tests\"| res_scripts\n  dom_meta -.->|\"On-demand\"| res_refs\n  dom_meta -.->|\"Templates\"| res_assets\n  dom_meta -->|\"Audits & leaks\"| res_scripts\n\n  res_refs -->|\"Guides task\"| ext_outputs\n  res_assets -->|\"Templates output\"| ext_outputs\n  res_scripts -->|\"Blocks defects\"| ext_outputs\n\n  class actor_dev,actor_agent client\n  class npx_cli,skill_index,res_scripts infra\n  class dom_ui,dom_spatial,dom_motion,dom_backend,dom_meta backend\n  class res_refs,res_assets data\n  class ext_runtimes,ext_outputs external"
+      "mermaid": "flowchart TB\n  actor_dev((\"Developer\"))\n  actor_agent((\"AI Agent\"))\n\n  subgraph layer_entry [\"Entry & Discovery\"]\n    npx_cli[\"Installer & Docs (README.md)\"]\n    skill_index[\"SKILL.md Index (skills/)\"]\n  end\n\n  subgraph layer_domains [\"5 Skill Domains (18 Skills)\"]\n    dom_ui[\"UI, Story & Sim (3)\"]\n    dom_spatial[\"Maps & 3D Twins (2)\"]\n    dom_motion[\"Motion & Video (2)\"]\n    dom_backend[\"Backend, AI & Ops (5)\"]\n    dom_meta[\"Meta, Docs & Git (6)\"]\n  end\n\n  subgraph layer_resources [\"On-Demand Skill Layers\"]\n    res_refs[\"References (18/18)\"]\n    res_assets[\"Assets & Kits (10/18)\"]\n    res_scripts[\"Validators & Tests (12/18)\"]\n  end\n\n  ext_runtimes[\"Global / Project Skills Dir\"]\n  ext_outputs[\"CI, Evals & Artifacts\"]\n\n  actor_dev -->|\"Installs\"| npx_cli\n  actor_agent -->|\"Scans metadata\"| skill_index\n  npx_cli -->|\"Copies folders\"| ext_runtimes\n  ext_runtimes -.->|\"Exposes index\"| skill_index\n\n  skill_index --> dom_ui\n  skill_index --> dom_spatial\n  skill_index --> dom_motion\n  skill_index --> dom_backend\n  skill_index --> dom_meta\n\n  dom_ui -.->|\"On-demand\"| res_refs\n  dom_ui -.->|\"Starters\"| res_assets\n  dom_ui -->|\"Scans & tests\"| res_scripts\n  dom_spatial -.->|\"On-demand\"| res_refs\n  dom_spatial -->|\"Geo/graph gate\"| res_scripts\n  dom_motion -.->|\"On-demand\"| res_refs\n  dom_motion -.->|\"SFX & kits\"| res_assets\n  dom_motion -->|\"DSP / analyzer\"| res_scripts\n  dom_backend -.->|\"On-demand\"| res_refs\n  dom_backend -.->|\"Templates\"| res_assets\n  dom_backend -->|\"Domain tests\"| res_scripts\n  dom_meta -.->|\"On-demand\"| res_refs\n  dom_meta -.->|\"Templates\"| res_assets\n  dom_meta -->|\"Audits & leaks\"| res_scripts\n\n  res_refs -->|\"Guides task\"| ext_outputs\n  res_assets -->|\"Templates output\"| ext_outputs\n  res_scripts -->|\"Blocks defects\"| ext_outputs\n\n  class actor_dev,actor_agent client\n  class npx_cli,skill_index,res_scripts infra\n  class dom_ui,dom_spatial,dom_motion,dom_backend,dom_meta backend\n  class res_refs,res_assets data\n  class ext_runtimes,ext_outputs external"
     },
     {
       "id": "progressive_disclosure",
@@ -694,7 +694,7 @@
     "skill_index": {
       "label": "SKILL.md Index (skills/)",
       "layer": "infra",
-      "summary": "Top-level directory holding 17 isolated, self-contained skills discovered via SKILL.md frontmatter.",
+      "summary": "Top-level directory holding 18 isolated, self-contained skills discovered via SKILL.md frontmatter.",
       "paths": [
         {
           "path": "skills",
@@ -831,10 +831,14 @@
       }
     },
     "dom_meta": {
-      "label": "Meta, Docs & Git (5)",
+      "label": "Meta, Docs & Git (6)",
       "layer": "backend",
-      "summary": "Engineering workflow & tooling: engineering-discipline (YAGNI/TDD), skill-distiller (extract & leak-scan universal skills), repo-diagram (ELK + validator), apsi-srs-craft (Quarto + monochrome UML/BPMN), and github-craft (CI/hygiene/guardrails).",
+      "summary": "Workflow & meta tooling: context-grounding (briefs & clarification), engineering-discipline (YAGNI/TDD), skill-distiller (extract & leak-scan universal skills), repo-diagram (ELK + validator), apsi-srs-craft (Quarto + monochrome UML/BPMN), and github-craft (CI/hygiene/guardrails).",
       "paths": [
+        {
+          "path": "skills/context-grounding/SKILL.md",
+          "kind": "file"
+        },
         {
           "path": "skills/engineering-discipline/SKILL.md",
           "kind": "file"
@@ -868,9 +872,9 @@
       }
     },
     "res_refs": {
-      "label": "References (17/17)",
+      "label": "References (18/18)",
       "layer": "data",
-      "summary": "Deep domain checklists, syntax rules, steering vocabularies, and architecture standards across all 17 skills.",
+      "summary": "Deep domain checklists, clarification protocols, steering vocabularies, and architecture standards across all 18 skills.",
       "paths": [
         {
           "path": "skills/skill-distiller/references",
@@ -899,9 +903,9 @@
       }
     },
     "res_assets": {
-      "label": "Assets & Kits (9/17)",
+      "label": "Assets & Kits (10/18)",
       "layer": "data",
-      "summary": "Reusable starters, PRODUCT/DESIGN templates, HTML explorer, CSS/TSX kits, D1 test harness, and Quarto/Draw.io templates.",
+      "summary": "Reusable starters, CONTEXT/PRODUCT/DESIGN templates, HTML explorer, CSS/TSX kits, D1 test harness, and Quarto/Draw.io templates.",
       "paths": [
         {
           "path": "skills/repo-diagram/assets",
@@ -929,7 +933,7 @@
       }
     },
     "res_scripts": {
-      "label": "Validators & Tests (12/17)",
+      "label": "Validators & Tests (12/18)",
       "layer": "infra",
       "summary": "Zero-dependency Node.js, PowerShell, and Python helpers/validators automatically discovered and tested in GitHub Actions CI.",
       "paths": [

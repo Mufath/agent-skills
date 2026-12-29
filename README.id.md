@@ -21,7 +21,7 @@ Koleksi kurasi *AI agent skills* modular yang telah teruji produksi untuk **Goog
 Setiap skill berada di subfoldernya sendiri di dalam `skills/<skill-name>/` dan menerapkan prinsip **progressive disclosure**: hanya `name` dan `description` singkat yang dimuat saat awal sesi sampai tugas benar-benar membutuhkannya, sehingga memasang banyak skill tidak memboroskan token konteks.
 
 <p align="center">
-  <img src="./assets/previews/skills-ecosystem-preview.svg" alt="17 skill dalam 4 domain dengan progressive disclosure" width="100%" />
+  <img src="./assets/previews/skills-ecosystem-preview.svg" alt="18 skill dalam 4 domain dengan progressive disclosure" width="100%" />
 </p>
 
 <p align="center">
@@ -35,6 +35,7 @@ Setiap skill berada di subfoldernya sendiri di dalam `skills/<skill-name>/` dan 
 | Skill | Fokus | Ringkasan |
 | :--- | :--- | :--- |
 | [`living-ui-craft`](./skills/living-ui-craft/SKILL.md) | Desain UI/UX, Motion & Anti-Slop | Alur kerja UI/UX menyeluruh dengan template `PRODUCT.md` + `DESIGN.md`, 10 mode *steering* (`bolder`, `quieter`, `distill`, `harden`, `clarify`, `polish`), 5 resep visual hidup, starter CSS/TSX, scanner anti-slop statis tanpa LLM, dan QA localhost desktop/mobile. |
+| [`context-grounding`](./skills/context-grounding/SKILL.md) | Penguatan Konteks & Brief | Skill mikro lintas domain untuk mengubah request umum/kabur menjadi *brief* konkret: baca fakta workspace dulu, tanya maks 3 pertanyaan tajam ber-rekomendasi, tetapkan *non-goals*/*done-when*, dan simpan ke `CONTEXT.md`. |
 | [`engineering-discipline`](./skills/engineering-discipline/SKILL.md) | YAGNI, TDD & Lean Delivery | Disiplin rekayasa lintas-stack: tangga kompleksitas 6 tingkat (hapus/pakai ulang/stdlib sebelum dependensi baru tanpa mengorbankan keamanan), *scoping* sebelum ngoding, irisan TDD *Red-Green-Refactor*, dan tabel *anti-rationalization*. |
 | [`skill-distiller`](./skills/skill-distiller/SKILL.md) | Ekstraksi Proyek ke Skill | Meta-skill untuk mengekstrak pelajaran universal bebas kebocoran dari proyek selesai menjadi patch skill lama atau skill baru teruji: rubrik (`Patch` vs `New` vs `Skip`), disambiguasi trigger, dan scanner `check-skill-leaks.mjs` (`--deny-terms`, path lokal, secret, em-dash). |
 | [`launch-video-studio`](./skills/launch-video-studio/SKILL.md) | Video Peluncuran & Kit Media Sosial | Alur produksi menyeluruh untuk video peluncuran produk/merek berdurasi 40–60 detik (beserta carousel `4:5`, sampul Reel `9:16`, dan Story loop mulus) menggunakan Remotion dan sintesis audio DSP Python berbasis UI produk nyata. |
@@ -80,9 +81,10 @@ Ingin melihat kualitas hasil tiap skill sebelum memasangnya? Berikut eksekusi sk
 | `interactive-sim-game` | Engine simulasi murni, aturan & skor | [Helpers](./skills/interactive-sim-game/scripts/sim-engine.mjs) · [Tests](./skills/interactive-sim-game/scripts/sim-engine.test.mjs) |
 | `llm-app-integration` | Guard validasi JSON LLM, matching & retry | [Helpers](./skills/llm-app-integration/scripts/llm-guards.mjs) · [Tests](./skills/llm-app-integration/scripts/llm-guards.test.mjs) |
 | `realtime-auction-queue` | Soft-close, ranking, masking & keamanan CSV | [Helpers](./skills/realtime-auction-queue/scripts/auction-queue.mjs) · [Tests](./skills/realtime-auction-queue/scripts/auction-queue.test.mjs) |
+| `context-grounding` | Protokol klarifikasi + starter `CONTEXT.md` | [Protokol](./skills/context-grounding/references/clarification-and-brief-protocol.md) · [`CONTEXT.md`](./skills/context-grounding/assets/CONTEXT-BRIEF-TEMPLATE.md) |
 | `skill-distiller` | Scanner kebocoran/kebersihan + rubrik ekstraksi | [Scanner](./skills/skill-distiller/scripts/check-skill-leaks.mjs) · [Tests](./skills/skill-distiller/scripts/check-skill-leaks.test.mjs) |
 
-Seluruh **17/17 skill** dilengkapi skrip terverifikasi, contoh runnable, starter asset, *golden prompt evals* (`evals/golden-prompts.json`), atau demo browser interaktif di GitHub Pages.
+Seluruh **18/18 skill** dilengkapi skrip terverifikasi, contoh runnable, starter asset, *golden prompt evals* (`evals/golden-prompts.json`), atau demo browser interaktif di GitHub Pages.
 
 ---
 
@@ -112,6 +114,11 @@ agent-skills/
     │   ├── references/
     │   └── scripts/
     ├── cloudflare-edge-fullstack/
+    │   ├── SKILL.md
+    │   ├── README.md
+    │   ├── references/
+    │   └── assets/
+    ├── context-grounding/
     │   ├── SKILL.md
     │   ├── README.md
     │   ├── references/
@@ -213,18 +220,18 @@ flowchart TB
     skill_index["SKILL.md Index (skills/)"]
   end
 
-  subgraph layer_domains ["5 Skill Domains (17 Skills)"]
+  subgraph layer_domains ["5 Skill Domains (18 Skills)"]
     dom_ui["UI, Story & Sim (3)"]
     dom_spatial["Maps & 3D Twins (2)"]
     dom_motion["Motion & Video (2)"]
     dom_backend["Backend, AI & Ops (5)"]
-    dom_meta["Meta, Docs & Git (5)"]
+    dom_meta["Meta, Docs & Git (6)"]
   end
 
   subgraph layer_resources ["On-Demand Skill Layers"]
-    res_refs["References (17/17)"]
-    res_assets["Assets & Kits (9/17)"]
-    res_scripts["Validators & Tests (12/17)"]
+    res_refs["References (18/18)"]
+    res_assets["Assets & Kits (10/18)"]
+    res_scripts["Validators & Tests (12/18)"]
   end
 
   ext_runtimes["Global / Project Skills Dir"]
@@ -290,15 +297,15 @@ flowchart TB
 | Komponen | Lapisan | Path Repositori | Peran |
 | :--- | :--- | :--- | :--- |
 | Installer & Dokumentasi | Infra | [`README.md`](https://github.com/Mufath/agent-skills/blob/main/README.md), [`README.id.md`](https://github.com/Mufath/agent-skills/blob/main/README.id.md), [`LICENSE`](https://github.com/Mufath/agent-skills/blob/main/LICENSE) | Panduan instalasi dwibahasa (`npx skills` dan salin manual) |
-| Indeks SKILL.md | Infra | [`skills/`](https://github.com/Mufath/agent-skills/tree/main/skills) | Direktori utama untuk seluruh 17 skill terisolasi |
+| Indeks SKILL.md | Infra | [`skills/`](https://github.com/Mufath/agent-skills/tree/main/skills) | Direktori utama untuk seluruh 18 skill terisolasi |
 | UI, Story & Sim (3) | Backend | [`living-ui-craft`](https://github.com/Mufath/agent-skills/blob/main/skills/living-ui-craft/SKILL.md), [`interactive-story-web`](https://github.com/Mufath/agent-skills/blob/main/skills/interactive-story-web/SKILL.md), [`interactive-sim-game`](https://github.com/Mufath/agent-skills/blob/main/skills/interactive-sim-game/SKILL.md) | Desain antarmuka, rekap web interaktif, dan game simulasi browser |
 | Maps & 3D Twins (2) | Backend | [`geospatial-web-map`](https://github.com/Mufath/agent-skills/blob/main/skills/geospatial-web-map/SKILL.md), [`spatial-360-twin`](https://github.com/Mufath/agent-skills/blob/main/skills/spatial-360-twin/SKILL.md) | Peta geospasial luar ruang dan tur 360 derajat / dollhouse 3D |
 | Motion & Video (2) | Backend | [`motion-craft`](https://github.com/Mufath/agent-skills/blob/main/skills/motion-craft/SKILL.md), [`launch-video-studio`](https://github.com/Mufath/agent-skills/blob/main/skills/launch-video-studio/SKILL.md) | Arketipe motion graphics, 112 CC0 SFX, dan video peluncuran Remotion |
 | Backend, AI & Ops (5) | Backend | [`backend-architecture`](https://github.com/Mufath/agent-skills/blob/main/skills/backend-architecture/SKILL.md), [`llm-app-integration`](https://github.com/Mufath/agent-skills/blob/main/skills/llm-app-integration/SKILL.md), [`business-ops-erp`](https://github.com/Mufath/agent-skills/blob/main/skills/business-ops-erp/SKILL.md), [`realtime-auction-queue`](https://github.com/Mufath/agent-skills/blob/main/skills/realtime-auction-queue/SKILL.md), [`cloudflare-edge-fullstack`](https://github.com/Mufath/agent-skills/blob/main/skills/cloudflare-edge-fullstack/SKILL.md) | Blueprint backend, guardrails LLM/bot, ledger ERP, lelang/antrean live, dan Cloudflare Workers/D1/DO |
-| Meta, Docs & Git (5) | Backend | [`engineering-discipline`](https://github.com/Mufath/agent-skills/blob/main/skills/engineering-discipline/SKILL.md), [`skill-distiller`](https://github.com/Mufath/agent-skills/blob/main/skills/skill-distiller/SKILL.md), [`repo-diagram`](https://github.com/Mufath/agent-skills/blob/main/skills/repo-diagram/SKILL.md), [`apsi-srs-craft`](https://github.com/Mufath/agent-skills/blob/main/skills/apsi-srs-craft/SKILL.md), [`github-craft`](https://github.com/Mufath/agent-skills/blob/main/skills/github-craft/SKILL.md) | Disiplin YAGNI/TDD, ekstraksi & scanner skill, diagram ELK, Quarto/UML, dan CI/hygiene GitHub |
-| Lapisan Referensi | Data | `skills/*/references/` | Daftar periksa dan aturan domain sesuai kebutuhan (**17/17** skill) |
-| Lapisan Template & Aset | Data | `skills/*/assets/` | Starter, `PRODUCT.md`/`DESIGN.md`, token, dan template HTML/Markdown (**9/17** skill) |
-| Lapisan Validator & Skrip | Infra | [`scripts/verify-repo.mjs`](https://github.com/Mufath/agent-skills/blob/main/scripts/verify-repo.mjs), `skills/*/scripts/` | Skrip validasi/otomasi Node.js, PowerShell, dan Python yang ditemukan otomatis oleh CI (**12/17** skill) |
+| Meta, Docs & Git (6) | Backend | [`context-grounding`](https://github.com/Mufath/agent-skills/blob/main/skills/context-grounding/SKILL.md), [`engineering-discipline`](https://github.com/Mufath/agent-skills/blob/main/skills/engineering-discipline/SKILL.md), [`skill-distiller`](https://github.com/Mufath/agent-skills/blob/main/skills/skill-distiller/SKILL.md), [`repo-diagram`](https://github.com/Mufath/agent-skills/blob/main/skills/repo-diagram/SKILL.md), [`apsi-srs-craft`](https://github.com/Mufath/agent-skills/blob/main/skills/apsi-srs-craft/SKILL.md), [`github-craft`](https://github.com/Mufath/agent-skills/blob/main/skills/github-craft/SKILL.md) | Penguatan konteks/brief, disiplin YAGNI/TDD, ekstraksi & scanner skill, diagram ELK, Quarto/UML, dan CI/hygiene GitHub |
+| Lapisan Referensi | Data | `skills/*/references/` | Daftar periksa dan aturan domain sesuai kebutuhan (**18/18** skill) |
+| Lapisan Template & Aset | Data | `skills/*/assets/` | Starter, `CONTEXT.md`/`PRODUCT.md`/`DESIGN.md`, token, dan template HTML/Markdown (**10/18** skill) |
+| Lapisan Validator & Skrip | Infra | [`scripts/verify-repo.mjs`](https://github.com/Mufath/agent-skills/blob/main/scripts/verify-repo.mjs), `skills/*/scripts/` | Skrip validasi/otomasi Node.js, PowerShell, dan Python yang ditemukan otomatis oleh CI (**12/18** skill) |
 
 ---
 
