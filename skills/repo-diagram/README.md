@@ -8,13 +8,9 @@ Works for GitHub READMEs, technical design docs, onboarding walkthroughs, PR arc
 
 ## Live Preview
 
-Try the generated output directly without installing: **[Open Interactive Architecture Explorer](https://mufath.github.io/agent-skills/architecture-diagram.html)** (rendered from this repository itself).
+Try the generated output directly without installing: **[Open Interactive Architecture Explorer](https://mufath.github.io/agent-skills/architecture-diagram.html)** (rendered from this repository itself, verified with `scripts/validate-diagram.mjs`).
 
-| Light Paper (`Overview L1`) | Dark Slate (`Overview L1`) |
-| :---: | :---: |
-| [![Light Paper overview preview](../../docs/previews/repo-diagram-light.png)](https://mufath.github.io/agent-skills/architecture-diagram.html) | [![Dark Slate overview preview](../../docs/previews/repo-diagram-dark.png)](https://mufath.github.io/agent-skills/architecture-diagram.html) |
-| **Click-to-Inspect Drawer** | **Sequence Flow (`L2`)** |
-| [![Inspector drawer preview](../../docs/previews/repo-diagram-drawer.png)](https://mufath.github.io/agent-skills/architecture-diagram.html) | [![L2 sequence preview](../../docs/previews/repo-diagram-sequence.png)](https://mufath.github.io/agent-skills/architecture-diagram.html) |
+[![Apple-clean Light Frost and Dark Slate preview of the interactive repo-diagram explorer](../../assets/previews/interactive-explorer-preview.svg)](https://mufath.github.io/agent-skills/architecture-diagram.html)
 
 ---
 

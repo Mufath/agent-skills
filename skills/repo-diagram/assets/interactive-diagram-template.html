@@ -137,7 +137,7 @@
       pointer-events: none;
       opacity: 0;
       will-change: transform, width;
-      transition: transform 320ms var(--ease-spring), width 280ms var(--ease-spring), height 220ms var(--ease-apple), opacity 160ms var(--ease-apple);
+      transition: transform 260ms var(--ease-apple), width 260ms var(--ease-apple), height 200ms var(--ease-apple), opacity 160ms var(--ease-apple);
     }
 
     .tab-btn {
@@ -922,6 +922,7 @@
 
       fillChips(document.getElementById('drawer-in'), document.getElementById('drawer-in-wrap'), info.connections?.in);
       fillChips(document.getElementById('drawer-out'), document.getElementById('drawer-out-wrap'), info.connections?.out);
+      drawer.style.top = `${Math.ceil((topbar ? topbar.getBoundingClientRect().bottom : 64) + 12)}px`;
       drawer.classList.add('open');
       drawer.setAttribute('aria-hidden', 'false');
       highlightSelection();
@@ -1061,12 +1062,16 @@
       const pill = tabsEl.querySelector('.tab-pill');
       const active = tabsEl.querySelector('.tab-btn[aria-selected="true"]');
       if (!pill || !active) return;
+      const parentRect = tabsEl.getBoundingClientRect();
+      const activeRect = active.getBoundingClientRect();
+      const left = activeRect.left - parentRect.left - tabsEl.clientLeft;
+      const top = activeRect.top - parentRect.top - tabsEl.clientTop;
       pill.style.transition = animate
-        ? 'transform 320ms var(--ease-spring), width 280ms var(--ease-spring), height 220ms var(--ease-apple), opacity 160ms var(--ease-apple)'
+        ? 'transform 260ms var(--ease-apple), width 260ms var(--ease-apple), height 200ms var(--ease-apple), opacity 160ms var(--ease-apple)'
         : 'none';
-      pill.style.width = `${active.offsetWidth}px`;
-      pill.style.height = `${active.offsetHeight}px`;
-      pill.style.transform = `translate3d(${active.offsetLeft}px, ${active.offsetTop}px, 0)`;
+      pill.style.width = `${activeRect.width}px`;
+      pill.style.height = `${activeRect.height}px`;
+      pill.style.transform = `translate3d(${left}px, ${top}px, 0)`;
       pill.style.opacity = '1';
     }
 
@@ -1110,7 +1115,14 @@
       }
     }
 
-    window.addEventListener('resize', () => updateTabPill(false), { passive: true });
+    function syncChromeOffsets() {
+      updateTabPill(false);
+      if (drawer.classList.contains('open')) {
+        drawer.style.top = `${Math.ceil((topbar ? topbar.getBoundingClientRect().bottom : 64) + 12)}px`;
+      }
+    }
+
+    window.addEventListener('resize', syncChromeOffsets, { passive: true });
 
     viewport.addEventListener('pointerdown', (ev) => {
       if (ev.target.closest('.interactive-node')) return;

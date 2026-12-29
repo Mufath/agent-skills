@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" fill="none">
+  <defs>
+    <linearGradient id="stageBg" x1="0" y1="0" x2="1200" y2="440" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5F5F7"/>
+      <stop offset="50%" stop-color="#EAECEF"/>
+      <stop offset="100%" stop-color="#E5E9F0"/>
+    </linearGradient>
+    <filter id="winShadow" x="-8%" y="-10%" width="116%" height="128%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#0F172A" flood-opacity="0.14"/>
+    </filter>
+    <filter id="pillFloat" x="-10%" y="-20%" width="120%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#0F172A" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="440" rx="28" fill="url(#stageBg)" stroke="#000000" stroke-opacity="0.08"/>
+
+  <!-- Left window: Light Frost (Apple-clean explorer) -->
+  <g transform="translate(34, 34)" filter="url(#winShadow)">
+    <rect width="586" height="372" rx="20" fill="#FAF8F5" stroke="#000000" stroke-opacity="0.1"/>
+    <!-- Floating frosted glass topbar -->
+    <g filter="url(#pillFloat)">
+      <rect x="16" y="14" width="554" height="38" rx="19" fill="#FFFFFF" fill-opacity="0.92" stroke="#000000" stroke-opacity="0.08"/>
+      <circle cx="36" cy="33" r="4.5" fill="#0071E3"/>
+      <text x="48" y="37" font-family="Bricolage Grotesque, Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#1D1D1F">agent-skills</text>
+      <!-- Sliding segmented pill -->
+      <rect x="148" y="21" width="232" height="24" rx="12" fill="#F2F2F7"/>
+      <rect x="150" y="23" width="76" height="20" rx="10" fill="#FFFFFF"/>
+      <text x="188" y="36.5" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700" fill="#1D1D1F">Overview</text>
+      <text x="266" y="36.5" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="500" fill="#6E6E73">Sequence</text>
+      <text x="342" y="36.5" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="500" fill="#6E6E73">Anatomy</text>
+      <!-- Export buttons -->
+      <rect x="478" y="22" width="44" height="22" rx="11" fill="#0071E3"/>
+      <text x="500" y="36.5" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="600" fill="#FFFFFF">PNG</text>
+      <rect x="526" y="22" width="36" height="22" rx="11" fill="#F5F5F7" stroke="#000000" stroke-opacity="0.08"/>
+      <text x="544" y="36.5" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="600" fill="#1D1D1F">PDF</text>
+    </g>
+
+    <!-- Orthogonal ELK diagram preview -->
+    <circle cx="118" cy="96" r="18" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
+    <text x="118" y="99.5" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="700" fill="#0C4A6E">Dev</text>
+    <circle cx="290" cy="96" r="18" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
+    <text x="290" y="99.5" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="700" fill="#0C4A6E">Agent</text>
+
+    <!-- Orthogonal arrows -->
+    <path d="M118 114 V142" stroke="#475569" stroke-width="1.4"/>
+    <path d="M290 114 V142" stroke="#475569" stroke-width="1.4"/>
+
+    <!-- Layer boxes -->
+    <rect x="44" y="142" width="320" height="58" rx="12" fill="#F3EFE8" stroke="#CBD5E1"/>
+    <rect x="62" y="154" width="128" height="34" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/>
+    <text x="126" y="175" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#1E293B">README &amp; Docs</text>
+    <rect x="218" y="154" width="128" height="34" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/>
+    <text x="282" y="175" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#1E293B">SKILL.md Index</text>
+
+    <!-- Orthogonal bus to 3 skills -->
+    <path d="M282 188 V212 H96 V230 M220 212 V230 M282 212 H344 V230" stroke="#475569" stroke-width="1.35" fill="none"/>
+
+    <rect x="40" y="230" width="112" height="40" rx="8" fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.3"/>
+    <text x="96" y="253" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#1E1B4B">living-ui-craft</text>
+    <rect x="164" y="230" width="112" height="40" rx="8" fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.3"/>
+    <text x="220" y="253" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#1E1B4B">repo-diagram</text>
+    <rect x="288" y="230" width="112" height="40" rx="8" fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.3"/>
+    <text x="344" y="253" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#1E1B4B">discipline</text>
+
+    <path d="M96 270 V294 H220 V308 M220 270 V308 M344 270 V294 H220" stroke="#64748B" stroke-width="1.2" stroke-dasharray="4 3" fill="none"/>
+    <rect x="132" y="308" width="176" height="36" rx="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.4"/>
+    <text x="220" y="329" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#14532D">references / assets / scripts</text>
+
+    <!-- Slide-in Inspector Drawer -->
+    <g filter="url(#pillFloat)">
+      <rect x="414" y="70" width="156" height="284" rx="16" fill="#FFFFFF" stroke="#000000" stroke-opacity="0.09"/>
+      <rect x="428" y="86" width="54" height="18" rx="9" fill="#E0E7FF"/>
+      <text x="455" y="98.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#3730A3">backend</text>
+      <text x="428" y="126" font-family="Bricolage Grotesque, sans-serif" font-size="13.5" font-weight="700" fill="#1D1D1F">repo-diagram</text>
+      <text x="428" y="144" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" fill="#6E6E73">Verified ELK diagrams</text>
+      <text x="428" y="157" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" fill="#6E6E73">&amp; JSON-IR validator.</text>
+      <line x1="428" y1="172" x2="556" y2="172" stroke="#000000" stroke-opacity="0.07"/>
+      <text x="428" y="192" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="700" fill="#1D1D1F">Mapped Paths</text>
+      <rect x="428" y="202" width="128" height="22" rx="6" fill="#F5F5F7"/>
+      <text x="436" y="216" font-family="JetBrains Mono, monospace" font-size="8.2" fill="#334155">SKILL.md</text>
+      <rect x="428" y="230" width="128" height="22" rx="6" fill="#F5F5F7"/>
+      <text x="436" y="244" font-family="JetBrains Mono, monospace" font-size="8.2" fill="#334155">validate-diagram.mjs</text>
+      <rect x="428" y="286" width="128" height="24" rx="12" fill="#ECFDF5" stroke="#16A34A" stroke-opacity="0.25"/>
+      <text x="492" y="301.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#15803D">0 path errors</text>
+    </g>
+  </g>
+
+  <!-- Right window: Dark Obsidian (ER / Sequence + State preview) -->
+  <g transform="translate(642, 34)" filter="url(#winShadow)">
+    <rect width="524" height="372" rx="20" fill="#0F172A" stroke="#334155"/>
+    <rect x="16" y="14" width="492" height="38" rx="19" fill="#1E293B" fill-opacity="0.92" stroke="#475569"/>
+    <circle cx="36" cy="33" r="4.5" fill="#38BDF8"/>
+    <text x="48" y="37" font-family="Bricolage Grotesque, sans-serif" font-size="11.5" font-weight="700" fill="#F1F5F9">Dark Slate Mode</text>
+    <rect x="378" y="22" width="60" height="22" rx="11" fill="#0F172A" stroke="#475569"/>
+    <text x="408" y="36.5" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="600" fill="#E2E8F0">Light</text>
+    <rect x="444" y="22" width="52" height="22" rx="11" fill="#38BDF8"/>
+    <text x="470" y="36.5" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700" fill="#0F172A">SVG</text>
+
+    <!-- L2 Sequence mini preview -->
+    <text x="28" y="76" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#94A3B8">L2 Progressive Disclosure Sequence</text>
+    <rect x="28" y="88" width="90" height="24" rx="7" fill="#0C4A6E" stroke="#38BDF8"/>
+    <text x="73" y="103.5" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="700" fill="#E0F2FE">AI Agent</text>
+    <rect x="166" y="88" width="110" height="24" rx="7" fill="#312E81" stroke="#818CF8"/>
+    <text x="221" y="103.5" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="700" fill="#E0E7FF">Frontmatter</text>
+    <rect x="324" y="88" width="170" height="24" rx="7" fill="#14532D" stroke="#4ADE80"/>
+    <text x="409" y="103.5" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="700" fill="#DCFCE7">references/ + scripts/</text>
+
+    <line x1="73" y1="112" x2="73" y2="232" stroke="#475569" stroke-dasharray="3 3"/>
+    <line x1="221" y1="112" x2="221" y2="232" stroke="#475569" stroke-dasharray="3 3"/>
+    <line x1="409" y1="112" x2="409" y2="232" stroke="#475569" stroke-dasharray="3 3"/>
+
+    <line x1="73" y1="138" x2="217" y2="138" stroke="#38BDF8" stroke-width="1.5"/>
+    <text x="145" y="133" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#CBD5E1">1. read metadata</text>
+    <line x1="221" y1="168" x2="77" y2="168" stroke="#818CF8" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="149" y="163" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#CBD5E1">2. match skill</text>
+    <line x1="73" y1="198" x2="405" y2="198" stroke="#4ADE80" stroke-width="1.5"/>
+    <text x="239" y="193" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#DCFCE7">3. load on demand + validate</text>
+
+    <!-- Bottom smooth Bezier state card -->
+    <rect x="28" y="252" width="468" height="98" rx="14" fill="#1E293B" stroke="#334155"/>
+    <text x="44" y="274" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#94A3B8">Deterministic Fail-Closed Pipeline</text>
+    <rect x="44" y="292" width="112" height="34" rx="10" fill="#0C4A6E" stroke="#38BDF8"/>
+    <text x="100" y="313" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="#E0F2FE">JSON-IR</text>
+    <path d="M156 309 C 176 309, 178 309, 198 309" stroke="#64748B" stroke-width="1.8" fill="none"/>
+    <rect x="198" y="292" width="132" height="34" rx="10" fill="#14532D" stroke="#4ADE80"/>
+    <text x="264" y="313" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="#DCFCE7">validate.mjs</text>
+    <path d="M330 309 C 350 309, 352 309, 372 309" stroke="#64748B" stroke-width="1.8" fill="none"/>
+    <rect x="372" y="292" width="108" height="34" rx="10" fill="#312E81" stroke="#818CF8"/>
+    <text x="426" y="313" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="#E0E7FF">ELK Render</text>
+  </g>
+</svg>

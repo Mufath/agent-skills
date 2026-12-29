@@ -8,7 +8,7 @@ A global AI agent skill for maintaining **senior-grade GitHub professionalism, r
 
 Real output from running `scripts/audit-github-repo.ps1` on `Mufath/agent-skills` (raw log: [`examples/sample-audit-output.txt`](./examples/sample-audit-output.txt)):
 
-![github-craft real audit output](../../docs/previews/github-craft-audit.png)
+![Sample outputs bento showcase](../../assets/previews/sample-outputs-showcase.svg)
 
 **Example Prompt -> Output:**
 - **Prompt:** `"Audit this repo before I push and make sure the README, metadata, and CI are clean."`

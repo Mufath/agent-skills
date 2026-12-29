@@ -10,7 +10,9 @@ Distilled from real multi-project iterative UI/UX sessions: escaping both generi
 
 Compare the same release-tracker UI as generic AI slop vs crafted with `living-ui-craft`: **[Open Interactive Before/After Demo](https://mufath.github.io/agent-skills/demos/living-ui-craft-compare.html)**
 
-[![living-ui-craft before vs after preview](../../docs/previews/living-ui-craft-before-after.png)](https://mufath.github.io/agent-skills/demos/living-ui-craft-compare.html)
+[![living-ui-craft 4 living visual directions](../../assets/previews/ui-directions-showcase.svg)](https://mufath.github.io/agent-skills/demos/living-ui-craft-compare.html)
+
+**New tools included:** [`assets/PRODUCT-TEMPLATE.md`](./assets/PRODUCT-TEMPLATE.md), [`references/steering-vocabulary.md`](./references/steering-vocabulary.md), and [`scripts/anti-slop-scan.mjs`](./scripts/anti-slop-scan.mjs) (`node skills/living-ui-craft/scripts/anti-slop-scan.mjs <dir>`).
 
 **Example Prompt -> Output:**
 - **Prompt:** `"Redesign this dashboard screen so it drops the neon AI-slop look and keeps warm editorial hierarchy."`

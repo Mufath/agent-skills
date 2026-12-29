@@ -20,7 +20,7 @@ A curated collection of modular, production-tested AI agent skills for **Google 
 Each skill lives in its own isolated subfolder under `skills/<skill-name>/` and follows **progressive disclosure**: only its short `name` and `description` are exposed until a task explicitly needs it, so installing multiple skills does not waste context tokens on unrelated work.
 
 <p align="center">
-  <img src="./assets/previews/skills-ecosystem-preview.svg" alt="9 skills across 4 domains with progressive disclosure" width="100%" />
+  <img src="./assets/previews/skills-ecosystem-preview.svg" alt="10 skills across 4 domains with progressive disclosure" width="100%" />
 </p>
 
 <p align="center">
@@ -33,12 +33,13 @@ Each skill lives in its own isolated subfolder under `skills/<skill-name>/` and 
 
 | Skill | Focus | Summary |
 | :--- | :--- | :--- |
-| [`living-ui-craft`](./skills/living-ui-craft/SKILL.md) | UI/UX Design, Motion & Anti-Slop | End-to-end UI/UX workflow for web apps, landing pages, admin dashboards, widgets, and custom themes. Prevents both generic AI slop and sterile monochrome "unslop" templates, enforcing reference fidelity, zero-seam color flow, modern interactive controls, 60fps scroll performance, and localhost visual QA. |
+| [`living-ui-craft`](./skills/living-ui-craft/SKILL.md) | UI/UX Design, Motion & Anti-Slop | End-to-end UI/UX workflow with `PRODUCT.md` + `DESIGN.md` templates, 10 steering modes (`bolder`, `quieter`, `distill`, `harden`, `clarify`, `polish`), 4 living visual recipes, CSS/TSX starter kits, a zero-LLM static anti-slop scanner, and desktop/mobile localhost QA. |
+| [`engineering-discipline`](./skills/engineering-discipline/SKILL.md) | YAGNI, TDD & Lean Delivery | Cross-stack engineering discipline: 6-rung complexity ladder (skip/reuse/stdlib before dependencies while protecting auth & data safety), pre-code scoping, Red-Green-Refactor slices, and an anti-rationalization table. |
 | [`launch-video-studio`](./skills/launch-video-studio/SKILL.md) | Launch Videos & Social Media Kits | End-to-end production workflow for 40–60s product and brand launch videos (plus cohesive `4:5` carousels, `9:16` Reel covers, and seamless Story loops) using Remotion and Python DSP audio synthesis grounded in real product UI. |
 | [`motion-craft`](./skills/motion-craft/SKILL.md) | Multi-Archetype Motion Graphics | Engine-agnostic direction and kinetic craft system across 8 curated archetypes (UI morphs, brand-flip ads, restrained editorial, 60fps lyric/AMV/pop edits, 3D OS camera worlds, stage LED bumpers including `2:1` palindrome curtains, procedural design-system films, and real-footage hybrid edits) plus bonus paper-collage B-roll. Works with HyperFrames, Remotion, Motion Canvas, Revideo, Manim, GSAP/Playwright, Blender `bpy`, FFmpeg+Python, and AE ExtendScript. |
-| [`repo-diagram`](./skills/repo-diagram/SKILL.md) | Interactive Codebase Diagrams | GitDiagram-style clickable architecture diagrams from any codebase or system spec: verified node-to-path mapping, L1/L2/L3 zoom budgeting, strict Mermaid syntax safety, accessible `classDef` palettes, and a standalone pan/zoom HTML explorer with search, inspector drawer, dark mode, and SVG export. |
+| [`repo-diagram`](./skills/repo-diagram/SKILL.md) | Interactive Codebase Diagrams | GitDiagram-style clickable architecture diagrams from any codebase or system spec: verified node-to-path mapping, fail-closed `validate-diagram.mjs` JSON-IR validator, L1/L2/L3 zoom budgeting, strict Mermaid syntax safety, and an Apple-clean ELK pan/zoom HTML explorer with search, inspector drawer, dark mode, and SVG/PNG/PDF export. |
 | [`apsi-srs-craft`](./skills/apsi-srs-craft/SKILL.md) | Formal APSI & SRS/BRD Reports | Publication-ready Information Systems Analysis & Design (APSI) and SRS/BRD documentation using Quarto Book (`.qmd` to `.docx`/`.pdf`), locked SSOT Registry traceability, `[AS-BUILT]` vs `[PLANNED PATCH]` audits, RTM matrices, and strict monochrome OMG UML 2.5 / BPMN 2.0 Draw.io diagrams. |
-| [`github-craft`](./skills/github-craft/SKILL.md) | GitHub Hygiene, Docs & CI | End-to-end GitHub professionalism workflow: repo metadata, zero-em-dash bilingual READMEs, `.gitignore`/secret hygiene, Conventional Commits, hardened green-only CI/CD workflows, and automated PowerShell repo/profile audits. |
+| [`github-craft`](./skills/github-craft/SKILL.md) | GitHub Hygiene, Guardrails & CI | End-to-end GitHub professionalism workflow: repo metadata, zero-em-dash bilingual READMEs, `.gitignore`/secret hygiene, Conventional Commits, hardened green-only CI/CD workflows, `/careful` & `/freeze` safety guardrails, and automated PowerShell repo/profile audits. |
 | [`backend-architecture`](./skills/backend-architecture/SKILL.md) | Backend Design & Architecture | Comprehensive, framework-agnostic backend architecture system across 7 references and 3 templates: risk-scoped tiers (MVP to modular monolith to async workers), stack/DB selection, state machines, API contracts, webhooks, OWASP API security, queues/outbox, observability, and anti-pattern checklists. |
 | [`cloudflare-edge-fullstack`](./skills/cloudflare-edge-fullstack/SKILL.md) | Edge Backend, Security & D1 | Risk-scoped (Tier 1 MVP to Tier 3 high-trust) architecture for single-origin Cloudflare Workers, Hono, D1 (Drizzle ORM), and static frontends: opt-in blind-identity auth, hashed sessions, Edge Cache safety, SQLite constraints, defensive webhooks/uploads/Web Push, and shared `node:sqlite` D1 testing. |
 | [`interactive-story-web`](./skills/interactive-story-web/SKILL.md) | Interactive Web Stories & Recaps | Mobile-first, fullscreen interactive web recaps ("Wrapped" style): chapter pacing, anti-skip reveals, deterministic `Mulberry32` minigames, gesture-gated audio with SFX auto-ducking, GPU-compositor backdrops, offline avatars, and privacy-safe Canvas share cards. |
@@ -47,31 +48,26 @@ Each skill lives in its own isolated subfolder under `skills/<skill-name>/` and 
 
 ## Sample Outputs & Previews
 
-Want to judge what these skills produce before installing? Below are real executions and clearly labeled **illustrative samples** (not claims about older repositories):
+<p align="center">
+  <img src="./assets/previews/sample-outputs-showcase.svg" alt="Living bento preview of real and runnable outputs across all 10 skills" width="100%" />
+</p>
 
-| Skill | Preview Type | Direct Links |
+Judge what these skills produce before installing. Below are real script executions, interactive demos, and clearly labeled **illustrative samples**:
+
+| Skill | Artifact / Check | Direct Links |
 | :--- | :--- | :--- |
-| `repo-diagram` | Live interactive explorer + 4 screenshots | [Live Demo](https://mufath.github.io/agent-skills/architecture-diagram.html) · [Previews](./skills/repo-diagram/README.md#live-preview) |
-| `github-craft` | Real `audit-github-repo.ps1` run on this repo | [Raw log](./skills/github-craft/examples/sample-audit-output.txt) · [Preview PNG](./docs/previews/github-craft-audit.png) |
+| `repo-diagram` | Apple-clean ELK explorer + JSON-IR validator | [Live Demo](https://mufath.github.io/agent-skills/architecture-diagram.html) · [Validator](./skills/repo-diagram/scripts/validate-diagram.mjs) |
+| `living-ui-craft` | Before vs After demo + `anti-slop-scan.mjs` | [Live Demo](https://mufath.github.io/agent-skills/demos/living-ui-craft-compare.html) · [Scanner](./skills/living-ui-craft/scripts/anti-slop-scan.mjs) · [`PRODUCT.md`](./skills/living-ui-craft/assets/PRODUCT-TEMPLATE.md) |
+| `engineering-discipline` | 6-rung YAGNI ladder + TDD & anti-rationalization | [Ladder](./skills/engineering-discipline/references/complexity-ladder.md) · [TDD & Table](./skills/engineering-discipline/references/anti-rationalization-and-tdd.md) |
+| `github-craft` | Real `audit-github-repo.ps1` + safety guardrails | [Raw log](./skills/github-craft/examples/sample-audit-output.txt) · [Guardrails](./skills/github-craft/references/safety-guardrails-and-hooks.md) |
 | `backend-architecture` | Illustrative Order Service sample pack | [Blueprint](./skills/backend-architecture/examples/sample-architecture-blueprint.md) · [ADR-001](./skills/backend-architecture/examples/sample-adr-001-outbox.md) · [API Contract](./skills/backend-architecture/examples/sample-api-contract.md) |
-| `cloudflare-edge-fullstack` | Runnable `node:sqlite` D1 constraint test | [Migration](./skills/cloudflare-edge-fullstack/examples/migrations/0001_init.sql) · [Test](./skills/cloudflare-edge-fullstack/examples/sample-d1.test.mjs) · [Preview PNG](./docs/previews/cloudflare-edge-d1-test.png) |
-| `apsi-srs-craft` | Monochrome BPMN 2.0 + SSOT/RTM sample | [SSOT & RTM](./skills/apsi-srs-craft/examples/sample-ssot-and-rtm.md) · [BPMN SVG](./skills/apsi-srs-craft/examples/sample-bpmn-monochrome.svg) · [Preview PNG](./docs/previews/apsi-srs-bpmn-monochrome.png) |
-| `living-ui-craft` | Interactive Before vs After demo | [Live Demo](https://mufath.github.io/agent-skills/demos/living-ui-craft-compare.html) · [Preview PNG](./docs/previews/living-ui-craft-before-after.png) |
-| `interactive-story-web` | Playable 4-chapter story + Canvas PNG | [Live Demo](https://mufath.github.io/agent-skills/demos/interactive-story-demo.html) · [Preview PNG](./docs/previews/interactive-story-web-preview.png) |
-| `motion-craft` | Live easing curves + CC0 SFX rack | [Live Demo](https://mufath.github.io/agent-skills/demos/motion-craft-explorer.html) · [Preview PNG](./docs/previews/motion-craft-easing-preview.png) |
-| `launch-video-studio` | Interactive 45s launch storyboard | [Live Demo](https://mufath.github.io/agent-skills/demos/launch-video-storyboard.html) · [Preview PNG](./docs/previews/launch-video-studio-storyboard.png) |
+| `cloudflare-edge-fullstack` | Runnable `node:sqlite` D1 constraint test | [Migration](./skills/cloudflare-edge-fullstack/examples/migrations/0001_init.sql) · [Test](./skills/cloudflare-edge-fullstack/examples/sample-d1.test.mjs) |
+| `apsi-srs-craft` | Monochrome BPMN 2.0 + SSOT/RTM sample | [SSOT & RTM](./skills/apsi-srs-craft/examples/sample-ssot-and-rtm.md) · [BPMN SVG](./skills/apsi-srs-craft/examples/sample-bpmn-monochrome.svg) |
+| `interactive-story-web` | Playable 4-chapter story + Canvas PNG | [Live Demo](https://mufath.github.io/agent-skills/demos/interactive-story-demo.html) · [Audio](./skills/interactive-story-web/assets/story-audio.ts) |
+| `motion-craft` | Live easing curves + 112 CC0 SFX rack | [Live Demo](https://mufath.github.io/agent-skills/demos/motion-craft-explorer.html) · [SFX](./skills/motion-craft/assets/audio/) |
+| `launch-video-studio` | Interactive 45s launch storyboard | [Live Demo](https://mufath.github.io/agent-skills/demos/launch-video-storyboard.html) · [Primitives](./skills/launch-video-studio/assets/StudioPrimitives.tsx) |
 
-| `github-craft` (Real Audit) | `backend-architecture` (Sample Pack) |
-| :---: | :---: |
-| [![github-craft audit preview](./docs/previews/github-craft-audit.png)](./skills/github-craft/README.md) | [![backend-architecture sample preview](./docs/previews/backend-architecture-sample.png)](./skills/backend-architecture/README.md) |
-| **`cloudflare-edge-fullstack` (`node:sqlite` Tests)** | **`apsi-srs-craft` (Monochrome BPMN 2.0)** |
-| [![cloudflare-edge-fullstack D1 test preview](./docs/previews/cloudflare-edge-d1-test.png)](./skills/cloudflare-edge-fullstack/README.md) | [![apsi-srs-craft monochrome BPMN preview](./docs/previews/apsi-srs-bpmn-monochrome.png)](./skills/apsi-srs-craft/README.md) |
-| **`living-ui-craft` (Before vs After Demo)** | **`interactive-story-web` (Story & Share Card)** |
-| [![living-ui-craft before vs after preview](./docs/previews/living-ui-craft-before-after.png)](https://mufath.github.io/agent-skills/demos/living-ui-craft-compare.html) | [![interactive-story-web demo preview](./docs/previews/interactive-story-web-preview.png)](https://mufath.github.io/agent-skills/demos/interactive-story-demo.html) |
-| **`motion-craft` (Easing & SFX Explorer)** | **`launch-video-studio` (45s Storyboard)** |
-| [![motion-craft easing explorer preview](./docs/previews/motion-craft-easing-preview.png)](https://mufath.github.io/agent-skills/demos/motion-craft-explorer.html) | [![launch-video-studio storyboard preview](./docs/previews/launch-video-studio-storyboard.png)](https://mufath.github.io/agent-skills/demos/launch-video-storyboard.html) |
-
-All **9/9 skills** now ship with verifiable previews, runnable samples, or live browser demos hosted on GitHub Pages.
+All **10/10 skills** ship with verifiable scripts, runnable samples, starter assets, or live browser demos hosted on GitHub Pages.
 
 ---
 
@@ -100,6 +96,10 @@ agent-skills/
     │   ├── README.md
     │   ├── references/
     │   └── assets/
+    ├── engineering-discipline/
+    │   ├── SKILL.md
+    │   ├── README.md
+    │   └── references/
     ├── github-craft/
     │   ├── SKILL.md
     │   ├── README.md
@@ -109,7 +109,8 @@ agent-skills/
     ├── interactive-story-web/
     │   ├── SKILL.md
     │   ├── README.md
-    │   └── references/
+    │   ├── references/
+    │   └── assets/
     ├── launch-video-studio/
     │   ├── SKILL.md
     │   ├── README.md
@@ -120,7 +121,8 @@ agent-skills/
     │   ├── SKILL.md
     │   ├── README.md
     │   ├── references/
-    │   └── assets/
+    │   ├── assets/
+    │   └── scripts/
     ├── motion-craft/
     │   ├── SKILL.md
     │   ├── README.md
@@ -131,7 +133,8 @@ agent-skills/
         ├── SKILL.md
         ├── README.md
         ├── references/
-        └── assets/
+        ├── assets/
+        └── scripts/
 ```
 
 ---
@@ -144,11 +147,11 @@ Try the live [Interactive Architecture Explorer](https://mufath.github.io/agent-
 
 ### Interactive Output Previews (`repo-diagram`)
 
-| Light Paper (`Overview L1`) | Dark Slate (`Overview L1`) |
-| :---: | :---: |
-| [![Light Paper overview preview](./docs/previews/repo-diagram-light.png)](https://mufath.github.io/agent-skills/architecture-diagram.html) | [![Dark Slate overview preview](./docs/previews/repo-diagram-dark.png)](https://mufath.github.io/agent-skills/architecture-diagram.html) |
-| **Click-to-Inspect Drawer (`repo-diagram`)** | **Sequence Flow (`Progressive Disclosure L2`)** |
-| [![Inspector drawer preview](./docs/previews/repo-diagram-drawer.png)](https://mufath.github.io/agent-skills/architecture-diagram.html) | [![L2 sequence preview](./docs/previews/repo-diagram-sequence.png)](https://mufath.github.io/agent-skills/architecture-diagram.html) |
+<p align="center">
+  <a href="https://mufath.github.io/agent-skills/architecture-diagram.html">
+    <img src="./assets/previews/interactive-explorer-preview.svg" alt="Apple-clean Light Frost and Dark Slate preview of the interactive repo-diagram explorer" width="100%" />
+  </a>
+</p>
 
 ```mermaid
 flowchart TB
@@ -173,7 +176,8 @@ flowchart TB
     sk_apsi["apsi-srs-craft (SKILL.md)"]
   end
 
-  subgraph layer_devtools ["Diagrams & GitHub Skills"]
+  subgraph layer_devtools ["Discipline, Diagrams & Git"]
+    sk_disc["engineering-discipline (SKILL.md)"]
     sk_diagram["repo-diagram (SKILL.md)"]
     sk_github["github-craft (SKILL.md)"]
   end
@@ -181,11 +185,11 @@ flowchart TB
   subgraph layer_resources ["On-Demand Skill Layers"]
     res_refs["References (references/)"]
     res_assets["Templates & Assets (assets/)"]
-    res_scripts["Helper Scripts (scripts/)"]
+    res_scripts["Validators & Scripts (scripts/)"]
   end
 
   ext_runtimes["Global / Project Skills Dir"]
-  ext_outputs["Agent Artifacts & PRs"]
+  ext_outputs["Verified Artifacts & PRs"]
 
   actor_dev -->|"Installs skills"| npx_cli
   actor_agent -->|"Scans frontmatter"| skill_index
@@ -199,11 +203,13 @@ flowchart TB
   skill_index --> sk_backend
   skill_index --> sk_edge
   skill_index --> sk_apsi
+  skill_index --> sk_disc
   skill_index --> sk_diagram
   skill_index --> sk_github
 
   sk_ui -.->|"On-demand"| res_refs
   sk_ui -.->|"On-demand"| res_assets
+  sk_ui -->|"Runs scanner"| res_scripts
   sk_video -.->|"On-demand"| res_refs
   sk_video -.->|"On-demand"| res_assets
   sk_video -->|"Runs DSP/Lottie"| res_scripts
@@ -211,25 +217,28 @@ flowchart TB
   sk_motion -.->|"On-demand"| res_assets
   sk_motion -->|"Runs analyzer"| res_scripts
   sk_story -.->|"On-demand"| res_refs
+  sk_story -.->|"On-demand"| res_assets
   sk_backend -.->|"On-demand"| res_refs
   sk_backend -.->|"On-demand"| res_assets
   sk_edge -.->|"On-demand"| res_refs
   sk_edge -.->|"On-demand"| res_assets
   sk_apsi -.->|"On-demand"| res_refs
   sk_apsi -.->|"On-demand"| res_assets
+  sk_disc -.->|"On-demand"| res_refs
   sk_diagram -.->|"On-demand"| res_refs
   sk_diagram -.->|"On-demand"| res_assets
+  sk_diagram -->|"Validates IR"| res_scripts
   sk_github -.->|"On-demand"| res_refs
   sk_github -.->|"On-demand"| res_assets
   sk_github -->|"Runs audit PS1"| res_scripts
 
   res_refs -->|"Guides task"| ext_outputs
   res_assets -->|"Templates output"| ext_outputs
-  res_scripts -->|"Automates checks"| ext_outputs
+  res_scripts -->|"Blocks defects"| ext_outputs
 
   class actor_dev,actor_agent client
   class npx_cli,skill_index,res_scripts infra
-  class sk_ui,sk_video,sk_motion,sk_story,sk_backend,sk_edge,sk_apsi,sk_diagram,sk_github backend
+  class sk_ui,sk_video,sk_motion,sk_story,sk_backend,sk_edge,sk_apsi,sk_disc,sk_diagram,sk_github backend
   class res_refs,res_assets data
   class ext_runtimes,ext_outputs external
 
@@ -249,11 +258,12 @@ flowchart TB
   click sk_backend "https://github.com/Mufath/agent-skills/blob/main/skills/backend-architecture/SKILL.md" "Open backend-architecture"
   click sk_edge "https://github.com/Mufath/agent-skills/blob/main/skills/cloudflare-edge-fullstack/SKILL.md" "Open cloudflare-edge-fullstack"
   click sk_apsi "https://github.com/Mufath/agent-skills/blob/main/skills/apsi-srs-craft/SKILL.md" "Open apsi-srs-craft"
+  click sk_disc "https://github.com/Mufath/agent-skills/blob/main/skills/engineering-discipline/SKILL.md" "Open engineering-discipline"
   click sk_diagram "https://github.com/Mufath/agent-skills/blob/main/skills/repo-diagram/SKILL.md" "Open repo-diagram"
   click sk_github "https://github.com/Mufath/agent-skills/blob/main/skills/github-craft/SKILL.md" "Open github-craft"
   click res_refs "https://github.com/Mufath/agent-skills/tree/main/skills/repo-diagram/references" "Browse references example"
   click res_assets "https://github.com/Mufath/agent-skills/tree/main/skills/repo-diagram/assets" "Browse assets example"
-  click res_scripts "https://github.com/Mufath/agent-skills/tree/main/skills/github-craft/scripts" "Browse scripts example"
+  click res_scripts "https://github.com/Mufath/agent-skills/tree/main/skills/repo-diagram/scripts" "Browse scripts example"
   click ext_runtimes "https://github.com/Mufath/agent-skills/blob/main/README.md" "View installation targets"
   click ext_outputs "https://github.com/Mufath/agent-skills/blob/main/skills/repo-diagram/assets/interactive-diagram-template.html" "View example deliverable"
 ```
@@ -261,13 +271,13 @@ flowchart TB
 | Component | Layer | Repository Path(s) | Role |
 | :--- | :--- | :--- | :--- |
 | Installer & Docs | Infra | [`README.md`](https://github.com/Mufath/agent-skills/blob/main/README.md), [`README.id.md`](https://github.com/Mufath/agent-skills/blob/main/README.id.md), [`LICENSE`](https://github.com/Mufath/agent-skills/blob/main/LICENSE) | Bilingual setup instructions (`npx skills` and manual copy) |
-| SKILL.md Index | Infra | [`skills/`](https://github.com/Mufath/agent-skills/tree/main/skills) | Root container for all 9 isolated skill directories |
+| SKILL.md Index | Infra | [`skills/`](https://github.com/Mufath/agent-skills/tree/main/skills) | Root container for all 10 isolated skill directories |
 | UI, Video & Story Skills | Backend | [`living-ui-craft`](https://github.com/Mufath/agent-skills/blob/main/skills/living-ui-craft/SKILL.md), [`launch-video-studio`](https://github.com/Mufath/agent-skills/blob/main/skills/launch-video-studio/SKILL.md), [`motion-craft`](https://github.com/Mufath/agent-skills/blob/main/skills/motion-craft/SKILL.md), [`interactive-story-web`](https://github.com/Mufath/agent-skills/blob/main/skills/interactive-story-web/SKILL.md) | Interface craft, launch videos, motion graphics, and interactive web recaps |
 | Architecture & Formal Docs | Backend | [`backend-architecture`](https://github.com/Mufath/agent-skills/blob/main/skills/backend-architecture/SKILL.md), [`cloudflare-edge-fullstack`](https://github.com/Mufath/agent-skills/blob/main/skills/cloudflare-edge-fullstack/SKILL.md), [`apsi-srs-craft`](https://github.com/Mufath/agent-skills/blob/main/skills/apsi-srs-craft/SKILL.md) | Backend blueprints, Cloudflare Workers/D1 security, and formal APSI/SRS docs |
-| Diagrams & GitHub Skills | Backend | [`repo-diagram`](https://github.com/Mufath/agent-skills/blob/main/skills/repo-diagram/SKILL.md), [`github-craft`](https://github.com/Mufath/agent-skills/blob/main/skills/github-craft/SKILL.md) | Verified architecture diagrams, repo hygiene, docs, and CI workflows |
-| References Layer | Data | [`repo-diagram/references/`](https://github.com/Mufath/agent-skills/tree/main/skills/repo-diagram/references), [`backend-architecture/references/`](https://github.com/Mufath/agent-skills/tree/main/skills/backend-architecture/references), [`motion-craft/references/`](https://github.com/Mufath/agent-skills/tree/main/skills/motion-craft/references) | On-demand domain checklists and rules present across all 9 skills |
-| Templates & Assets Layer | Data | [`repo-diagram/assets/`](https://github.com/Mufath/agent-skills/tree/main/skills/repo-diagram/assets), [`launch-video-studio/assets/`](https://github.com/Mufath/agent-skills/tree/main/skills/launch-video-studio/assets), [`github-craft/assets/`](https://github.com/Mufath/agent-skills/tree/main/skills/github-craft/assets) | Reusable starters, tokens, and HTML/Markdown templates (8 of 9 skills) |
-| Helper Scripts Layer | Infra | [`github-craft/scripts/`](https://github.com/Mufath/agent-skills/tree/main/skills/github-craft/scripts), [`launch-video-studio/scripts/`](https://github.com/Mufath/agent-skills/tree/main/skills/launch-video-studio/scripts), [`motion-craft/scripts/`](https://github.com/Mufath/agent-skills/tree/main/skills/motion-craft/scripts) | Optional PowerShell and Python automation helpers (3 of 9 skills) |
+| Discipline, Diagrams & Git | Backend | [`engineering-discipline`](https://github.com/Mufath/agent-skills/blob/main/skills/engineering-discipline/SKILL.md), [`repo-diagram`](https://github.com/Mufath/agent-skills/blob/main/skills/repo-diagram/SKILL.md), [`github-craft`](https://github.com/Mufath/agent-skills/blob/main/skills/github-craft/SKILL.md) | YAGNI/TDD delivery discipline, verified diagrams, repo hygiene, guardrails, and CI |
+| References Layer | Data | [`repo-diagram/references/`](https://github.com/Mufath/agent-skills/tree/main/skills/repo-diagram/references), [`living-ui-craft/references/`](https://github.com/Mufath/agent-skills/tree/main/skills/living-ui-craft/references), [`engineering-discipline/references/`](https://github.com/Mufath/agent-skills/tree/main/skills/engineering-discipline/references) | On-demand domain checklists and rules present across all 10 skills |
+| Templates & Assets Layer | Data | [`repo-diagram/assets/`](https://github.com/Mufath/agent-skills/tree/main/skills/repo-diagram/assets), [`living-ui-craft/assets/`](https://github.com/Mufath/agent-skills/tree/main/skills/living-ui-craft/assets), [`interactive-story-web/assets/`](https://github.com/Mufath/agent-skills/tree/main/skills/interactive-story-web/assets) | Reusable starters, `PRODUCT.md`/`DESIGN.md`, tokens, and HTML/Markdown templates (9 of 10 skills) |
+| Validators & Scripts Layer | Infra | [`repo-diagram/scripts/`](https://github.com/Mufath/agent-skills/tree/main/skills/repo-diagram/scripts), [`living-ui-craft/scripts/`](https://github.com/Mufath/agent-skills/tree/main/skills/living-ui-craft/scripts), [`github-craft/scripts/`](https://github.com/Mufath/agent-skills/tree/main/skills/github-craft/scripts) | Deterministic Node.js, PowerShell, and Python checks/helpers (5 of 10 skills) |
 
 ---
 

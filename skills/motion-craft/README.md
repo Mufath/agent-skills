@@ -8,9 +8,9 @@ Distilled from 28 hand-picked reference works spanning UI morph and aurora/laven
 
 ## Live Preview (Easing Tokens &amp; CC0 SFX)
 
-Test the exact cubic-bezier curves from `assets/easing-tokens.json` and audition 6 of the 112 bundled CC0 SFX files directly in your browser: **[Open Easing & SFX Explorer](https://mufath.github.io/agent-skills/demos/motion-craft-explorer.html)**
+Test the exact cubic-bezier curves from `assets/easing-tokens.json` and audition 6 of the 112 bundled CC0 SFX files (~10.3 MB local audio pack) directly in your browser: **[Open Easing & SFX Explorer](https://mufath.github.io/agent-skills/demos/motion-craft-explorer.html)**
 
-[![motion-craft easing and SFX explorer preview](../../docs/previews/motion-craft-easing-preview.png)](https://mufath.github.io/agent-skills/demos/motion-craft-explorer.html)
+[![motion-craft easing and SFX explorer preview](../../assets/previews/sample-outputs-showcase.svg)](https://mufath.github.io/agent-skills/demos/motion-craft-explorer.html)
 
 **Example Prompt -> Output:**
 - **Prompt:** `"Plan a 30s UI morph product edit with beat-locked transitions, easing tokens, and CC0 SFX cues."`

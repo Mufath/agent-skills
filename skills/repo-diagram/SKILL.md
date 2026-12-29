@@ -45,7 +45,7 @@ Read [references/mermaid-syntax-and-styling.md](./references/mermaid-syntax-and-
 ### Phase 3: Choose Output Format(s)
 - **Markdown / README / Docs:** Emit the clean `mermaid` code block, concise architecture summary, and clickable Component-to-Path table right beneath it.
 - **Interactive HTML Explorer (GitDiagram-like UX):** Copy [assets/interactive-diagram-template.html](./assets/interactive-diagram-template.html) (e.g., `docs/architecture-diagram.html`), populate the embedded `DIAGRAM_DATA` JSON following [assets/diagram-data.example.json](./assets/diagram-data.example.json), and keep `@mermaid-js/layout-elk` enabled for symmetrical 90-degree orthogonal `flowchart TB` routing (with automatic `dagre` fallback, explicit `viewBox`-derived SVG pixel sizing, `theme: 'base'` Light/Dark tokens, ER dark-row CSS overrides, crisp label pills, pan/zoom, live node search, click-to-inspect drawer, Copy Mermaid, and Export SVG/PNG/PDF).
-- **Visual Verification:** When producing HTML, open it locally in a browser (or check JS syntax with `node --check`) to confirm Mermaid renders with zero syntax errors, zero clipped labels, smooth pan/zoom, and working node clicks.
+- **Visual & Deterministic Verification (Fail-Closed):** Run the zero-dependency validator before handing off any JSON or HTML diagram (`node scripts/validate-diagram.mjs <diagram.json|explorer.html> --root .`) to confirm valid schema, zero reserved Mermaid IDs, zero raw HTML tags, zero dangling edge references, concise edge labels, and every mapped repository path existing on disk. Then open the HTML locally in a browser to confirm Mermaid renders with zero syntax errors, zero clipped labels, smooth pan/zoom, and working node clicks.
 
 ---
 
@@ -53,5 +53,7 @@ Read [references/mermaid-syntax-and-styling.md](./references/mermaid-syntax-and-
 
 - [references/repo-mapping-and-zoom-levels.md](./references/repo-mapping-and-zoom-levels.md) - Repo sampling rules, Architecture Summary + Component-to-Path mapping table, L1/L2/L3 zoom budgeting, and monorepo guidance.
 - [references/mermaid-syntax-and-styling.md](./references/mermaid-syntax-and-styling.md) - Strict syntax safety checklist, reserved keyword list, Light Paper & Dark Slate `classDef` palettes, clickable `click` rules, and `flowchart` / `sequenceDiagram` / `erDiagram` / `stateDiagram-v2` recipes.
-- [assets/interactive-diagram-template.html](./assets/interactive-diagram-template.html) - Self-contained, XSS-safe, zero-slop interactive Mermaid explorer (pan/zoom, search, multi-view tabs, click-to-inspect drawer, theme toggle, SVG export, copy Mermaid).
+- [references/json-ir-and-validation.md](./references/json-ir-and-validation.md) - Fail-closed JSON-IR workflow, validator checks, and PR diagram drift gate.
+- [scripts/validate-diagram.mjs](./scripts/validate-diagram.mjs) - Zero-dependency Node.js validator for `DIAGRAM_DATA` JSON or embedded HTML explorers (checks schema, reserved IDs, raw HTML, edge labels, node budget, and real repo paths).
+- [assets/interactive-diagram-template.html](./assets/interactive-diagram-template.html) - Self-contained, XSS-safe, zero-slop interactive Mermaid explorer (pan/zoom, search, multi-view tabs, click-to-inspect drawer, theme toggle, SVG/PNG/PDF export, copy Mermaid).
 - [assets/diagram-data.example.json](./assets/diagram-data.example.json) - Example `DIAGRAM_DATA` schema powering the interactive HTML explorer.

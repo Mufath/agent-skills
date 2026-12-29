@@ -10,7 +10,7 @@ Enforces *zero-guessing* code audits (`[AS-BUILT]` vs `[PLANNED PATCH]`), end-to
 
 Campus Room Booking example following `assets/drawio-monochrome-palette.md` and `assets/index-ssot-template.qmd` ([SSOT & RTM sample](./examples/sample-ssot-and-rtm.md) · [Monochrome BPMN SVG](./examples/sample-bpmn-monochrome.svg)):
 
-![apsi-srs-craft monochrome BPMN 2.0 sample](../../docs/previews/apsi-srs-bpmn-monochrome.png)
+![apsi-srs-craft monochrome BPMN 2.0 sample](./examples/sample-bpmn-monochrome.svg)
 
 **Example Prompt -> Output:**
 - **Prompt:** `"Draft Chapter 1-3 APSI/SRS docs for this codebase with locked SSOT IDs, RTM traceability, and monochrome BPMN diagrams."`

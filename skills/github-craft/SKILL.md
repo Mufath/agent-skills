@@ -77,6 +77,7 @@ Read [references/commits-prs-releases-and-ci.md](./references/commits-prs-releas
 - [references/repo-metadata-and-hygiene.md](./references/repo-metadata-and-hygiene.md) - Naming, descriptions, topics, homepage rules, visibility hygiene, `.gitignore`, `.env.example`, and licensing.
 - [references/readme-and-writing-style.md](./references/readme-and-writing-style.md) - Bilingual EN/ID standard, zero-em-dash writing rules, badges, Mermaid diagrams, and anti-boilerplate checklist.
 - [references/commits-prs-releases-and-ci.md](./references/commits-prs-releases-and-ci.md) - Conventional Commits, PR/Release formatting, green-only CI rules, and profile synchronization.
+- [references/safety-guardrails-and-hooks.md](./references/safety-guardrails-and-hooks.md) - `/careful` destructive-command rules, `/freeze` directory scope discipline, and optional `PreToolUse` hook pattern.
 - [assets/README-EN-TEMPLATE.md](./assets/README-EN-TEMPLATE.md) - Ready-to-adapt English README starter.
 - [assets/README-ID-TEMPLATE.md](./assets/README-ID-TEMPLATE.md) - Ready-to-adapt Indonesian README starter.
 - [assets/CI-TEMPLATES.md](./assets/CI-TEMPLATES.md) - Proven GitHub Actions CI workflows for Node/TypeScript, Next.js/Prisma, Cloudflare Workers, Vite, and Python.

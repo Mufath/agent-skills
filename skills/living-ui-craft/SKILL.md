@@ -16,7 +16,7 @@ Works across any product character (playful community apps, warm editorial sites
 
 ## Non-Negotiable Principles
 
-1. **Read `DESIGN.md` and product truth first, never improvise brand identity.** Inspect existing `DESIGN.md`, styles, logos, real routes, and domain language before touching a single component. If a project has no `DESIGN.md`, create one from [assets/DESIGN-TEMPLATE.md](./assets/DESIGN-TEMPLATE.md) so future chats never drift.
+1. **Read `PRODUCT.md`, `DESIGN.md`, and product truth first, never improvise brand identity.** Inspect existing `PRODUCT.md`, `DESIGN.md`, styles, logos, real routes, and domain language before touching a component. Keep audience/page intent separate from visual tokens using [assets/PRODUCT-TEMPLATE.md](./assets/PRODUCT-TEMPLATE.md) and [assets/DESIGN-TEMPLATE.md](./assets/DESIGN-TEMPLATE.md) so future chats never drift.
 2. **Faithful to references, never sterile and never slop.** When the user shares a reference screenshot, site, or mockup, match its actual layout grammar, surface depth, and proportions directly instead of falling back to a generic webpage template. Keep surfaces alive and expressive where the product calls for warmth, and calm/high-contrast on utility or admin surfaces.
 3. **Preview before heavy implementation.** For new visual directions, major redesigns, or graphic templates, present a clear design plan or concrete preview on localhost before rolling out across pages or deploying to production. Always build a dev-only dummy preview state when auth/data blocks inspecting gated pages (like `/admin` or user portals).
 4. **Zero visual seams, zero card clones, zero broken proportions.** Color and atmosphere must flow continuously from topbar/hero through every section into the footer (no abrupt white drop-offs or hard `border-t` cuts). Vary card compositions across sections, balance desktop and mobile equally, and eliminate awkward empty voids or lopsided column splits.
@@ -66,14 +66,16 @@ Read [references/copy-and-qa-protocol.md](./references/copy-and-qa-protocol.md) 
 - Non-spammy placement for support/promo elements (one clean spot rather than repeating across every card).
 - Practical mobile & web polish: in-app browser OAuth warning banner (WhatsApp/IG WebView + copy link), `noValidate` inline accessible form validation instead of native browser tooltips, and clean PWA/Service Worker boundaries (never cache `/api/` or `/admin`, sanitize notification URLs).
 
-### Phase 6: Localhost Visual & Functional QA (Mandatory)
+### Phase 6: Static Scan & Localhost Visual QA (Mandatory Finish Gate)
 Never declare a UI change done after only reading code or running a build:
-1. Verify on **localhost first** (never push unverified UI changes straight to production).
-2. Inspect **both desktop and mobile viewports** (via live browser or dev preview), checking specifically for:
-   - Element collisions, cut-off/clipped containers, and lopsided column proportions.
+1. Run the zero-dependency static anti-slop scan first: `node scripts/anti-slop-scan.mjs <src-or-file>` (checks em-dashes, `transition: all`, missing focus rings, purple neon gradient tells, hype badges, native dialogs, and Inter-only stacks).
+2. Verify on **localhost first** (never push unverified UI changes straight to production).
+3. Inspect **both desktop (`1440px`) and mobile (`390px`) viewports** in a real browser, checking specifically for:
+   - Element collisions, cut-off/clipped containers, horizontal overflow, and lopsided column proportions.
    - Smooth scrolling without jank and responsive interactive states (dropdowns, date/time pickers, tabs, modals, previews, sliding transitions).
    - Visual harmony across every page, including `/admin`, settings, and error/empty states.
-3. Update the project's `DESIGN.md` whenever new visual tokens, patterns, or rules are established so future sessions stay locked in sync.
+4. Use concise steering passes from [references/steering-vocabulary.md](./references/steering-vocabulary.md) (`bolder`, `quieter`, `distill`, `harden`, `clarify`, `polish`) when refining after QA.
+5. Update `PRODUCT.md` or `DESIGN.md` whenever new page intents, tokens, or rules are established so future sessions stay locked in sync.
 
 ---
 
@@ -84,6 +86,9 @@ Never declare a UI change done after only reading code or running a build:
 - [references/motion-assets-and-performance.md](./references/motion-assets-and-performance.md) - Open-source asset sourcing, spatial scene coherence, anti-collision rules, scroll-performance budget, and smooth organic motion craft.
 - [references/copy-and-qa-protocol.md](./references/copy-and-qa-protocol.md) - Zero-em-dash UX writing, anti-clutter rules, context-aware navigation, dev preview workflow, and pre-handoff visual QA checklist.
 - [references/direction-recipes.md](./references/direction-recipes.md) - 4 concrete living visual directions (Warm Paper Editorial, Apple-Clean Frost & Ink, Sunlit Botanical, Dark Obsidian Studio) with exact hexes, fonts, and shadows.
+- [references/steering-vocabulary.md](./references/steering-vocabulary.md) - 10 focused design adjustment modes (`bolder`, `quieter`, `distill`, `typeset`, `colorize`, `clarify`, `harden`, `animate`, `audit`, `polish`).
+- [scripts/anti-slop-scan.mjs](./scripts/anti-slop-scan.mjs) - Zero-dependency static scanner catching em-dashes, `transition: all`, missing focus styles, neon gradient slop, hype badges, and native dialogs without an LLM call.
+- [assets/PRODUCT-TEMPLATE.md](./assets/PRODUCT-TEMPLATE.md) - Reusable `PRODUCT.md` starter separating audience, page intent, and hard constraints from visual tokens.
 - [assets/DESIGN-TEMPLATE.md](./assets/DESIGN-TEMPLATE.md) - Reusable `DESIGN.md` starter template to lock visual consistency across chats in any project.
 - [assets/living-surfaces.css](./assets/living-surfaces.css) - Drop-in 3-layer CSS starter kit (`.glass-chrome`, `.btn-tactile`, `.living-card`, desktop-only `.paper-grain`, `.num-mono`, directional slide keyframes, reduced-motion guard).
 - [assets/useSlidingPill.ts](./assets/useSlidingPill.ts) - React hook for Apple-smooth sliding pill segmented controls + directional tab panel transitions.

@@ -10,7 +10,7 @@ Built with **progressive disclosure**: `SKILL.md` acts as a crisp tier-based rou
 
 Order Service sample pack filled from the 3 templates in `assets/` ([Blueprint](./examples/sample-architecture-blueprint.md) · [ADR-001](./examples/sample-adr-001-outbox.md) · [API Contract](./examples/sample-api-contract.md)):
 
-![backend-architecture sample pack preview](../../docs/previews/backend-architecture-sample.png)
+![Sample outputs bento showcase](../../assets/previews/sample-outputs-showcase.svg)
 
 **Example Prompt -> Output:**
 - **Prompt:** `"Design a Tier 2 Order Service backend with atomic stock reservation, payment webhooks, and zero overselling."`

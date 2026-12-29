@@ -10,7 +10,7 @@ Distilled from real iterative production workflows: grounded UI & brand fidelity
 
 Browse the 45-second macro pacing and scene beat sheet modeled on `references/storyboarding-and-hooks.md` and `assets/motion.ts`: **[Open Interactive Storyboard](https://mufath.github.io/agent-skills/demos/launch-video-storyboard.html)**
 
-[![launch-video-studio storyboard preview](../../docs/previews/launch-video-studio-storyboard.png)](https://mufath.github.io/agent-skills/demos/launch-video-storyboard.html)
+[![launch-video-studio storyboard preview](../../assets/previews/sample-outputs-showcase.svg)](https://mufath.github.io/agent-skills/demos/launch-video-storyboard.html)
 
 **Example Prompt -> Output:**
 - **Prompt:** `"Storyboard and build a 45s Remotion launch video synced to a beat drop with companion 4:5 carousel frames."`

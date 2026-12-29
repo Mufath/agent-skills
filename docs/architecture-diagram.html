@@ -6,33 +6,39 @@
   <title>Architecture Diagram Explorer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #FAF8F5;
-      --dot: rgba(28, 25, 23, 0.10);
+      --dot: rgba(20, 18, 16, 0.08);
       --surface: #FFFFFF;
-      --surface-soft: #F4F0E8;
-      --text: #1C1917;
+      --surface-soft: #F3EFE8;
+      --text: #141210;
       --text-secondary: #57534E;
-      --border: rgba(28, 25, 23, 0.12);
-      --accent: #1D4ED8;
+      --border: rgba(20, 18, 16, 0.09);
+      --specular: rgba(255, 255, 255, 0.8);
+      --accent: #0071E3;
+      --accent-hover: #005BB5;
       --accent-soft: #EFF6FF;
-      --shadow: 0 4px 20px rgba(28, 25, 23, 0.08);
-      --highlight: #2563EB;
+      --shadow: 0 1px 2px rgba(20, 18, 16, 0.04), 0 12px 32px rgba(20, 18, 16, 0.08), inset 0 1px 0 var(--specular);
+      --highlight: #0071E3;
+      --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     [data-theme="dark"] {
-      --bg: #0F172A;
-      --dot: rgba(148, 163, 184, 0.14);
-      --surface: #1E293B;
-      --surface-soft: #0B1220;
-      --text: #F1F5F9;
+      --bg: #0B1120;
+      --dot: rgba(148, 163, 184, 0.13);
+      --surface: #151F32;
+      --surface-soft: #0E1626;
+      --text: #F5F5F7;
       --text-secondary: #94A3B8;
-      --border: rgba(148, 163, 184, 0.22);
-      --accent: #60A5FA;
+      --border: rgba(148, 163, 184, 0.20);
+      --specular: rgba(255, 255, 255, 0.06);
+      --accent: #3B82F6;
+      --accent-hover: #2563EB;
       --accent-soft: rgba(59, 130, 246, 0.16);
-      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --shadow: 0 2px 6px rgba(0, 0, 0, 0.25), 0 14px 36px rgba(0, 0, 0, 0.40), inset 0 1px 0 var(--specular);
       --highlight: #38BDF8;
     }
 
@@ -62,10 +68,16 @@
       justify-content: space-between;
       gap: 10px;
       padding: 10px 14px;
-      border-radius: 14px;
+      border-radius: 18px;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: color-mix(in srgb, var(--surface) 84%, transparent);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
       box-shadow: var(--shadow);
+    }
+
+    @supports not (backdrop-filter: blur(8px)) {
+      .topbar { background: var(--surface); }
     }
 
     .brand {
@@ -80,12 +92,15 @@
       height: 10px;
       border-radius: 999px;
       background: var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
       flex-shrink: 0;
     }
 
     .brand-title {
-      font-size: 14px;
+      font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-size: 15px;
       font-weight: 700;
+      letter-spacing: -0.02em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -94,7 +109,7 @@
     .brand-branch {
       font-family: 'JetBrains Mono', ui-monospace, monospace;
       font-size: 11px;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
       background: var(--surface-soft);
       color: var(--text-secondary);
@@ -102,32 +117,47 @@
     }
 
     .tabs {
+      position: relative;
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 2px;
       padding: 3px;
-      border-radius: 10px;
+      border-radius: 12px;
       background: var(--surface-soft);
       border: 1px solid var(--border);
     }
 
+    .tab-pill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-radius: 9px;
+      background: var(--surface);
+      box-shadow: 0 1px 2px rgba(20, 18, 16, 0.08), 0 4px 10px rgba(20, 18, 16, 0.05);
+      pointer-events: none;
+      opacity: 0;
+      will-change: transform, width;
+      transition: transform 260ms var(--ease-apple), width 260ms var(--ease-apple), height 200ms var(--ease-apple), opacity 160ms var(--ease-apple);
+    }
+
     .tab-btn {
+      position: relative;
+      z-index: 1;
       border: 0;
       background: transparent;
       color: var(--text-secondary);
       font: inherit;
       font-size: 12px;
       font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 7px;
+      padding: 5px 11px;
+      border-radius: 9px;
       cursor: pointer;
       white-space: nowrap;
+      transition: color 180ms var(--ease-apple);
     }
 
     .tab-btn[aria-selected="true"] {
-      background: var(--surface);
       color: var(--text);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
     }
 
     .controls {
@@ -139,17 +169,21 @@
 
     .search-input {
       width: 165px;
-      padding: 6px 10px;
+      padding: 6px 11px;
       font: inherit;
       font-size: 12px;
       color: var(--text);
       background: var(--surface-soft);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 10px;
       outline: none;
+      transition: border-color 160ms var(--ease-apple), box-shadow 160ms var(--ease-apple);
     }
 
-    .search-input:focus { border-color: var(--accent); }
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+    }
 
     .btn {
       border: 1px solid var(--border);
@@ -158,34 +192,41 @@
       font: inherit;
       font-size: 12px;
       font-weight: 600;
-      padding: 6px 10px;
-      border-radius: 8px;
+      padding: 6px 11px;
+      border-radius: 10px;
       cursor: pointer;
       white-space: nowrap;
+      transition: transform 200ms var(--ease-spring), background-color 160ms var(--ease-apple), border-color 160ms var(--ease-apple), color 160ms var(--ease-apple), box-shadow 200ms var(--ease-apple);
     }
 
-    .btn:hover { background: var(--surface-soft); }
+    .btn:hover {
+      background: var(--surface-soft);
+      transform: translateY(-1px);
+    }
+    .btn:active { transform: translateY(0.5px) scale(0.97); }
     .btn-primary {
       background: var(--accent);
       border-color: var(--accent);
       color: #FFFFFF;
+      box-shadow: 0 2px 8px color-mix(in srgb, var(--accent) 30%, transparent);
     }
     .btn-primary:hover {
-      background: #1E40AF;
-      border-color: #1E40AF;
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
       color: #FFFFFF;
     }
     [data-theme="dark"] .btn-primary:hover {
-      background: #3B82F6;
-      border-color: #3B82F6;
+      background: #2563EB;
+      border-color: #2563EB;
       color: #FFFFFF;
     }
 
     .zoom-readout {
       font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
       font-size: 11px;
       color: var(--text-secondary);
-      min-width: 42px;
+      min-width: 44px;
       text-align: center;
     }
 
@@ -563,30 +604,29 @@
 
   <!-- Replace DIAGRAM_DATA below with your repository's generated JSON -->
   <script id="diagram-data" type="application/json">
-  
 {
   "repo": "Mufath/agent-skills",
   "branch": "main",
   "githubBaseUrl": "https://github.com/Mufath/agent-skills",
-  "summary": "Modular registry of 9 AI agent skills using progressive disclosure: short SKILL.md frontmatter is indexed upfront, while domain references, templates, and helper scripts load only on demand.",
+  "summary": "Modular registry of 10 AI agent skills using progressive disclosure: short SKILL.md frontmatter is indexed upfront, while domain references, starter assets, and deterministic validator scripts load on demand.",
   "views": [
     {
       "id": "overview",
       "label": "Overview (L1)",
       "type": "flowchart",
-      "mermaid": "flowchart TB\n  actor_dev((\"Developer\"))\n  actor_agent((\"AI Agent\"))\n\n  subgraph layer_entry [\"Entry & Discovery\"]\n    npx_cli[\"Installer & Docs (README.md)\"]\n    skill_index[\"SKILL.md Index (skills/)\"]\n  end\n\n  subgraph layer_ui [\"UI, Video & Story Skills\"]\n    sk_ui[\"living-ui-craft (SKILL.md)\"]\n    sk_video[\"launch-video-studio (SKILL.md)\"]\n    sk_motion[\"motion-craft (SKILL.md)\"]\n    sk_story[\"interactive-story-web (SKILL.md)\"]\n  end\n\n  subgraph layer_arch [\"Architecture & Formal Docs\"]\n    sk_backend[\"backend-architecture (SKILL.md)\"]\n    sk_edge[\"cloudflare-edge-fullstack (SKILL.md)\"]\n    sk_apsi[\"apsi-srs-craft (SKILL.md)\"]\n  end\n\n  subgraph layer_devtools [\"Diagrams & GitHub Skills\"]\n    sk_diagram[\"repo-diagram (SKILL.md)\"]\n    sk_github[\"github-craft (SKILL.md)\"]\n  end\n\n  subgraph layer_resources [\"On-Demand Skill Layers\"]\n    res_refs[\"References (references/)\"]\n    res_assets[\"Templates & Assets (assets/)\"]\n    res_scripts[\"Helper Scripts (scripts/)\"]\n  end\n\n  ext_runtimes[\"Global / Project Skills Dir\"]\n  ext_outputs[\"Agent Artifacts & PRs\"]\n\n  actor_dev -->|\"Installs skills\"| npx_cli\n  actor_agent -->|\"Scans frontmatter\"| skill_index\n  npx_cli -->|\"Copies folders\"| ext_runtimes\n  ext_runtimes -.->|\"Exposes metadata\"| skill_index\n\n  skill_index --> sk_ui\n  skill_index --> sk_video\n  skill_index --> sk_motion\n  skill_index --> sk_story\n  skill_index --> sk_backend\n  skill_index --> sk_edge\n  skill_index --> sk_apsi\n  skill_index --> sk_diagram\n  skill_index --> sk_github\n\n  sk_ui -.->|\"On-demand\"| res_refs\n  sk_ui -.->|\"On-demand\"| res_assets\n  sk_video -.->|\"On-demand\"| res_refs\n  sk_video -.->|\"On-demand\"| res_assets\n  sk_video -->|\"Runs DSP/Lottie\"| res_scripts\n  sk_motion -.->|\"On-demand\"| res_refs\n  sk_motion -.->|\"On-demand\"| res_assets\n  sk_motion -->|\"Runs analyzer\"| res_scripts\n  sk_story -.->|\"On-demand\"| res_refs\n  sk_backend -.->|\"On-demand\"| res_refs\n  sk_backend -.->|\"On-demand\"| res_assets\n  sk_edge -.->|\"On-demand\"| res_refs\n  sk_edge -.->|\"On-demand\"| res_assets\n  sk_apsi -.->|\"On-demand\"| res_refs\n  sk_apsi -.->|\"On-demand\"| res_assets\n  sk_diagram -.->|\"On-demand\"| res_refs\n  sk_diagram -.->|\"On-demand\"| res_assets\n  sk_github -.->|\"On-demand\"| res_refs\n  sk_github -.->|\"On-demand\"| res_assets\n  sk_github -->|\"Runs audit PS1\"| res_scripts\n\n  res_refs -->|\"Guides task\"| ext_outputs\n  res_assets -->|\"Templates output\"| ext_outputs\n  res_scripts -->|\"Automates checks\"| ext_outputs\n\n  class actor_dev,actor_agent client\n  class npx_cli,skill_index,res_scripts infra\n  class sk_ui,sk_video,sk_motion,sk_story,sk_backend,sk_edge,sk_apsi,sk_diagram,sk_github backend\n  class res_refs,res_assets data\n  class ext_runtimes,ext_outputs external"
+      "mermaid": "flowchart TB\n  actor_dev((\"Developer\"))\n  actor_agent((\"AI Agent\"))\n\n  subgraph layer_entry [\"Entry & Discovery\"]\n    npx_cli[\"Installer & Docs (README.md)\"]\n    skill_index[\"SKILL.md Index (skills/)\"]\n  end\n\n  subgraph layer_ui [\"UI, Video & Story Skills\"]\n    sk_ui[\"living-ui-craft (SKILL.md)\"]\n    sk_video[\"launch-video-studio (SKILL.md)\"]\n    sk_motion[\"motion-craft (SKILL.md)\"]\n    sk_story[\"interactive-story-web (SKILL.md)\"]\n  end\n\n  subgraph layer_arch [\"Architecture & Formal Docs\"]\n    sk_backend[\"backend-architecture (SKILL.md)\"]\n    sk_edge[\"cloudflare-edge-fullstack (SKILL.md)\"]\n    sk_apsi[\"apsi-srs-craft (SKILL.md)\"]\n  end\n\n  subgraph layer_devtools [\"Discipline, Diagrams & Git\"]\n    sk_disc[\"engineering-discipline (SKILL.md)\"]\n    sk_diagram[\"repo-diagram (SKILL.md)\"]\n    sk_github[\"github-craft (SKILL.md)\"]\n  end\n\n  subgraph layer_resources [\"On-Demand Skill Layers\"]\n    res_refs[\"References (references/)\"]\n    res_assets[\"Templates & Assets (assets/)\"]\n    res_scripts[\"Validators & Scripts (scripts/)\"]\n  end\n\n  ext_runtimes[\"Global / Project Skills Dir\"]\n  ext_outputs[\"Verified Artifacts & PRs\"]\n\n  actor_dev -->|\"Installs skills\"| npx_cli\n  actor_agent -->|\"Scans frontmatter\"| skill_index\n  npx_cli -->|\"Copies folders\"| ext_runtimes\n  ext_runtimes -.->|\"Exposes metadata\"| skill_index\n\n  skill_index --> sk_ui\n  skill_index --> sk_video\n  skill_index --> sk_motion\n  skill_index --> sk_story\n  skill_index --> sk_backend\n  skill_index --> sk_edge\n  skill_index --> sk_apsi\n  skill_index --> sk_disc\n  skill_index --> sk_diagram\n  skill_index --> sk_github\n\n  sk_ui -.->|\"On-demand\"| res_refs\n  sk_ui -.->|\"On-demand\"| res_assets\n  sk_ui -->|\"Runs scanner\"| res_scripts\n  sk_video -.->|\"On-demand\"| res_refs\n  sk_video -.->|\"On-demand\"| res_assets\n  sk_video -->|\"Runs DSP/Lottie\"| res_scripts\n  sk_motion -.->|\"On-demand\"| res_refs\n  sk_motion -.->|\"On-demand\"| res_assets\n  sk_motion -->|\"Runs analyzer\"| res_scripts\n  sk_story -.->|\"On-demand\"| res_refs\n  sk_story -.->|\"On-demand\"| res_assets\n  sk_backend -.->|\"On-demand\"| res_refs\n  sk_backend -.->|\"On-demand\"| res_assets\n  sk_edge -.->|\"On-demand\"| res_refs\n  sk_edge -.->|\"On-demand\"| res_assets\n  sk_apsi -.->|\"On-demand\"| res_refs\n  sk_apsi -.->|\"On-demand\"| res_assets\n  sk_disc -.->|\"On-demand\"| res_refs\n  sk_diagram -.->|\"On-demand\"| res_refs\n  sk_diagram -.->|\"On-demand\"| res_assets\n  sk_diagram -->|\"Validates IR\"| res_scripts\n  sk_github -.->|\"On-demand\"| res_refs\n  sk_github -.->|\"On-demand\"| res_assets\n  sk_github -->|\"Runs audit PS1\"| res_scripts\n\n  res_refs -->|\"Guides task\"| ext_outputs\n  res_assets -->|\"Templates output\"| ext_outputs\n  res_scripts -->|\"Blocks defects\"| ext_outputs\n\n  class actor_dev,actor_agent client\n  class npx_cli,skill_index,res_scripts infra\n  class sk_ui,sk_video,sk_motion,sk_story,sk_backend,sk_edge,sk_apsi,sk_disc,sk_diagram,sk_github backend\n  class res_refs,res_assets data\n  class ext_runtimes,ext_outputs external"
     },
     {
       "id": "progressive_disclosure",
       "label": "Progressive Disclosure (L2)",
       "type": "sequence",
-      "mermaid": "sequenceDiagram\n  autonumber\n  actor Dev as Developer\n  participant Agent as AI Agent\n  participant Index as SKILL.md Frontmatter\n  participant Body as SKILL.md Body\n  participant Res as references/ assets/ scripts/\n  participant Out as Code / Docs / Media\n\n  Dev->>Agent: Sends task prompt\n  Agent->>Index: Read name + description only\n  alt Task matches a skill\n    Index-->>Agent: Selected skill path\n    Agent->>Body: Load workflow & hard rules\n    Body-->>Agent: Required phase guides\n    Agent->>Res: Read needed references & templates\n    opt Skill includes scripts/\n      Agent->>Res: Execute helper script\n    end\n    Agent-->>Out: Produce verified artifact\n  else No skill matches\n    Index-->>Agent: Skip skill bodies (0 wasted tokens)\n    Agent-->>Out: Answer directly with base context\n  end"
+      "mermaid": "sequenceDiagram\n  autonumber\n  actor Dev as Developer\n  participant Agent as AI Agent\n  participant Index as SKILL.md Frontmatter\n  participant Body as SKILL.md Body\n  participant Res as references/ assets/ scripts/\n  participant Out as Code / Docs / Media\n\n  Dev->>Agent: Sends task prompt\n  Agent->>Index: Read name + description only\n  alt Task matches a skill\n    Index-->>Agent: Selected skill path\n    Agent->>Body: Load workflow & hard rules\n    Body-->>Agent: Required phase guides\n    Agent->>Res: Read needed references & templates\n    opt Skill includes scripts/\n      Agent->>Res: Run validator / scanner / audit\n    end\n    Agent-->>Out: Deliver verified artifact\n  else No skill matches\n    Index-->>Agent: Skip skill bodies (0 wasted tokens)\n    Agent-->>Out: Answer directly with base context\n  end"
     },
     {
       "id": "skill_anatomy",
       "label": "Skill Anatomy (L3)",
       "type": "flowchart",
-      "mermaid": "flowchart LR\n  subgraph skill_pkg [\"Standard Skill Folder (skills/skill-name/)\"]\n    meta_doc[\"SKILL.md (Frontmatter + Steps)\"]\n    human_doc[\"README.md (Human Guide)\"]\n    ref_dir[\"references/ (Deep Rules)\"]\n    asset_dir[\"assets/ (Templates & Tokens)\"]\n    script_dir[\"scripts/ (Optional Helpers)\"]\n  end\n\n  meta_doc -->|\"Phase guides\"| ref_dir\n  meta_doc -->|\"Copy starters\"| asset_dir\n  meta_doc -.->|\"Run checks\"| script_dir\n  human_doc -.->|\"Documents\"| meta_doc\n\n  class meta_doc backend\n  class human_doc infra\n  class ref_dir,asset_dir data\n  class script_dir security"
+      "mermaid": "flowchart LR\n  subgraph skill_pkg [\"Standard Skill Folder (skills/skill-name/)\"]\n    meta_doc[\"SKILL.md (Frontmatter + Steps)\"]\n    human_doc[\"README.md (Human Guide)\"]\n    ref_dir[\"references/ (Deep Rules)\"]\n    asset_dir[\"assets/ (Templates & Tokens)\"]\n    script_dir[\"scripts/ (Validators & Helpers)\"]\n  end\n\n  meta_doc -->|\"Phase guides\"| ref_dir\n  meta_doc -->|\"Copy starters\"| asset_dir\n  meta_doc -.->|\"Run checks\"| script_dir\n  human_doc -.->|\"Documents\"| meta_doc\n\n  class meta_doc backend\n  class human_doc infra\n  class ref_dir,asset_dir data\n  class script_dir security"
     }
   ],
   "nodes": {
@@ -627,7 +667,7 @@
     "npx_cli": {
       "label": "Installer & Docs (README.md)",
       "layer": "infra",
-      "summary": "Bilingual installation guides (EN/ID), MIT license, and catalog overview for npx skills and manual copy.",
+      "summary": "Bilingual installation guides (EN/ID), MIT license, living SVG showcases, and catalog overview.",
       "paths": [
         {
           "path": "README.md",
@@ -654,7 +694,7 @@
     "skill_index": {
       "label": "SKILL.md Index (skills/)",
       "layer": "infra",
-      "summary": "Top-level directory holding 9 isolated, self-contained skills discovered via SKILL.md frontmatter.",
+      "summary": "Top-level directory holding 10 isolated, self-contained skills discovered via SKILL.md frontmatter.",
       "paths": [
         {
           "path": "skills",
@@ -674,6 +714,7 @@
           "sk_backend",
           "sk_edge",
           "sk_apsi",
+          "sk_disc",
           "sk_diagram",
           "sk_github"
         ]
@@ -682,7 +723,7 @@
     "sk_ui": {
       "label": "living-ui-craft (SKILL.md)",
       "layer": "backend",
-      "summary": "End-to-end UI/UX, anti-slop color flow, motion, and localhost visual QA workflow with 4 references and DESIGN template.",
+      "summary": "UI/UX craftsmanship with PRODUCT.md & DESIGN.md templates, 10 steering modes, 4 visual recipes, living starter kit, and static anti-slop scanner.",
       "paths": [
         {
           "path": "skills/living-ui-craft/SKILL.md",
@@ -699,7 +740,8 @@
         ],
         "out": [
           "res_refs",
-          "res_assets"
+          "res_assets",
+          "res_scripts"
         ]
       }
     },
@@ -731,7 +773,7 @@
     "sk_motion": {
       "label": "motion-craft (SKILL.md)",
       "layer": "backend",
-      "summary": "Engine-agnostic motion direction across 8+ archetypes, easing tokens, SFX kit, and video analysis script.",
+      "summary": "Engine-agnostic motion direction across 8+ archetypes, easing tokens, 112 CC0 SFX, and video analysis script.",
       "paths": [
         {
           "path": "skills/motion-craft/SKILL.md",
@@ -756,7 +798,7 @@
     "sk_story": {
       "label": "interactive-story-web (SKILL.md)",
       "layer": "backend",
-      "summary": "Mobile-first Wrapped-style interactive web recaps with deterministic minigames, audio ducking, and Canvas share cards (references only).",
+      "summary": "Mobile-first Wrapped-style interactive web recaps with audio ducking, deterministic minigames, and Canvas share cards.",
       "paths": [
         {
           "path": "skills/interactive-story-web/SKILL.md",
@@ -772,7 +814,8 @@
           "skill_index"
         ],
         "out": [
-          "res_refs"
+          "res_refs",
+          "res_assets"
         ]
       }
     },
@@ -848,10 +891,33 @@
         ]
       }
     },
+    "sk_disc": {
+      "label": "engineering-discipline (SKILL.md)",
+      "layer": "backend",
+      "summary": "Cross-stack lean delivery loop: 6-rung YAGNI complexity ladder, pre-code scoping, TDD slices, and anti-rationalization table.",
+      "paths": [
+        {
+          "path": "skills/engineering-discipline/SKILL.md",
+          "kind": "file"
+        },
+        {
+          "path": "skills/engineering-discipline",
+          "kind": "dir"
+        }
+      ],
+      "connections": {
+        "in": [
+          "skill_index"
+        ],
+        "out": [
+          "res_refs"
+        ]
+      }
+    },
     "sk_diagram": {
       "label": "repo-diagram (SKILL.md)",
       "layer": "backend",
-      "summary": "GitDiagram-style verified Mermaid diagrams, L1/L2/L3 zoom budgeting, and standalone ELK pan/zoom HTML explorer template.",
+      "summary": "GitDiagram-style verified Mermaid diagrams, fail-closed JSON-IR validator, ELK HTML explorer, and PNG/SVG/PDF export.",
       "paths": [
         {
           "path": "skills/repo-diagram/SKILL.md",
@@ -868,14 +934,15 @@
         ],
         "out": [
           "res_refs",
-          "res_assets"
+          "res_assets",
+          "res_scripts"
         ]
       }
     },
     "sk_github": {
       "label": "github-craft (SKILL.md)",
       "layer": "backend",
-      "summary": "Repository hygiene, bilingual README templates, hardened CI templates, and PowerShell audit script.",
+      "summary": "Repository hygiene, bilingual README templates, hardened CI templates, /careful & /freeze safety guardrails, and PowerShell audit.",
       "paths": [
         {
           "path": "skills/github-craft/SKILL.md",
@@ -900,18 +967,54 @@
     "res_refs": {
       "label": "References (references/)",
       "layer": "data",
-      "summary": "Deep domain checklists, syntax rules, and architecture standards present in all 9 skills, read only when a phase needs them.",
+      "summary": "Deep domain checklists, syntax rules, steering vocabularies, and architecture standards across all 10 skills.",
       "paths": [
         {
           "path": "skills/repo-diagram/references",
           "kind": "dir"
         },
         {
-          "path": "skills/backend-architecture/references",
+          "path": "skills/living-ui-craft/references",
           "kind": "dir"
         },
         {
-          "path": "skills/motion-craft/references",
+          "path": "skills/engineering-discipline/references",
+          "kind": "dir"
+        }
+      ],
+      "connections": {
+        "in": [
+          "sk_ui",
+          "sk_video",
+          "sk_motion",
+          "sk_story",
+          "sk_backend",
+          "sk_edge",
+          "sk_apsi",
+          "sk_disc",
+          "sk_diagram",
+          "sk_github"
+        ],
+        "out": [
+          "ext_outputs"
+        ]
+      }
+    },
+    "res_assets": {
+      "label": "Templates & Assets (assets/)",
+      "layer": "data",
+      "summary": "Reusable starters, PRODUCT/DESIGN templates, HTML explorer, CSS/TSX kits, test harness, and Quarto/Draw.io templates (9 of 10 skills).",
+      "paths": [
+        {
+          "path": "skills/repo-diagram/assets",
+          "kind": "dir"
+        },
+        {
+          "path": "skills/living-ui-craft/assets",
+          "kind": "dir"
+        },
+        {
+          "path": "skills/interactive-story-web/assets",
           "kind": "dir"
         }
       ],
@@ -932,21 +1035,21 @@
         ]
       }
     },
-    "res_assets": {
-      "label": "Templates & Assets (assets/)",
-      "layer": "data",
-      "summary": "Reusable starters, JSON tokens, HTML explorer, test harness, and Quarto/Draw.io templates present in 8 of 9 skills (interactive-story-web is references-only).",
+    "res_scripts": {
+      "label": "Validators & Scripts (scripts/)",
+      "layer": "infra",
+      "summary": "Zero-dependency validators and helpers in 5 skills: repo-diagram (IR validator), living-ui-craft (anti-slop scan), github-craft (audit PS1), launch-video-studio (DSP/Lottie), motion-craft (analyzer).",
       "paths": [
         {
-          "path": "skills/repo-diagram/assets",
+          "path": "skills/repo-diagram/scripts",
           "kind": "dir"
         },
         {
-          "path": "skills/launch-video-studio/assets",
+          "path": "skills/living-ui-craft/scripts",
           "kind": "dir"
         },
         {
-          "path": "skills/github-craft/assets",
+          "path": "skills/github-craft/scripts",
           "kind": "dir"
         }
       ],
@@ -955,39 +1058,7 @@
           "sk_ui",
           "sk_video",
           "sk_motion",
-          "sk_backend",
-          "sk_edge",
-          "sk_apsi",
           "sk_diagram",
-          "sk_github"
-        ],
-        "out": [
-          "ext_outputs"
-        ]
-      }
-    },
-    "res_scripts": {
-      "label": "Helper Scripts (scripts/)",
-      "layer": "infra",
-      "summary": "Optional runnable automation scripts included in 3 skills: github-craft (PowerShell audit), launch-video-studio (Python DSP & Lottie), and motion-craft (reference analyzer).",
-      "paths": [
-        {
-          "path": "skills/github-craft/scripts",
-          "kind": "dir"
-        },
-        {
-          "path": "skills/launch-video-studio/scripts",
-          "kind": "dir"
-        },
-        {
-          "path": "skills/motion-craft/scripts",
-          "kind": "dir"
-        }
-      ],
-      "connections": {
-        "in": [
-          "sk_video",
-          "sk_motion",
           "sk_github"
         ],
         "out": [
@@ -1019,16 +1090,16 @@
       }
     },
     "ext_outputs": {
-      "label": "Agent Artifacts & PRs",
+      "label": "Verified Artifacts & PRs",
       "layer": "external",
-      "summary": "Verified outputs produced when agents execute skills: interactive diagrams, audited repos, launch media, and formal docs.",
+      "summary": "Outputs validated before handoff: interactive ELK diagrams, scanned UI, audited repos, launch media, and formal docs.",
       "paths": [
         {
           "path": "skills/repo-diagram/assets/interactive-diagram-template.html",
           "kind": "file"
         },
         {
-          "path": "skills/github-craft/scripts/audit-github-repo.ps1",
+          "path": "skills/living-ui-craft/scripts/anti-slop-scan.mjs",
           "kind": "file"
         }
       ],
@@ -1303,6 +1374,7 @@
 
       fillChips(document.getElementById('drawer-in'), document.getElementById('drawer-in-wrap'), info.connections?.in);
       fillChips(document.getElementById('drawer-out'), document.getElementById('drawer-out-wrap'), info.connections?.out);
+      drawer.style.top = `${Math.ceil((topbar ? topbar.getBoundingClientRect().bottom : 64) + 12)}px`;
       drawer.classList.add('open');
       drawer.setAttribute('aria-hidden', 'false');
       highlightSelection();
@@ -1438,29 +1510,71 @@
       }
     }
 
+    function updateTabPill(animate) {
+      const pill = tabsEl.querySelector('.tab-pill');
+      const active = tabsEl.querySelector('.tab-btn[aria-selected="true"]');
+      if (!pill || !active) return;
+      const parentRect = tabsEl.getBoundingClientRect();
+      const activeRect = active.getBoundingClientRect();
+      const left = activeRect.left - parentRect.left - tabsEl.clientLeft;
+      const top = activeRect.top - parentRect.top - tabsEl.clientTop;
+      pill.style.transition = animate
+        ? 'transform 260ms var(--ease-apple), width 260ms var(--ease-apple), height 200ms var(--ease-apple), opacity 160ms var(--ease-apple)'
+        : 'none';
+      pill.style.width = `${activeRect.width}px`;
+      pill.style.height = `${activeRect.height}px`;
+      pill.style.transform = `translate3d(${left}px, ${top}px, 0)`;
+      pill.style.opacity = '1';
+    }
+
     function renderTabs() {
-      tabsEl.replaceChildren();
+      const hadButtons = tabsEl.querySelectorAll('.tab-btn').length > 0;
       if (views.length <= 1) {
+        tabsEl.replaceChildren();
         tabsEl.style.display = 'none';
         return;
       }
       tabsEl.style.display = 'flex';
-      views.forEach((view, idx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'tab-btn';
-        btn.textContent = view.label || view.id;
-        btn.setAttribute('aria-selected', String(idx === state.viewIndex));
-        btn.addEventListener('click', () => {
-          if (state.viewIndex === idx) return;
-          state.viewIndex = idx;
-          closeDrawer();
-          renderTabs();
-          renderActiveView();
+      if (!hadButtons) {
+        const pill = document.createElement('span');
+        pill.className = 'tab-pill';
+        pill.setAttribute('aria-hidden', 'true');
+        tabsEl.appendChild(pill);
+        views.forEach((view, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tab-btn';
+          btn.textContent = view.label || view.id;
+          btn.setAttribute('aria-selected', String(idx === state.viewIndex));
+          btn.addEventListener('click', () => {
+            if (state.viewIndex === idx) return;
+            state.viewIndex = idx;
+            tabsEl.querySelectorAll('.tab-btn').forEach((el, bIdx) => {
+              el.setAttribute('aria-selected', String(bIdx === state.viewIndex));
+            });
+            updateTabPill(true);
+            closeDrawer();
+            renderActiveView();
+          });
+          tabsEl.appendChild(btn);
         });
-        tabsEl.appendChild(btn);
-      });
+        requestAnimationFrame(() => updateTabPill(false));
+      } else {
+        tabsEl.querySelectorAll('.tab-btn').forEach((el, idx) => {
+          el.setAttribute('aria-selected', String(idx === state.viewIndex));
+        });
+        updateTabPill(true);
+      }
     }
+
+    function syncChromeOffsets() {
+      updateTabPill(false);
+      if (drawer.classList.contains('open')) {
+        drawer.style.top = `${Math.ceil((topbar ? topbar.getBoundingClientRect().bottom : 64) + 12)}px`;
+      }
+    }
+
+    window.addEventListener('resize', syncChromeOffsets, { passive: true });
 
     viewport.addEventListener('pointerdown', (ev) => {
       if (ev.target.closest('.interactive-node')) return;
@@ -1664,6 +1778,9 @@
 
     renderTabs();
     renderActiveView();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => updateTabPill(false));
+    }
   </script>
 </body>
 </html>
