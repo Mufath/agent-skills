@@ -60,3 +60,11 @@ If local development exposes a `/api/auth/dev-login` endpoint:
 - Require **both** `ENVIRONMENT === 'development'` (fail closed in `production`, `test` unless explicitly opted in, or unset) **and** a loopback request host (`localhost`, `127.0.0.1`, `[::1]`).
 - Return `404` (not `403`) outside allowed dev contexts so production reveals zero hint of the endpoint.
 - Cover this guard with an automated test using a production env and a non-loopback host header.
+
+## 7. Single Fail-Closed Secret Helper & Config Allowlisting
+
+Two subtle auth/SSRF bugs appear frequently in small Worker APIs:
+
+1. **Divergent fallback secrets:** Never inline `env.SESSION_HMAC_KEY || 'fallback-a'` in login signing and `env.SESSION_HMAC_KEY || env.APP_PASSWORD || 'admin'` in verification middleware. Centralize signing/verification behind **one** helper that throws/fails closed (`503` or `500`) whenever the secret is missing or too short (e.g., `< 32` chars).
+2. **Header-only CSRF checks:** `X-Requested-With: fetch` alone is weaker than verifying `Origin` / `Sec-Fetch-Site` against your canonical origin (keep both if desired, never only the custom header).
+3. **Mass assignment & upstream `baseUrl` SSRF:** Never merge raw `await req.json()` directly into persisted config (`{ ...current, ...body }`). Allowlist mutable fields with Zod (or an explicit picker) and block user-editable upstream base URLs unless strictly validated against an HTTPS allowlist.

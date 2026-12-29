@@ -50,7 +50,8 @@ To check this skill into a specific repository for a team:
 | Path | Purpose |
 | :--- | :--- |
 | `SKILL.md` | Core standards, security invariants, and 3-phase progressive-disclosure workflow |
-| `references/auth-privacy-and-edge-cache.md` | Blind identity email normalization, hashed CSPRNG D1 sessions, CSRF/CSP, dev-login guards, and Edge Cache safety |
-| `references/database-integrations-and-triage.md` | Partial unique indexes, atomic state guards, hardened webhooks, signed media lifecycle, pure Web Crypto Web Push, and anti-oracle controls |
+| `references/auth-privacy-and-edge-cache.md` | Blind identity email normalization, hashed CSPRNG D1 sessions, CSRF/CSP, fail-closed secret helper, config allowlisting, dev-login guards, and Edge Cache safety |
+| `references/database-integrations-and-triage.md` | Partial unique indexes, atomic state guards, hardened webhooks, magic-bytes & signed media lifecycle, pure Web Crypto Web Push, and anti-oracle controls |
+| `references/durable-objects-and-alarms.md` | Per-tenant SQLite DO partitioning, multi-step alarms, Cron-to-DO namespace safety, subrequest budget guards, manual redirects, and `stdin` secret uploads |
 | `references/testing-and-anti-patterns.md` | Shared `node:sqlite` D1 testing strategy, header/config parity tests, and monolith/drift anti-patterns |
 | `assets/d1-test-harness.ts` | Ready-to-copy `createTestD1()` helper loading `migrations/*.sql` dynamically with real SQLite transactions |

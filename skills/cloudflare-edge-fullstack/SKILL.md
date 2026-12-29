@@ -38,6 +38,7 @@ If the user did not specify a tier, **infer it from the product's actual risk** 
 
 - **Auth, sessions, Edge Cache & strict headers (Tier 2-3):** Read [references/auth-privacy-and-edge-cache.md](./references/auth-privacy-and-edge-cache.md). Use Blind Identity **only** when anonymity/pseudonymity is a product requirement; normal apps can store user emails directly.
 - **SQLite constraints, webhooks, media uploads, Web Push & anti-oracle gates (Tier 2-3, per feature):** Read [references/database-integrations-and-triage.md](./references/database-integrations-and-triage.md) and apply only the section matching the integration you are actually building.
+- **Durable Objects, Alarms & outbound subrequest budgets (only when needed):** Read [references/durable-objects-and-alarms.md](./references/durable-objects-and-alarms.md) for per-tenant SQLite DO partitioning, Cron-to-DO namespace safety, `Budget` guards, manual redirect control, and `stdin` secret uploads.
 - **Real SQLite D1 tests & parity checks (Tier 2-3):** Read [references/testing-and-anti-patterns.md](./references/testing-and-anti-patterns.md) and reuse [assets/d1-test-harness.ts](./assets/d1-test-harness.ts) once the app has real migrations worth testing.
 
 ---
@@ -45,6 +46,7 @@ If the user did not specify a tier, **infer it from the product's actual risk** 
 ## Bundled Files
 
 - [references/auth-privacy-and-edge-cache.md](./references/auth-privacy-and-edge-cache.md) - Blind identity HMAC normalization, revocable hashed sessions, CSRF/CSP rules, dev-login guards, and Edge Cache safety on Cloudflare Workers.
-- [references/database-integrations-and-triage.md](./references/database-integrations-and-triage.md) - Partial unique indexes, atomic state guards, webhook hardening, signed Cloudinary lifecycle, pure Web Crypto Web Push (VAPID), anti-oracle throttling, and triage lessons.
+- [references/database-integrations-and-triage.md](./references/database-integrations-and-triage.md) - Partial unique indexes, atomic state guards, webhook hardening, magic-bytes & signed Cloudinary upload lifecycle, pure Web Crypto Web Push (VAPID), anti-oracle throttling, and triage lessons.
+- [references/durable-objects-and-alarms.md](./references/durable-objects-and-alarms.md) - Per-tenant SQLite DO partitioning, multi-step alarms, Cron-to-DO namespace safety, subrequest budget guards, manual redirects, and `stdin`-based secret uploads.
 - [references/testing-and-anti-patterns.md](./references/testing-and-anti-patterns.md) - Dynamic `node:sqlite` D1 test harness guide, parity checks, and real-world maintainability anti-patterns (monolith growth, drifted test shims, duplicated headers).
 - [assets/d1-test-harness.ts](./assets/d1-test-harness.ts) - Drop-in `createTestD1()` helper using `node:sqlite` with dynamic sorted migration loading, `PRAGMA foreign_keys = ON`, and transactional `batch()`.

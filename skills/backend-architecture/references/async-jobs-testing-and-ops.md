@@ -42,13 +42,37 @@ Test hygiene:
 - Control time with an injectable `clock` or fake timers (no flaky `sleep()`).
 - Isolate every test case with fresh DB state or rolled-back transactions.
 - Never hit live third-party APIs (payments, scrapers, email, push) in automated CI.
+- For undocumented or stateful external systems, build a lightweight **mock target ("digital twin")** supporting configurable latency, clock skew, redirects, and traffic logs alongside sanitized HTML/JSON fixtures so edge cases run deterministically before touching production.
+- Before building UI or full orchestration around an unverified external integration, keep a short **hypothesis/spike log** (assumption, proof status, measured latency/limits) to surface dead ends (disabled APIs, redirect quirks, rate limits) early.
 
 ## 3. Observability: Logs, Metrics & Tracing
 
 When something breaks at 2 AM, you need answers fast without redeploying:
 
 1. **Structured JSON logging** (in Tier 2-3): include `timestamp`, `level`, `requestId` / `traceId`, `route`, `method`, `status`, `durationMs`, and `errorCode`. Always propagate a `requestId` / correlation ID across logs and outbound calls (`X-Request-Id`).
-2. **Redact aggressively:** never log `Authorization`, `Cookie`, passwords, tokens, raw request bodies with PII, or full payment payloads.
+2. **Redact aggressively:** never log `Authorization`, `Cookie`, passwords, tokens, raw request bodies with PII, or full payment payloads. Register dynamic runtime secrets (e.g., per-tenant tokens or passwords loaded from storage) alongside regex patterns so redaction runs **before** logs hit stdout or persistent storage:
+
+```ts
+export class RedactingLogger {
+  private secrets: string[] = [];
+
+  addSecret(value?: string): void {
+    if (value && value.length >= 4 && !this.secrets.includes(value)) {
+      this.secrets.push(value);
+    }
+  }
+
+  redact(input: string): string {
+    let out = input;
+    for (const secret of this.secrets) {
+      out = out.replaceAll(secret, '[REDACTED]');
+    }
+    return out
+      .replace(/(?:cookie|session|token|password|sesskey)=[^;\s&]+/gi, (m) => `${m.split('=')[0]}=[REDACTED]`)
+      .replace(/bot[0-9]+:[a-zA-Z0-9_-]+/gi, 'bot[REDACTED]');
+  }
+}
+```
 3. **Track RED Metrics** per critical route:
    - **R**ate (requests/sec)
    - **E**rrors (4xx vs. 5xx ratio; alert on 5xx spikes)

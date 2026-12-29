@@ -52,7 +52,12 @@ Checklist for payment/donation/external webhooks (e.g., Trakteer, Stripe, Midtra
 - Allowlist avatar/icon image URLs (`https:`, no credentials, exact approved hostname/suffix) to avoid storing hostile tracking or phishing assets.
 - Route flagged webhook text to `pending_review` instead of auto-publishing to a public wall.
 
-## 4. Signed Direct Media Lifecycle (Cloudinary)
+## 4. Direct & Signed Media Upload Lifecycle
+
+Before accepting any uploaded file (direct to Worker/R2/DO or signed to Cloudinary):
+- **Verify magic bytes, not just filename or `Content-Type`:** inspect the actual binary header (e.g., `%PDF-` = `0x25 0x50 0x44 0x46 0x2D`, PNG, JPEG) and compute a `SHA-256` digest via `crypto.subtle.digest` for integrity/deduplication. Enforce max byte size before storing.
+
+For signed direct uploads to Cloudinary:
 
 1. Generate upload signatures via **Web Crypto SHA-1** (sorted non-empty params excluding `file`, `cloud_name`, `resource_type`, `api_key`, suffixed with `apiSecret`).
 2. Scope upload folders per sender (`<prefix>/<senderFolderHash>`) so one user cannot overwrite or guess another user's draft path.
