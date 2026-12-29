@@ -35,7 +35,7 @@
 - **Spatial Coherence:** `<scene rules, zero overlap, zero clipping>`
 
 ## 6. Hard Prohibitions (Anti-Slop)
-1. Zero em-dashes (`—`) anywhere in UI copy or docs.
+1. Zero em-dashes (`U+2014`) anywhere in UI copy or docs.
 2. No decorative version pills (`v1.0`), `New ✨` badges, `Sparkles` icons, or emoji-filled UI pills.
 3. No neon purple-blue glows, gradient headline text, fake metrics, or dead links (`href="#"`).
 4. No hand-coded complex SVG mascots or unverified AI slop images.

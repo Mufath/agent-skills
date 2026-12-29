@@ -1,0 +1,166 @@
+{
+  "version": 1,
+  "description": "Lightweight golden prompt smoke evals ensuring every skill has a clear trigger, an adjacent non-trigger for disambiguation, and measurable pass criteria.",
+  "evals": [
+    {
+      "skill": "apsi-srs-craft",
+      "shouldTrigger": "Susun dokumen APSI Bab 1-3 dalam format Quarto Book dengan SSOT Registry, RTM, dan BPMN monokrom untuk sistem reservasi ruang.",
+      "shouldNotTrigger": "Buat diagram arsitektur klikabel interaktif dari repo GitHub ini untuk README.",
+      "passCriteria": [
+        "Separates [AS-BUILT] vs [PLANNED PATCH] claims grounded in code",
+        "Uses strict monochrome OMG UML 2.5 / BPMN 2.0 conventions",
+        "Maintains locked SSOT IDs linked across requirements and RTM"
+      ]
+    },
+    {
+      "skill": "backend-architecture",
+      "shouldTrigger": "Design a modular monolith backend architecture with ADR, API contract, outbox events, and OWASP API checks.",
+      "shouldNotTrigger": "Polish the hero typography and spacing on this marketing landing page.",
+      "passCriteria": [
+        "Right-sizes architecture tier to actual load and risk",
+        "Defines explicit error envelopes, authz ownership, and state transitions",
+        "Covers serverless/async pitfalls (waitUntil, idempotency, log redaction)"
+      ]
+    },
+    {
+      "skill": "business-ops-erp",
+      "shouldTrigger": "Design a multi-tenant POS and inventory system with append-only stock ledger, purchase order receiving, and CSV import pipeline.",
+      "shouldNotTrigger": "Build a timed live leaderboard with soft-close anti-sniping rules.",
+      "passCriteria": [
+        "Derives stock/cash balances from immutable ledger entries in transactions",
+        "Recomputes pricing/totals server-side in integer minor units",
+        "Runs staged dry-run validation and deduplication for CSV/Excel imports"
+      ]
+    },
+    {
+      "skill": "cloudflare-edge-fullstack",
+      "shouldTrigger": "Harden a single-origin Cloudflare Workers + Hono + D1 app with hashed sessions, Edge Cache guards, Durable Object alarms, and node:sqlite tests.",
+      "shouldNotTrigger": "Create a 45-second Remotion product launch video with beat-synced audio.",
+      "passCriteria": [
+        "Selects the appropriate risk tier (Tier 1 MVP to Tier 3 high-trust)",
+        "Uses shared node:sqlite D1 harness with real BEGIN/COMMIT/ROLLBACK",
+        "Protects private APIs from Edge Cache poisoning and subrequest exhaustion"
+      ]
+    },
+    {
+      "skill": "engineering-discipline",
+      "shouldTrigger": "Before adding three new npm packages for this refactor, evaluate whether stdlib or existing repo helpers can solve it cleanly with minimal tests.",
+      "shouldNotTrigger": "Generate a monochrome Draw.io BPMN 2.0 process diagram for a thesis report.",
+      "passCriteria": [
+        "Climbs the 6-rung YAGNI complexity ladder without cutting security/validation",
+        "Reproduces bugs or verifies behavior with real checks instead of assumptions",
+        "Keeps diffs tightly scoped with zero speculative abstractions"
+      ]
+    },
+    {
+      "skill": "geospatial-web-map",
+      "shouldTrigger": "Build an interactive MapLibre GL corridor map from GeoJSON road centerlines without swapped coordinates or U-turn routing spikes.",
+      "shouldNotTrigger": "Build an indoor 360-degree panoramic room tour with a 3D dollhouse viewer.",
+      "passCriteria": [
+        "Standardizes on GeoJSON [lng, lat] and validates via validate-geojson.mjs",
+        "Separates large GeoJSON data out of JS bundles",
+        "Wraps WebGL map roots in an ErrorBoundary and checks light/dark contrast"
+      ]
+    },
+    {
+      "skill": "github-craft",
+      "shouldTrigger": "Audit this repository before pushing: check metadata, bilingual README hygiene, secret/bloat leaks, Conventional Commits, and green CI.",
+      "shouldNotTrigger": "Design an anti-sniping auction ranking engine with SSE streams.",
+      "passCriteria": [
+        "Runs audit-github-repo.ps1 and checks tracked bloat/secrets",
+        "Enforces zero em-dashes and accurate repo metadata/homepage",
+        "Only adds CI badges after verifying a live green workflow run"
+      ]
+    },
+    {
+      "skill": "interactive-sim-game",
+      "shouldTrigger": "Build a browser-based emergency triage simulation game with pure decoupled engine rules, scarce reserved stock, and a cross-page countdown timer.",
+      "shouldNotTrigger": "Create a linear 4-chapter mobile Wrapped story with a share card.",
+      "passCriteria": [
+        "Isolates pure simulation math from UI components with unit tests",
+        "Uses canonical entity IDs and structured rule conflicts instead of includes()",
+        "Anchors timers to startMs and avoids global localStorage.clear()"
+      ]
+    },
+    {
+      "skill": "interactive-story-web",
+      "shouldTrigger": "Create a mobile-first 4-chapter Wrapped web recap with deterministic seeded charts, ducked Web Audio, and an offline 4:5 Canvas share card.",
+      "shouldNotTrigger": "Write a real-time warehouse procurement and stock opname API.",
+      "passCriteria": [
+        "Uses deterministic PRNG and compositor-only backdrop motion",
+        "Gates audio playback on user gesture with SFX auto-ducking",
+        "Generates privacy-safe share cards client-side without server upload"
+      ]
+    },
+    {
+      "skill": "launch-video-studio",
+      "shouldTrigger": "Storyboard and build a 45s Remotion product launch video aligned to a music beat drop with companion 4:5 carousel frames.",
+      "shouldNotTrigger": "Validate a GeoJSON road layer inside a bounding box.",
+      "passCriteria": [
+        "Grounds visuals in real product UI tokens and readable hold times",
+        "Syncs major transitions and hero reveal to the beat drop",
+        "Designs low-passed SFX with sidechain ducking and companion social frames"
+      ]
+    },
+    {
+      "skill": "living-ui-craft",
+      "shouldTrigger": "Redesign this neon AI-slop dashboard into a warm editorial interface with PRODUCT.md, DESIGN.md, anti-slop scan, and mobile/desktop QA.",
+      "shouldNotTrigger": "Set up a Cloudflare D1 migration and partial unique index test.",
+      "passCriteria": [
+        "Separates PRODUCT.md intent from DESIGN.md visual tokens",
+        "Runs anti-slop-scan.mjs with zero errors and verifies 1440px + 390px viewports",
+        "Avoids both neon AI slop and lifeless monochrome unslop templates"
+      ]
+    },
+    {
+      "skill": "llm-app-integration",
+      "shouldTrigger": "Integrate an LLM extraction step into a Telegram bot with strict JSON validation, prompt-injection screening, entity disambiguation, and webhook auth.",
+      "shouldNotTrigger": "Render an interactive ELK architecture explorer HTML file for a repo.",
+      "passCriteria": [
+        "Treats model output as untrusted with runtime schema validation and fallbacks",
+        "Places cheap rate-limit/syntax/safety checks before metered LLM calls",
+        "Asks users to clarify ambiguous record matches instead of guessing silently"
+      ]
+    },
+    {
+      "skill": "motion-craft",
+      "shouldTrigger": "Plan an engine-agnostic 30s UI morph edit using curated easing tokens, hold-ratio targets, and CC0 SFX cues.",
+      "shouldNotTrigger": "Create an interactive 360 indoor museum tour with shortest-path routing.",
+      "passCriteria": [
+        "Selects the matching archetype and verified hold/FPS/LUFS targets",
+        "Uses intentional cubic-bezier curves from easing tokens",
+        "Provides structured cue sheets compatible with the target animation backend"
+      ]
+    },
+    {
+      "skill": "realtime-auction-queue",
+      "shouldTrigger": "Build a timed auction and live priority queue with atomic bids, capped soft-close anti-sniping, SSE updates, identifier masking, and safe CSV export.",
+      "shouldNotTrigger": "Build a multi-floor 3D dollhouse floor plan viewer in Three.js.",
+      "passCriteria": [
+        "Shares SSOT event/status constants and breaks ties by earliest acceptedAt",
+        "Enforces maxExtensions/hardCloseAt caps inside atomic DB transactions",
+        "Masks public identifiers server-side and neutralizes CSV formula prefixes"
+      ]
+    },
+    {
+      "skill": "repo-diagram",
+      "shouldTrigger": "Generate a GitDiagram-style clickable architecture explorer HTML from this repository and verify every node path exists on disk.",
+      "shouldNotTrigger": "Build an ERP stock reorder point calculator with MOQ and cash reserves.",
+      "passCriteria": [
+        "Maps nodes to verified real files and stays within L1 readability limits",
+        "Passes scripts/validate-diagram.mjs --root . --strict with 0 errors",
+        "Exports clean interactive Light/Dark ELK explorer with PNG/SVG/PDF export"
+      ]
+    },
+    {
+      "skill": "spatial-360-twin",
+      "shouldTrigger": "Build a multi-floor 360-degree panoramic campus tour and 3D dollhouse using one WebGL context, north-offset compass calibration, and shortest-path routing.",
+      "shouldNotTrigger": "Draw an outdoor Leaflet city map with H3 hexagon cells.",
+      "passCriteria": [
+        "Uses one shared WebGL context with SRGBColorSpace and NoToneMapping",
+        "Evicts panorama textures via true LRU cache with disposal",
+        "Validates room graph and asset sizes with validate-spatial-graph.mjs"
+      ]
+    }
+  ]
+}

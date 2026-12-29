@@ -1,6 +1,6 @@
 # Broadcast Audio Design & Synthesis (`build_audio.py`)
 
-Sound drives half of how polished a launch video feels. Generic loud white-noise whooshes ruin soft craft/productivity videos — design custom velvet transitions synced cleanly to the music grid.
+Sound drives half of how polished a launch video feels. Generic loud white-noise whooshes ruin soft craft/productivity videos - design custom velvet transitions synced cleanly to the music grid.
 
 ---
 
@@ -9,8 +9,8 @@ Sound drives half of how polished a launch video feels. Generic loud white-noise
 Before sizing visual scenes:
 1. Listen/inspect the chosen soundtrack (`MP3`/`WAV`) and find:
    - **Track BPM** and exact bar length (`240 / BPM` seconds per 4-beat bar).
-   - **Build-up & Drop timestamp (`DROP_SRC_SEC`)** — where the main beat/percussion blooms cleanly.
-   - **Natural musical resolve (`END_SRC_SEC`)** — a real cadence/chord decay rather than chopping mid-beat with a jarring volume fade.
+   - **Build-up & Drop timestamp (`DROP_SRC_SEC`)** - where the main beat/percussion blooms cleanly.
+   - **Natural musical resolve (`END_SRC_SEC`)** - a real cadence/chord decay rather than chopping mid-beat with a jarring volume fade.
 2. Solve `START_OFFSET_SEC`:
    If your Hook (`S1`) + Title Riser (`S2`) span e.g. `9.90s`, then pick:
    `START_OFFSET_SEC = DROP_SRC_SEC - 9.90`
@@ -31,7 +31,7 @@ Use `scripts/audio_kit_template.py` (Python + NumPy + FFmpeg) to synthesize dete
 2. **Soft Paper Card Flick (`make_soft_card_flick`):**
    - Short (`0.26s`) velvet air tail peaked slightly early (`0.38`) + muted pitch-dropping thump (`145 Hz` decaying rapidly). Ideal for swiping cards or dismissing old UI.
 3. **Organic Pops (`make_pop`):**
-   - Clean upward-pitched sine fundamental (`460–920 Hz`) + gentle 2nd harmonic (`0.25x`) decaying fast (`0.06–0.09s`) — pan slightly left/right (`pan = -0.35..+0.35`) when cards or chips pop in spatially.
+   - Clean upward-pitched sine fundamental (`460–920 Hz`) + gentle 2nd harmonic (`0.25x`) decaying fast (`0.06–0.09s`) - pan slightly left/right (`pan = -0.35..+0.35`) when cards or chips pop in spatially.
 4. **Crisp UI Clicks (`make_click`):**
    - High body pitch-drop (`1850–2100 Hz`) + crisp harmonic snap (`2.15x`) + micro 5ms transient noise burst. Place **exactly 1 frame before or ON the press ripple peak**.
 5. **Natural Mechanical Keystroke Bursts (`make_key_tick`) & Scramble Ticks (`make_scramble_tick`):**
@@ -47,7 +47,7 @@ Use `scripts/audio_kit_template.py` (Python + NumPy + FFmpeg) to synthesize dete
 
 - **Lead impacts by 1–2 frames (`~16–33ms`):** Placing clicks, whooshes, and pops 1–2 frames slightly ahead of visual settle makes cuts feel razor-synced (audio slightly behind the visual feels sluggish).
 - **Automatic Sidechain Ducking (`apply_sidechain_duck`):**
-  - Compute stereo peak envelope of the `sfx` bus, smooth attack (`15ms`) + decay (`90ms`), and automatically attenuate `bgm_bed` up to `~42%` (`-4.7 dB`) whenever SFX or chimes speak — zero manual volume keyframing needed!
+  - Compute stereo peak envelope of the `sfx` bus, smooth attack (`15ms`) + decay (`90ms`), and automatically attenuate `bgm_bed` up to `~42%` (`-4.7 dB`) whenever SFX or chimes speak - zero manual volume keyframing needed!
 - **Soft Limiter + Target RMS:**
   - Normalize combined stereo mix toward **`-14.5 dBFS` integrated RMS** (capping automatic gain boost at `1.55x` so quiet sections aren't over-pumped) and apply soft `tanh` saturation against a **`0.891` (`-1.0 dBFS`) peak ceiling** so nothing ever clips cleanly.
   - Fade final `90ms` to silence and verify printed terminal stats (`Master RMS`, `Peak`, `BGM`, `SFX` balance) before rendering final `.mp4`.

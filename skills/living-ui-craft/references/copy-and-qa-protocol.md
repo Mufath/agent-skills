@@ -4,7 +4,7 @@
 
 AI-written interfaces give themselves away instantly through punctuation, tone, and clutter. Follow these strict rules across all UI copy, empty states, alerts, and documentation:
 
-1. **Zero Em-Dashes (`—`):** Never use the em-dash character (`—`) in UI text, labels, tooltips, or READMEs. Use commas, periods, colons, parentheses, or short hyphens (`-`) / pipes (`|`) when separating titles.
+1. **Zero Em-Dashes (`U+2014`):** Never use the em-dash character (`U+2014`) in UI text, labels, tooltips, or READMEs. Use commas, periods, colons, parentheses, or short hyphens (`-`) / pipes (`|`) when separating titles.
 2. **Concise & Grounded, Never Overwordy:** Write short, direct sentences. Cut empty filler adjectives ("revolutionary", "seamless synergy", "next-generation").
 3. **Zero Decorative UI Clutter:**
    - Never add useless metadata pills like `App • v3.0`, `Community Guide • v2.0`, `New ✨`, or emoji-stuffed status badges.

@@ -43,6 +43,64 @@ function checkReadme(filePath, { requireNoEmDash = false } = {}) {
   }
 }
 
+function checkAllSkillMarkdownNoEmDash(skillPath, skillName) {
+  function walk(dir) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walk(full);
+      } else if (entry.name.endsWith('.md')) {
+        const text = fs.readFileSync(full, 'utf8');
+        if (text.includes('\u2014')) {
+          errors.push(`${path.relative(rootDir, full)} contains an em-dash (U+2014).`);
+        }
+      }
+    }
+  }
+  walk(skillPath);
+}
+
+function checkGoldenEvals(skillDirs) {
+  const evalPath = path.join(rootDir, 'evals', 'golden-prompts.json');
+  if (!fs.existsSync(evalPath)) {
+    errors.push('Missing evals/golden-prompts.json.');
+    return;
+  }
+  let parsed;
+  try {
+    parsed = JSON.parse(fs.readFileSync(evalPath, 'utf8'));
+  } catch (err) {
+    errors.push(`Invalid JSON in evals/golden-prompts.json: ${err.message}`);
+    return;
+  }
+  const list = Array.isArray(parsed.evals) ? parsed.evals : [];
+  const seen = new Set();
+  for (const item of list) {
+    if (!item?.skill || typeof item.skill !== 'string') {
+      errors.push('evals/golden-prompts.json entry is missing string "skill".');
+      continue;
+    }
+    if (seen.has(item.skill)) {
+      errors.push(`Duplicate eval entry for skill "${item.skill}".`);
+    }
+    seen.add(item.skill);
+    if (!skillDirs.includes(item.skill)) {
+      errors.push(`Eval references unknown skill "${item.skill}".`);
+    }
+    if (!item.shouldTrigger || !item.shouldNotTrigger) {
+      errors.push(`Eval for "${item.skill}" must include shouldTrigger and shouldNotTrigger.`);
+    }
+    if (!Array.isArray(item.passCriteria) || item.passCriteria.length < 2) {
+      errors.push(`Eval for "${item.skill}" must include at least 2 passCriteria items.`);
+    }
+  }
+  for (const dirName of skillDirs) {
+    if (!seen.has(dirName)) {
+      errors.push(`Skill "${dirName}" is missing a golden prompt eval in evals/golden-prompts.json.`);
+    }
+  }
+}
+
 checkReadme(path.join(rootDir, 'README.md'), { requireNoEmDash: true });
 checkReadme(path.join(rootDir, 'README.id.md'), { requireNoEmDash: true });
 
@@ -84,7 +142,10 @@ for (const dirName of skillDirs) {
   }
 
   checkReadme(path.join(skillPath, 'README.md'), { requireNoEmDash: false });
+  checkAllSkillMarkdownNoEmDash(skillPath, dirName);
 }
+
+checkGoldenEvals(skillDirs);
 
 console.log(`=== agent-skills integrity check ===`);
 console.log(`Skills verified: ${skillDirs.length}`);

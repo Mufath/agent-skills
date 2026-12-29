@@ -22,7 +22,7 @@ Works across any product character (playful community apps, warm editorial sites
 4. **Zero visual seams, zero card clones, zero broken proportions.** Color and atmosphere must flow continuously from topbar/hero through every section into the footer (no abrupt white drop-offs or hard `border-t` cuts). Vary card compositions across sections, balance desktop and mobile equally, and eliminate awkward empty voids or lopsided column splits.
 5. **Real curated assets over crude manual SVGs or AI image slop.** Never draw complex mascots, scenes, or characters with hand-coded SVG or generic AI art. Be honest about asset gaps and use curated open-source vector/Lottie libraries or clean photography. Arrange visual elements into coherent scenes with realistic scale, zero overlap, and zero container clipping.
 6. **60fps interactive motion without scroll jank.** Animate compositor-only properties (`transform`, `opacity`), cap active simultaneous heavy animations (Lottie/WebGL/Canvas) to focal elements, trigger secondary motions on hover/tap/intersection, avoid scroll-heavy full-page SVG filters, and respect `prefers-reduced-motion`.
-7. **Human, zero-em-dash copy and modern interactive controls.** Never use em-dashes (`—`), decorative version/emoji pills (`v3.0`, `New ✨`, `Sparkles`), or outdated raw browser date/time/select widgets when modern custom controls fit better.
+7. **Human, zero-em-dash copy and modern interactive controls.** Never use em-dashes (`U+2014`), decorative version/emoji pills (`v3.0`, `New ✨`, `Sparkles`), or outdated raw browser date/time/select widgets when modern custom controls fit better.
 
 ---
 
@@ -60,7 +60,7 @@ Read [references/motion-assets-and-performance.md](./references/motion-assets-an
 
 ### Phase 5: Copywriting & Navigation Hygiene
 Read [references/copy-and-qa-protocol.md](./references/copy-and-qa-protocol.md) for the full copy and QA checklist:
-- Zero em-dashes (`—`) anywhere in UI copy, labels, or docs.
+- Zero em-dashes (`U+2014`) anywhere in UI copy, labels, or docs.
 - Concise, grounded, human language; no marketing hype, no technical cryptography/DB jargon on user-facing hero/forms, and empathetic non-blaming error states.
 - Context-aware navigation (header CTA adapts when already on the primary action page; route renames update every URL, link, and label completely).
 - Non-spammy placement for support/promo elements (one clean spot rather than repeating across every card).

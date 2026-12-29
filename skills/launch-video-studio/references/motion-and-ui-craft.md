@@ -2,7 +2,7 @@
 
 ## 1. Continuous 60fps Apple/Keynote Motion Rules
 
-Motion should feel fluid, physical, and weight-balanced — never robotic linear glides or jittery quantized frames.
+Motion should feel fluid, physical, and weight-balanced - never robotic linear glides or jittery quantized frames.
 
 ### Exponential Approach (`expApproach`)
 Instead of stiff linear slides, pull entrances toward rest proportionally:
@@ -19,7 +19,7 @@ export function expApproach(
   return to + (from - to) * remaining;
 }
 ```
-- **Continuous math only:** Never apply `Math.floor()` to continuous spatial coordinates or easing steps at 60fps — otherwise slow drifts stutter visibly at 30fps cadence.
+- **Continuous math only:** Never apply `Math.floor()` to continuous spatial coordinates or easing steps at 60fps - otherwise slow drifts stutter visibly at 30fps cadence.
 - **Always move gently:** Every scene should maintain subtle ambient camera drift (`scale: 1.02 -> 1.06` or soft pan `15px`) even during readable holds so frames stay cinematic, never frozen like a slide deck.
 
 ### Whip Exits with Unclipped `DirectionalBlur`
@@ -49,7 +49,7 @@ Fast horizontal flings or punchy camera zooms look sharp when smeared proportion
 ## 3. Real Product UI & Asset Extraction
 
 ### Recreating Real UI Instead of Fuzzy Screenshots
-Compressed screenshots turn blurry under 3D tilts or camera zooms. Rebuild the exact product card, notification toast, form composer, or message thread as clean JSX inside Remotion using the product's actual fonts, tokens, badges, and micro-copy — and only insert curated/generated media thumbnails (loaded via `staticFile()`).
+Compressed screenshots turn blurry under 3D tilts or camera zooms. Rebuild the exact product card, notification toast, form composer, or message thread as clean JSX inside Remotion using the product's actual fonts, tokens, badges, and micro-copy - and only insert curated/generated media thumbnails (loaded via `staticFile()`).
 
 ### Extracting `.lottie` Archives for `@remotion/lottie`
 Modern web apps store zipped `.lottie` files (`public/animations/*.lottie`). `@remotion/lottie` consumes plain Lottie JSON directly and locks animations deterministically to Remotion's clock:

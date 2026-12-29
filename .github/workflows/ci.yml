@@ -21,35 +21,24 @@ jobs:
         with:
           node-version: 22
 
-      - name: Syntax-check .mjs scripts
+      - name: Syntax-check all .mjs scripts (auto-discovered)
         run: |
-          node --check scripts/verify-repo.mjs
-          node --check skills/repo-diagram/scripts/validate-diagram.mjs
-          node --check skills/living-ui-craft/scripts/anti-slop-scan.mjs
-          node --check skills/geospatial-web-map/scripts/validate-geojson.mjs
-          node --check skills/business-ops-erp/scripts/erp-invariants.mjs
-          node --check skills/interactive-sim-game/scripts/sim-engine.mjs
-          node --check skills/llm-app-integration/scripts/llm-guards.mjs
-          node --check skills/spatial-360-twin/scripts/spatial-math.mjs
-          node --check skills/spatial-360-twin/scripts/validate-spatial-graph.mjs
-          node --check skills/realtime-auction-queue/scripts/auction-queue.mjs
+          set -euo pipefail
+          mapfile -t mjs_files < <(find scripts skills -type f -name '*.mjs' | sort)
+          echo "Checking ${#mjs_files[@]} .mjs files..."
+          for file in "${mjs_files[@]}"; do
+            node --check "$file"
+          done
 
-      - name: Verify skill frontmatter and README hygiene
+      - name: Verify skill frontmatter, READMEs, em-dashes, and golden evals
         run: node scripts/verify-repo.mjs
 
-      - name: Run unit and D1 SQLite tests
+      - name: Run all unit and D1 SQLite tests (auto-discovered)
         run: |
-          node --test \
-            skills/repo-diagram/scripts/validate-diagram.test.mjs \
-            skills/living-ui-craft/scripts/anti-slop-scan.test.mjs \
-            skills/geospatial-web-map/scripts/validate-geojson.test.mjs \
-            skills/business-ops-erp/scripts/erp-invariants.test.mjs \
-            skills/interactive-sim-game/scripts/sim-engine.test.mjs \
-            skills/llm-app-integration/scripts/llm-guards.test.mjs \
-            skills/spatial-360-twin/scripts/spatial-math.test.mjs \
-            skills/spatial-360-twin/scripts/validate-spatial-graph.test.mjs \
-            skills/realtime-auction-queue/scripts/auction-queue.test.mjs \
-            skills/cloudflare-edge-fullstack/examples/sample-d1.test.mjs
+          set -euo pipefail
+          mapfile -t test_files < <(find skills -type f -name '*.test.mjs' | sort)
+          echo "Running ${#test_files[@]} test suites..."
+          node --test "${test_files[@]}"
 
       - name: Validate interactive architecture explorer (strict)
         run: node skills/repo-diagram/scripts/validate-diagram.mjs docs/architecture-diagram.html --root . --strict
