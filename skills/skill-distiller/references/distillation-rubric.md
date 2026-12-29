@@ -30,7 +30,15 @@ Two skills with fuzzy descriptions compete and confuse agents. For every new ski
 2. Add a crisp boundary sentence in `SKILL.md` naming adjacent skills and when to switch (e.g., outdoor maps vs indoor 360 tours; chaptered stories vs real-time simulation games).
 3. Author one `shouldTrigger` and one adjacent `shouldNotTrigger` prompt in `evals/golden-prompts.json` to lock the boundary.
 
-## 4. Quality Bar Before Merging
+## 4. Evidence & Limitations Report
+
+Before promoting rules into the library, summarize each extraction honestly in three buckets:
+
+- **Verified evidence:** Specific files, commits, tests, or bugs actually inspected in the source project.
+- **Inferred generalization:** The universal rule abstracted from that evidence (and why it applies beyond one repo).
+- **Uninspected boundaries:** Subsystems, runtime behaviors, or external services you did *not* read or test (never pretend they are covered).
+
+## 5. Quality Bar Before Merging
 
 - `SKILL.md` is concise (`<= 200` lines, ideally `50-90` lines) and zero em-dashes (`U+2014`).
 - `scripts/` helpers (when included) are zero-dependency where feasible, with real `node --test` edge-case tests.

@@ -21,6 +21,7 @@ Turn real engineering scars, bug fixes, and proven architectures from a complete
 3. **Evidence over platitudes.** Every extracted rule must trace back to a real failure mode, invariant, security fix, or measured trade-off observed in the project. Skip generic advice an agent already knows.
 4. **Ship deterministic checks where possible.** Pair domain skills with zero-dependency `.mjs` helpers/validators and `node --test` suites instead of relying solely on markdown prose.
 5. **Verify leaks and library health before finishing.** Run `check-skill-leaks.mjs` with `--deny-terms` listing the source project's name, domain, and identifiers, plus the target repo's integrity checks and CI.
+6. **Stay strictly within authorized sources.** Extract only from repositories or artifacts you own or have permission to inspect; report **evidence vs inferred lessons vs uninspected boundaries** explicitly rather than claiming coverage of unread files.
 
 ---
 
