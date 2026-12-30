@@ -4,7 +4,7 @@
  * Zero external dependencies (uses Node 22 built-in fetch).
  *
  * Supports:
- *   - gemini    (GEMINI_API_KEY, default model: gemini-2.5-flash)
+ *   - gemini    (GEMINI_API_KEY, default model: gemini-3.5-flash-lite)
  *   - openai    (OPENAI_API_KEY, default model: gpt-4o-mini)
  *   - anthropic (ANTHROPIC_API_KEY, default model: claude-haiku-4-5-20251001)
  *
@@ -22,7 +22,7 @@ const skillsDir = path.join(rootDir, 'skills');
 const evalPath = path.join(rootDir, 'evals', 'golden-prompts.json');
 
 const DEFAULT_MODELS = {
-  gemini: 'gemini-2.5-flash',
+  gemini: 'gemini-3.5-flash-lite',
   openai: 'gpt-4o-mini',
   anthropic: 'claude-haiku-4-5-20251001',
 };
