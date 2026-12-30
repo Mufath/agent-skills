@@ -4,8 +4,8 @@
  * (or standalone HTML files containing `const DIAGRAM_DATA = { ... };`).
  *
  * Usage:
- *   node validate-diagram.mjs path/to/diagram-data.json [--root path/to/repo] [--strict]
- *   node validate-diagram.mjs path/to/architecture-diagram.html [--root path/to/repo]
+ *   node validate-diagram.mjs path/to/diagram-data.json [--root path/to/repo] [--public] [--strict]
+ *   node validate-diagram.mjs path/to/architecture-diagram.html [--root path/to/repo] [--public] [--strict]
  */
 
 import fs from 'node:fs';
@@ -38,14 +38,23 @@ const VALID_LAYERS = new Set(['client', 'backend', 'data', 'external', 'security
 const VALID_VIEW_TYPES = new Set(['flowchart', 'sequence', 'er', 'state']);
 const RAW_HTML_RE = /<\/?(?:br|b|i|em|strong|span|div|p|small|sub|sup|code|a|img|svg)\b[^>]*>/i;
 
+// Public showcase leakage detectors (activated by --public or data.audience === 'public').
+const PUBLIC_FILE_EXT_RE = /\b[\w/-]+\.(?:ts|tsx|js|jsx|mjs|cjs|py|go|rs|java|kt|rb|php|sql|jsonc|toml|ya?ml|env|astro|svelte|vue)\b/i;
+const PUBLIC_HEADER_RE = /\b(?:X-(?:Webhook|API|Api|Auth|CSRF|Signature|Secret|Token)[-A-Za-z0-9]*|Authorization\s*:|Bearer\s+)/;
+const PUBLIC_CRON_RE = /(?:\*|\d+(?:\/\d+)?)\s+(?:\*|\d+(?:\/\d+)?)\s+(?:\*|\d+)\s+(?:\*|\d+)\s+(?:\*|\d+)/;
+const PUBLIC_TABLE_COUNT_RE = /\b\d+\s+(?:tables?|tabel)\b/i;
+const PUBLIC_VERSION_RE = /\b(?:[a-z][a-z0-9_-]*@\d+\.\d+\.\d+|v?\d+\.\d+\.\d+)\b/i;
+
 function parseArgs(argv) {
-  const args = { file: null, root: null, strict: false };
+  const args = { file: null, root: null, strict: false, isPublic: false };
   for (let i = 0; i < argv.length; i++) {
     const token = argv[i];
     if (token === '--root' && argv[i + 1]) {
       args.root = path.resolve(argv[++i]);
     } else if (token === '--strict') {
       args.strict = true;
+    } else if (token === '--public') {
+      args.isPublic = true;
     } else if (!token.startsWith('--') && !args.file) {
       args.file = path.resolve(token);
     }
@@ -155,7 +164,32 @@ function extractFlowchartNodeIds(mermaid) {
   return ids;
 }
 
-function validate(data, rootDir) {
+function validatePublicText(text, scopeLabel, warnings) {
+  const value = String(text || '');
+  if (!value) return;
+  if (PUBLIC_FILE_EXT_RE.test(value)) {
+    const m = value.match(PUBLIC_FILE_EXT_RE);
+    warnings.push(`[public] ${scopeLabel} exposes filename/extension "${m[0]}". Replace with a logical label.`);
+  }
+  if (PUBLIC_HEADER_RE.test(value)) {
+    const m = value.match(PUBLIC_HEADER_RE);
+    warnings.push(`[public] ${scopeLabel} exposes auth/header name "${m[0].trim()}". Replace with a generic label (e.g. "Signed Webhook").`);
+  }
+  if (PUBLIC_CRON_RE.test(value)) {
+    const m = value.match(PUBLIC_CRON_RE);
+    warnings.push(`[public] ${scopeLabel} exposes cron schedule "${m[0]}". Replace with "Scheduled Daily Job".`);
+  }
+  if (PUBLIC_TABLE_COUNT_RE.test(value)) {
+    const m = value.match(PUBLIC_TABLE_COUNT_RE);
+    warnings.push(`[public] ${scopeLabel} exposes table count "${m[0]}". Omit internal sizing in public diagrams.`);
+  }
+  if (PUBLIC_VERSION_RE.test(value)) {
+    const m = value.match(PUBLIC_VERSION_RE);
+    warnings.push(`[public] ${scopeLabel} exposes exact version "${m[0]}". Keep broad tech names only.`);
+  }
+}
+
+function validate(data, rootDir, forcePublic = false) {
   const errors = [];
   const warnings = [];
 
@@ -164,10 +198,34 @@ function validate(data, rootDir) {
     return { errors, warnings, stats: {} };
   }
 
-  for (const field of ['repo', 'branch', 'summary', 'views', 'nodes']) {
+  const isPublic = forcePublic || data.audience === 'public';
+
+  const requiredFields = isPublic ? ['repo', 'summary', 'views', 'nodes'] : ['repo', 'branch', 'summary', 'views', 'nodes'];
+  for (const field of requiredFields) {
     if (!(field in data)) {
       errors.push(`Missing top-level field: "${field}".`);
     }
+  }
+
+  if ('techStack' in data) {
+    if (!Array.isArray(data.techStack)) {
+      errors.push('techStack must be an array of { layer, items[] } objects.');
+    } else {
+      for (let i = 0; i < data.techStack.length; i++) {
+        const group = data.techStack[i];
+        if (!group || typeof group !== 'object' || typeof group.layer !== 'string' || !group.layer.trim() || !Array.isArray(group.items) || group.items.length === 0) {
+          errors.push(`techStack[${i}] must include a non-empty "layer" string and non-empty "items" array.`);
+        } else if (isPublic) {
+          for (const item of group.items) {
+            if (typeof item === 'string' && PUBLIC_VERSION_RE.test(item)) {
+              warnings.push(`[public] techStack[${i}] exposes exact version "${item}". Keep broad stack names only.`);
+            }
+          }
+        }
+      }
+    }
+  } else if (isPublic) {
+    warnings.push('[public] Missing "techStack" summary. Include { layer, items[] } so public readers can see the stack.');
   }
 
   const views = Array.isArray(data.views) ? data.views : [];
@@ -201,6 +259,10 @@ function validate(data, rootDir) {
 
     if (view.mermaid.includes('\u2014')) {
       warnings.push(`View "${vid}" contains an em-dash (U+2014). Prefer ":", "-", or parentheses.`);
+    }
+
+    if (isPublic) {
+      validatePublicText(view.mermaid, `View "${vid}" mermaid`, warnings);
     }
 
     if (view.type === 'flowchart') {
@@ -247,12 +309,16 @@ function validate(data, rootDir) {
 
     if (!meta.label || typeof meta.label !== 'string') {
       errors.push(`Node "${id}" is missing a string label.`);
+    } else if (isPublic) {
+      validatePublicText(meta.label, `Node "${id}" label`, warnings);
     }
     if (!VALID_LAYERS.has(meta.layer)) {
       warnings.push(`Node "${id}" has non-standard layer "${meta.layer}". Expected one of: ${Array.from(VALID_LAYERS).join(', ')}.`);
     }
     if (!meta.summary || typeof meta.summary !== 'string') {
       warnings.push(`Node "${id}" is missing a summary.`);
+    } else if (isPublic) {
+      validatePublicText(meta.summary, `Node "${id}" summary`, warnings);
     }
 
     if (meta.connections && typeof meta.connections === 'object') {
@@ -267,13 +333,16 @@ function validate(data, rootDir) {
     }
 
     const paths = Array.isArray(meta.paths) ? meta.paths : [];
-    if (paths.length === 0) {
+    if (paths.length === 0 && !isPublic) {
       warnings.push(`Node "${id}" has no mapped repository paths.`);
     }
     for (const p of paths) {
       if (!p || typeof p.path !== 'string' || !p.path.trim()) {
         errors.push(`Node "${id}" has an invalid path entry.`);
         continue;
+      }
+      if (isPublic) {
+        warnings.push(`[public] Node "${id}" includes source path "${p.path}". Omit private paths in public showcase exports.`);
       }
       if (rootDir) {
         const candidate = path.resolve(rootDir, p.path);
@@ -291,6 +360,7 @@ function validate(data, rootDir) {
     errors,
     warnings,
     stats: {
+      mode: isPublic ? 'public' : 'internal',
       views: views.length,
       nodes: nodeIds.length,
       verifiedPaths: rootDir ? verifiedPaths : null,
@@ -302,7 +372,7 @@ function validate(data, rootDir) {
 function main() {
   const args = parseArgs(process.argv.slice(2));
   if (!args.file) {
-    console.error('Usage: node validate-diagram.mjs <diagram.json|explorer.html> [--root <repoDir>] [--strict]');
+    console.error('Usage: node validate-diagram.mjs <diagram.json|explorer.html> [--root <repoDir>] [--public] [--strict]');
     process.exit(2);
   }
   if (!fs.existsSync(args.file)) {
@@ -322,9 +392,9 @@ function main() {
     process.exit(1);
   }
 
-  const { errors, warnings, stats } = validate(data, args.root);
+  const { errors, warnings, stats } = validate(data, args.root, args.isPublic);
 
-  console.log(`=== repo-diagram validation: ${path.basename(args.file)} ===`);
+  console.log(`=== repo-diagram validation (${stats.mode || 'internal'}): ${path.basename(args.file)} ===`);
   console.log(`Views: ${stats.views ?? 0} | Nodes: ${stats.nodes ?? 0}` + (stats.verifiedPaths !== null ? ` | Paths verified: ${stats.verifiedPaths} | Missing: ${stats.missingPaths}` : ''));
 
   for (const w of warnings) {

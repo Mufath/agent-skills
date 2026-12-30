@@ -332,6 +332,36 @@
       border: 1px solid rgba(0, 0, 0, 0.18);
     }
 
+    .stack-bar {
+      position: fixed;
+      bottom: 54px;
+      left: 14px;
+      max-width: calc(100vw - 28px);
+      z-index: 15;
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+    .stack-bar.visible { display: flex; }
+    .stack-bar strong { color: var(--text); font-weight: 700; margin-right: 2px; }
+    .stack-pill {
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 10.5px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
     .hint {
       position: fixed;
       bottom: 14px;
@@ -498,7 +528,7 @@
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
-      .topbar, .drawer, .legend, .hint, .status-box { display: none !important; }
+      .topbar, .drawer, .legend, .stack-bar, .hint, .status-box { display: none !important; }
       .print-header {
         display: flex;
         align-items: baseline;
@@ -589,6 +619,8 @@
       </div>
     </div>
   </aside>
+
+  <div class="stack-bar" id="stack-bar" aria-label="Tech stack used"></div>
 
   <div class="legend" aria-label="Layer legend">
     <span class="legend-item"><span class="swatch" style="background:#E0F2FE"></span>Client</span>
@@ -789,9 +821,39 @@
     const statusBox = document.getElementById('status-box');
     const searchInput = document.getElementById('search-input');
 
-    document.getElementById('repo-title').textContent = data.repo || 'Architecture Explorer';
-    document.getElementById('repo-branch').textContent = data.branch || 'main';
-    document.title = `${data.repo || 'Repository'} | Architecture Diagram`;
+    const isPublic = data.audience === 'public';
+    const displayTitle = data.title || data.repo || (isPublic ? 'System Overview' : 'Architecture Explorer');
+    const stackGroups = Array.isArray(data.techStack) ? data.techStack : [];
+    const stackLine = stackGroups
+      .map((g) => (g && Array.isArray(g.items) && g.items.length ? `${g.layer}: ${g.items.join(', ')}` : ''))
+      .filter(Boolean)
+      .join('  |  ');
+    const stackFlat = stackGroups
+      .flatMap((g) => (g && Array.isArray(g.items) ? g.items : []))
+      .filter(Boolean);
+
+    document.getElementById('repo-title').textContent = displayTitle;
+    const branchEl = document.getElementById('repo-branch');
+    if (isPublic || !data.branch) {
+      branchEl.style.display = 'none';
+    } else {
+      branchEl.textContent = data.branch;
+    }
+    document.title = `${displayTitle} | Architecture Diagram`;
+
+    const stackBarEl = document.getElementById('stack-bar');
+    if (stackBarEl && stackFlat.length > 0) {
+      const lbl = document.createElement('strong');
+      lbl.textContent = 'Stack:';
+      stackBarEl.appendChild(lbl);
+      stackFlat.forEach((item) => {
+        const pill = document.createElement('span');
+        pill.className = 'stack-pill';
+        pill.textContent = String(item);
+        stackBarEl.appendChild(pill);
+      });
+      stackBarEl.classList.add('visible');
+    }
 
     function safeGithubUrl(entry) {
       const base = String(data.githubBaseUrl || '').replace(/\/+$/, '');
@@ -1241,8 +1303,8 @@
         const textCol = isDark ? '#94A3B8' : '#57534E';
         const titleCol = isDark ? '#F1F5F9' : '#1C1917';
         const pad = 48;
-        const headerH = 54;
-        const footerH = 34;
+        const headerH = stackLine ? 62 : 54;
+        const footerH = isPublic ? 40 : 34;
         const maxSide = 4096;
         const totalNatW = state.natW + pad * 2;
         const totalNatH = state.natH + pad * 2 + headerH + footerH;
@@ -1269,11 +1331,14 @@
         const viewLabel = views[state.viewIndex]?.label || views[state.viewIndex]?.id || 'Diagram';
         ctx.fillStyle = titleCol;
         ctx.font = '700 22px "Plus Jakarta Sans", system-ui, sans-serif';
-        ctx.fillText(`${data.repo || 'Architecture'}  |  ${viewLabel}`, pad, pad + 26);
+        ctx.fillText(`${displayTitle}  |  ${viewLabel}`, pad, pad + 26);
 
         ctx.fillStyle = textCol;
-        ctx.font = '400 13px "JetBrains Mono", ui-monospace, monospace';
-        ctx.fillText(`branch: ${data.branch || 'main'}`, pad, pad + 46);
+        ctx.font = '400 12.5px "JetBrains Mono", ui-monospace, monospace';
+        const subMeta = isPublic
+          ? (stackLine ? `Stack: ${stackLine}` : 'High-level public architecture overview')
+          : `branch: ${data.branch || 'main'}`;
+        ctx.fillText(subMeta.slice(0, 140), pad, pad + 46);
 
         // Diagram body
         ctx.drawImage(img, pad, pad + headerH, state.natW, state.natH);
@@ -1282,7 +1347,7 @@
         ctx.fillStyle = textCol;
         ctx.font = '500 12px "JetBrains Mono", ui-monospace, monospace';
         ctx.textAlign = 'right';
-        ctx.fillText(data.repo || '', totalNatW - pad, totalNatH - 18);
+        ctx.fillText(isPublic ? 'Public Overview (internal files & secrets omitted)' : (data.repo || ''), totalNatW - pad, totalNatH - 18);
 
         const pngBlob = await new Promise((resolve, reject) => {
           canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('PNG encode failed'))), 'image/png');
@@ -1303,8 +1368,10 @@
 
     document.getElementById('export-pdf').addEventListener('click', () => {
       const viewLabel = views[state.viewIndex]?.label || views[state.viewIndex]?.id || 'Diagram';
-      document.getElementById('print-title').textContent = `${data.repo || 'Architecture'} | ${viewLabel}`;
-      document.getElementById('print-meta').textContent = `branch: ${data.branch || 'main'}`;
+      document.getElementById('print-title').textContent = `${displayTitle} | ${viewLabel}`;
+      document.getElementById('print-meta').textContent = isPublic
+        ? (stackLine ? `Stack: ${stackLine}` : 'High-level public overview')
+        : `branch: ${data.branch || 'main'}`;
       window.print();
     });
 

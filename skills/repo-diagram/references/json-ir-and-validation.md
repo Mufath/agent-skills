@@ -29,6 +29,7 @@ Always run these steps in order before handing off a diagram:
 | Concise edge labels (`<= 4` words) | Warning | Prevents clipped pills and wide corridors |
 | Non-standard semantic layer names | Warning | Keeps semantic color palette consistent |
 | Em-dash (`U+2014`) inside Mermaid source | Warning | Preserves clean repository style |
+| Public-mode checks (`--public` / `audience: "public"`): missing `techStack`, filenames/extensions, auth headers, cron schedules, table counts, exact patch versions, leaked `paths[]` | Warning | Keeps public portfolio/social diagrams friendly and reconnaissance-safe |
 
 ## 3. PR / Change-Verification Gate
 

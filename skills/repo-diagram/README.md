@@ -48,5 +48,8 @@ To check this skill into a specific repository for a team:
 | `SKILL.md` | 3-phase GitDiagram-style workflow, accuracy rules, and output routing |
 | `references/repo-mapping-and-zoom-levels.md` | Repo sampling, Architecture Summary + mapping table, L1/L2/L3 zoom budgeting, and path verification |
 | `references/mermaid-syntax-and-styling.md` | Strict Mermaid syntax rules, reserved keywords, accessible `classDef` palettes, and diagram recipes |
-| `assets/interactive-diagram-template.html` | Standalone interactive HTML explorer (pan/zoom, search, multi-view tabs, click-to-inspect drawer, theme toggle, SVG export) |
+| `references/public-showcase-mode.md` | Public/portfolio redaction rules, friendly `techStack` summary format, and `--public` validation |
+| `references/json-ir-and-validation.md` | Fail-closed JSON-IR workflow, validator checks, and PR diagram drift gate |
+| `scripts/validate-diagram.mjs` | Zero-dependency validator for internal paths and `--public` showcase leakage checks |
+| `assets/interactive-diagram-template.html` | Standalone interactive HTML explorer (pan/zoom, search, multi-view tabs, click-to-inspect drawer, theme toggle, optional `techStack` bar, SVG/PNG/PDF export) |
 | `assets/diagram-data.example.json` | Example JSON data contract for the interactive explorer |
