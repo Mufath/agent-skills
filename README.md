@@ -317,6 +317,15 @@ You can install **a single skill** or **all skills** into your global Antigravit
 
 See [`docs/testing-and-evals.md`](./docs/testing-and-evals.md) for the step-by-step guide to testing in **Claude Code** / **OpenAI Codex** and running periodic **live LLM trigger evals**.
 
+### Verified Results (`2026-12-30`)
+
+| Check | Result | Scope & Evidence |
+| :--- | :--- | :--- |
+| 3-OS CI (`ubuntu`, `windows`, `macos`) | Passing | `verify-repo`, `eval-triggers --strict`, unit tests, `validate-diagram --strict`, `anti-slop-scan` ([run `52800061731`](https://github.com/Mufath/agent-skills/actions/runs/52800061731)) |
+| Deterministic Trigger Benchmark | `18/18` pos, `0/18` false | All 18 skills lexical disambiguation (`node scripts/eval-triggers.mjs --strict`) |
+| Live LLM Trigger Eval (`gemini-3.5-flash-lite`) | `18/18` pos (`100%`), `0/18` false, `0` errors | 36 golden prompts via GitHub Actions with pacing + retry/backoff ([run `52799118170`](https://github.com/Mufath/agent-skills/actions/runs/52799118170)) |
+| Cross-Agent Manual Smoke Tests | `6/6` passed (`0` misroutes) | Fresh isolated sessions: **Claude Code** (`context-grounding`, `realtime-auction-queue`, `spatial-360-twin`) and **OpenAI Codex** (`geospatial-web-map`, `business-ops-erp`, `llm-app-integration`). Remaining 12 skills are covered by CI + LLM evals, not yet manually smoke-tested end-to-end in Claude/Codex. |
+
 ### Option 1: Install via `npx skills` (Single Skill or All)
 
 Install only one skill:

@@ -117,3 +117,15 @@ EVAL_PROVIDER=anthropic ANTHROPIC_API_KEY="your-key" \
 ## 5. Avoid Overfitting Your Eval Suite
 
 Once a month, test **3-5 casual, unscripted prompts** (mixing Indonesian and English, avoiding exact words copied from `SKILL.md` descriptions). Whenever a real prompt misfires, tighten the competing skills' YAML `description` boundaries and add the fixed case to `evals/golden-prompts.json`.
+
+---
+
+## 6. Recorded Verification Log
+
+### `2026-12-30` (`v1.2.0`)
+- **3-OS CI (`ubuntu-latest`, `windows-latest`, `macos-latest`):** Passed ([run `52800061731`](https://github.com/Mufath/agent-skills/actions/runs/52800061731)).
+- **Live LLM Trigger Eval (`gemini-3.5-flash-lite`, `delay=4200ms`, `retries=4`):** `18/18 (100.0%)` positive Top-1 accuracy, `0/18 (0.0%)` false triggers, `0` invalid/error responses (retry recovered 8 transient HTTP `503` spikes) ([run `52799118170`](https://github.com/Mufath/agent-skills/actions/runs/52799118170)).
+- **Manual isolated smoke tests (fresh session per prompt, zero shared chat history):**
+  - **Claude Code (`.claude/skills/`):** `context-grounding` (brief + `CONTEXT.md`), `realtime-auction-queue` (design + `5/5` built-in tests), `spatial-360-twin` (single-context WebGL viewer + `5/5` tests + 12-node validator).
+  - **OpenAI Codex (`.agents/skills/`):** `geospatial-web-map` (MapLibre corridor app + dual GeoJSON validator pass), `business-ops-erp` (multi-tenant POS/ledger spec + PostgreSQL DDL + minor-unit pricing math), `llm-app-integration` (Telegram webhook bot + strict JSON/grounding/injection guards + `6/6` tests).
+  - *Scope note:* The remaining 12 skills are verified via 3-OS CI, deterministic lexical evals, and the live LLM trigger eval, not yet manually smoke-tested end-to-end inside Claude Code or Codex.

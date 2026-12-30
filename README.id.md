@@ -317,6 +317,15 @@ Anda dapat memasang **satu skill tertentu** atau **seluruh skill** ke folder ski
 
 Lihat [`docs/testing-and-evals.md`](./docs/testing-and-evals.md) untuk panduan *step-by-step* menguji di **Claude Code** / **OpenAI Codex** serta menjalankan **evaluasi trigger berkala dengan LLM nyata**.
 
+### Hasil Terverifikasi (`2026-12-30`)
+
+| Pengujian | Hasil | Cakupan & Bukti |
+| :--- | :--- | :--- |
+| CI 3-OS (`ubuntu`, `windows`, `macos`) | Hijau | `verify-repo`, `eval-triggers --strict`, unit tests, `validate-diagram --strict`, `anti-slop-scan` ([run `52800061731`](https://github.com/Mufath/agent-skills/actions/runs/52800061731)) |
+| Benchmark Trigger Deterministik | `18/18` pos, `0/18` false | Disambiguasi leksikal seluruh 18 skill (`node scripts/eval-triggers.mjs --strict`) |
+| Live LLM Trigger Eval (`gemini-3.5-flash-lite`) | `18/18` pos (`100%`), `0/18` false, `0` error | 36 golden prompt lewat GitHub Actions dengan pacing + retry/backoff ([run `52799118170`](https://github.com/Mufath/agent-skills/actions/runs/52799118170)) |
+| Smoke Test Manual Lintas Agent | `6/6` lulus (`0` salah routing) | Sesi baru terisolasi: **Claude Code** (`context-grounding`, `realtime-auction-queue`, `spatial-360-twin`) dan **OpenAI Codex** (`geospatial-web-map`, `business-ops-erp`, `llm-app-integration`). 12 skill lainnya sudah teruji CI + LLM eval, namun belum di-smoke-test manual end-to-end di Claude/Codex. |
+
 ### Opsi 1: Instal via `npx skills` (Satuan atau Semua)
 
 Memasang satu skill saja:
