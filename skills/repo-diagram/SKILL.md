@@ -29,13 +29,14 @@ Turn any codebase, folder, or system specification into a **verified, readable, 
 
 ### Phase 1: Repository Discovery & Component Mapping
 Read [references/repo-mapping-and-zoom-levels.md](./references/repo-mapping-and-zoom-levels.md):
-1. List the directory tree while ignoring noise (`node_modules`, `dist`, `.git`, build caches, lockfiles).
-2. Read key manifests, entrypoint files, routes/controllers, schema/migrations, external integration helpers, and CI workflows.
-3. Pick the right view(s) for the request:
+1. **Confirm audience first if unspecified:** Ask briefly whether the diagram is for **internal engineering** (exact filenames, paths, headers, schedules) or **public showcase** (`audience: "public"` with redacted internals and a friendly `techStack` summary; never add a client-side toggle inside one shared HTML file). If the user already stated the destination (e.g., private README/PR review vs IG/portfolio/public post), proceed without asking.
+2. List the directory tree while ignoring noise (`node_modules`, `dist`, `.git`, build caches, lockfiles).
+3. Read key manifests, entrypoint files, routes/controllers, schema/migrations, external integration helpers, and CI workflows.
+4. Pick the right view(s) for the request:
    - **L1 System Overview (`flowchart TB` or `LR`)**: Default GitDiagram-style repo map (10-22 nodes, 3-5 subgraphs).
    - **L2 Deep-Dive Flow (`flowchart LR` or `sequenceDiagram`)**: One critical lifecycle (auth/OAuth, upload, webhook, moderation, queue).
    - **L3 Data / Lifecycle (`erDiagram` or `stateDiagram-v2`)**: Tables/relations or explicit entity status transitions.
-4. Draft the **Architecture Summary** and **Component-to-Path Mapping Table**, verifying every path exists.
+5. Draft the **Architecture Summary** and **Component-to-Path Mapping Table**, verifying every path exists (or redacted node summaries + `techStack` for public mode).
 
 ### Phase 2: Mermaid Authoring & Semantic Styling
 Read [references/mermaid-syntax-and-styling.md](./references/mermaid-syntax-and-styling.md):
