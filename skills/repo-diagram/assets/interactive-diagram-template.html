@@ -1303,7 +1303,33 @@
         const textCol = isDark ? '#94A3B8' : '#57534E';
         const titleCol = isDark ? '#F1F5F9' : '#1C1917';
         const pad = 48;
-        const headerH = stackLine ? 62 : 54;
+        const maxTextW = Math.max(320, state.natW);
+        const metaFont = '400 12.5px "JetBrains Mono", ui-monospace, monospace';
+        const lineHeight = 19;
+        const subMetaLines = [];
+        const measureCanvas = document.createElement('canvas');
+        const measureCtx = measureCanvas.getContext('2d');
+        measureCtx.font = metaFont;
+
+        if (isPublic && stackLine) {
+          const segments = stackLine.split('  |  ');
+          let current = 'Stack: ';
+          segments.forEach((seg, idx) => {
+            const piece = idx === 0 ? seg : `  |  ${seg}`;
+            const candidate = current + piece;
+            if (current === 'Stack: ' || measureCtx.measureText(candidate).width <= maxTextW) {
+              current = candidate;
+            } else {
+              subMetaLines.push(current);
+              current = seg;
+            }
+          });
+          if (current.trim()) subMetaLines.push(current);
+        } else {
+          subMetaLines.push(isPublic ? 'High-level public architecture overview' : `branch: ${data.branch || 'main'}`);
+        }
+
+        const headerH = 44 + subMetaLines.length * lineHeight + 12;
         const footerH = isPublic ? 40 : 34;
         const maxSide = 4096;
         const totalNatW = state.natW + pad * 2;
@@ -1334,11 +1360,10 @@
         ctx.fillText(`${displayTitle}  |  ${viewLabel}`, pad, pad + 26);
 
         ctx.fillStyle = textCol;
-        ctx.font = '400 12.5px "JetBrains Mono", ui-monospace, monospace';
-        const subMeta = isPublic
-          ? (stackLine ? `Stack: ${stackLine}` : 'High-level public architecture overview')
-          : `branch: ${data.branch || 'main'}`;
-        ctx.fillText(subMeta.slice(0, 140), pad, pad + 46);
+        ctx.font = metaFont;
+        subMetaLines.forEach((line, idx) => {
+          ctx.fillText(line, pad, pad + 48 + idx * lineHeight);
+        });
 
         // Diagram body
         ctx.drawImage(img, pad, pad + headerH, state.natW, state.natH);
