@@ -35,6 +35,8 @@ function parseArgs(argv) {
     minAccuracy: 90,
     maxFalseTrigger: 5,
     timeoutMs: 25000,
+    delayMs: null,
+    maxRetries: 4,
   };
   for (let i = 0; i < argv.length; i++) {
     const t = argv[i];
@@ -43,6 +45,8 @@ function parseArgs(argv) {
     else if (t === '--model' && argv[i + 1]) args.model = argv[++i];
     else if (t === '--min-accuracy' && argv[i + 1]) args.minAccuracy = Number(argv[++i]);
     else if (t === '--max-false-trigger' && argv[i + 1]) args.maxFalseTrigger = Number(argv[++i]);
+    else if (t === '--delay-ms' && argv[i + 1]) args.delayMs = Math.max(0, Number(argv[++i]));
+    else if (t === '--max-retries' && argv[i + 1]) args.maxRetries = Math.max(0, Number(argv[++i]));
   }
   if (!args.provider) {
     if (process.env.GEMINI_API_KEY) args.provider = 'gemini';
@@ -50,6 +54,7 @@ function parseArgs(argv) {
     else if (process.env.ANTHROPIC_API_KEY) args.provider = 'anthropic';
   }
   if (!args.model && args.provider) args.model = DEFAULT_MODELS[args.provider] || '';
+  if (args.delayMs === null) args.delayMs = args.provider === 'gemini' ? 4200 : 250;
   return args;
 }
 
@@ -117,6 +122,28 @@ function extractJsonObject(raw) {
   return JSON.parse(cleaned.slice(start, end + 1));
 }
 
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+const RETRYABLE_STATUSES = new Set([429, 500, 502, 503, 504]);
+
+function parseRetryAfterMs(headers, bodyText, status, attempt) {
+  const header = headers?.get?.('retry-after');
+  if (header) {
+    const secs = Number(header);
+    if (Number.isFinite(secs) && secs >= 0) return Math.min(60000, Math.round(secs * 1000));
+    const dateMs = Date.parse(header) - Date.now();
+    if (Number.isFinite(dateMs) && dateMs > 0) return Math.min(60000, dateMs);
+  }
+  const match = String(bodyText || '').match(/"retryDelay"\s*:\s*"([\d.]+)s"/);
+  if (match) {
+    const secs = Number(match[1]);
+    if (Number.isFinite(secs) && secs > 0) return Math.min(60000, Math.ceil(secs * 1000) + 500);
+  }
+  const base = status === 429 ? 15000 : 2000;
+  const backoff = Math.min(60000, base * 2 ** attempt);
+  return Math.round(backoff + Math.random() * 1000);
+}
+
 async function fetchWithTimeout(url, options, timeoutMs) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -131,12 +158,15 @@ async function callModel(provider, model, systemPrompt, userPrompt, timeoutMs) {
   if (provider === 'gemini') {
     const key = process.env.GEMINI_API_KEY;
     if (!key) throw new Error('Missing GEMINI_API_KEY.');
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
     const res = await fetchWithTimeout(
       url,
       {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': key,
+        },
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: systemPrompt }] },
           contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
@@ -145,7 +175,14 @@ async function callModel(provider, model, systemPrompt, userPrompt, timeoutMs) {
       },
       timeoutMs
     );
-    if (!res.ok) throw new Error(`Gemini API HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
+    if (!res.ok) {
+      const text = await res.text();
+      const err = new Error(`Gemini API HTTP ${res.status}: ${text.slice(0, 320)}`);
+      err.status = res.status;
+      err.headers = res.headers;
+      err.bodyText = text;
+      throw err;
+    }
     const json = await res.json();
     return json?.candidates?.[0]?.content?.parts?.[0]?.text || '';
   }
@@ -173,7 +210,14 @@ async function callModel(provider, model, systemPrompt, userPrompt, timeoutMs) {
       },
       timeoutMs
     );
-    if (!res.ok) throw new Error(`OpenAI API HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
+    if (!res.ok) {
+      const text = await res.text();
+      const err = new Error(`OpenAI API HTTP ${res.status}: ${text.slice(0, 320)}`);
+      err.status = res.status;
+      err.headers = res.headers;
+      err.bodyText = text;
+      throw err;
+    }
     const json = await res.json();
     return json?.choices?.[0]?.message?.content || '';
   }
@@ -200,12 +244,33 @@ async function callModel(provider, model, systemPrompt, userPrompt, timeoutMs) {
       },
       timeoutMs
     );
-    if (!res.ok) throw new Error(`Anthropic API HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
+    if (!res.ok) {
+      const text = await res.text();
+      const err = new Error(`Anthropic API HTTP ${res.status}: ${text.slice(0, 320)}`);
+      err.status = res.status;
+      err.headers = res.headers;
+      err.bodyText = text;
+      throw err;
+    }
     const json = await res.json();
     return json?.content?.[0]?.text || '';
   }
 
   throw new Error(`Unsupported provider "${provider}". Expected gemini, openai, or anthropic.`);
+}
+
+async function callModelWithRetry(args, systemPrompt, userPrompt, label) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await callModel(args.provider, args.model, systemPrompt, userPrompt, args.timeoutMs);
+    } catch (err) {
+      const transient = RETRYABLE_STATUSES.has(err.status) || err.name === 'AbortError' || err instanceof TypeError;
+      if (!transient || attempt >= args.maxRetries) throw err;
+      const waitMs = parseRetryAfterMs(err.headers, err.bodyText, err.status, attempt);
+      console.log(`[RETRY] ${label}: ${err.status ? `HTTP ${err.status}` : err.name}, waiting ${(waitMs / 1000).toFixed(1)}s (${attempt + 1}/${args.maxRetries})`);
+      await sleep(waitMs);
+    }
+  }
 }
 
 async function main() {
@@ -230,16 +295,19 @@ async function main() {
     process.exit(2);
   }
 
-  console.log(`=== Live LLM Trigger Eval (${args.provider} / ${args.model}) ===`);
+  console.log(`=== Live LLM Trigger Eval (${args.provider} / ${args.model}, delay=${args.delayMs}ms, retries=${args.maxRetries}) ===`);
   let posPass = 0;
   let negFalseTriggers = 0;
   let invalidResponses = 0;
+  let requestIndex = 0;
   const misses = [];
 
   for (const item of evals) {
     // Positive trigger check
+    if (requestIndex > 0 && args.delayMs > 0) await sleep(args.delayMs);
+    requestIndex++;
     try {
-      const rawPos = await callModel(args.provider, args.model, systemPrompt, item.shouldTrigger, args.timeoutMs);
+      const rawPos = await callModelWithRetry(args, systemPrompt, item.shouldTrigger, `POS:${item.skill}`);
       const parsedPos = extractJsonObject(rawPos);
       const picked = String(parsedPos.skill || '').trim();
       if (!allowed.has(picked)) {
@@ -256,8 +324,10 @@ async function main() {
     }
 
     // Negative disambiguation check
+    if (requestIndex > 0 && args.delayMs > 0) await sleep(args.delayMs);
+    requestIndex++;
     try {
-      const rawNeg = await callModel(args.provider, args.model, systemPrompt, item.shouldNotTrigger, args.timeoutMs);
+      const rawNeg = await callModelWithRetry(args, systemPrompt, item.shouldNotTrigger, `NEG:${item.skill}`);
       const parsedNeg = extractJsonObject(rawNeg);
       const picked = String(parsedNeg.skill || '').trim();
       if (!allowed.has(picked)) {
