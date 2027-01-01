@@ -10,7 +10,7 @@ Keep descriptions to **1 concise English sentence (90-160 characters)** with **z
 
 Examples:
 - `NEXORA: Business Operating System & BI platform for retail SMEs with POS, inventory, purchasing, cashflow, demand forecasting, and recommendations.`
-- `SubSecond: Serverless zero-browser assignment auto-submitter for UNAIR Hebat e-learning built on Cloudflare Workers & Durable Objects.`
+- `TaskRunner: Serverless scheduled task automation platform built with Cloudflare Workers & Durable Objects.`
 - `Crowdsensed hyper-local air quality & microclimate monitoring platform for urban EV fleets, built with SwiftUI (Swift 6) & an interactive web prototype.`
 
 Avoid:

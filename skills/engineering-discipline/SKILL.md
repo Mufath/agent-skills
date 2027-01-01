@@ -19,6 +19,18 @@ Write the **smallest safe change** that solves the real problem, prove it works 
 4. **Tests are proof, not optimism.** Deliver in small vertical slices, reproduce bugs with a failing test before patching whenever feasible, and report exact commands and outcomes without claiming unrun checks passed.
 5. **Reject rationalizations.** When tempted to skip verification, widen scope, or defer an obvious flaw, check the anti-rationalization table in [references/anti-rationalization-and-tdd.md](./references/anti-rationalization-and-tdd.md).
 
+## Rule Adaptation: Hard Invariants vs Default Heuristics
+
+Skills preserve proven lessons, not permanent dogma. When applying any skill (including this one), separate rules into two tiers:
+
+- **Hard Invariants (never silently cut):** Trust-boundary validation, authorization, injection prevention, atomic writes, data-loss safeguards, accessibility, and honest verification of executed checks.
+- **Default Heuristics (override with evidence):** Stack preferences, visual recipes, helper templates, node/line budgets, and legacy runtime workarounds.
+
+**Override Protocol:** If the repository, official docs, or a newer native platform feature clearly offers a simpler, safer, or better approach than a skill heuristic, **do not follow the stale rule blindly**. Instead:
+1. Apply the better approach (while keeping all Hard Invariants intact).
+2. State in 1-2 lines which heuristic you overrode and the concrete evidence (docs, version, benchmark, or explicit user direction).
+3. If the lesson generalizes beyond this task, propose a focused update via `skill-distiller` instead of silently drifting.
+
 ## Lean Delivery Loop
 
 ```text

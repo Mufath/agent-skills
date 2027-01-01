@@ -14,15 +14,22 @@ Build interfaces that feel **alive, cohesive, proportionate, and unmistakably de
 
 Works across any product character (playful community apps, warm editorial sites, sleek dark/ambient themes, dense admin dashboards, interactive widgets) and complements project-specific `DESIGN.md` files.
 
-## Non-Negotiable Principles
+## Hard Invariants (Never Cut)
 
 1. **Read `PRODUCT.md`, `DESIGN.md`, and product truth first, never improvise brand identity.** Inspect existing `PRODUCT.md`, `DESIGN.md`, styles, logos, real routes, and domain language before touching a component. Keep audience/page intent separate from visual tokens using [assets/PRODUCT-TEMPLATE.md](./assets/PRODUCT-TEMPLATE.md) and [assets/DESIGN-TEMPLATE.md](./assets/DESIGN-TEMPLATE.md) so future chats never drift.
-2. **Faithful to references, never sterile and never slop.** When the user shares a reference screenshot, site, or mockup, match its actual layout grammar, surface depth, and proportions directly instead of falling back to a generic webpage template. Keep surfaces alive and expressive where the product calls for warmth, and calm/high-contrast on utility or admin surfaces.
-3. **Preview before heavy implementation.** For new visual directions, major redesigns, or graphic templates, present a clear design plan or concrete preview on localhost before rolling out across pages or deploying to production. Always build a dev-only dummy preview state when auth/data blocks inspecting gated pages (like `/admin` or user portals).
-4. **Zero visual seams, zero card clones, zero broken proportions.** Color and atmosphere must flow continuously from topbar/hero through every section into the footer (no abrupt white drop-offs or hard `border-t` cuts). Vary card compositions across sections, balance desktop and mobile equally, and eliminate awkward empty voids or lopsided column splits.
-5. **Real curated assets over crude manual SVGs or AI image slop.** Never draw complex mascots, scenes, or characters with hand-coded SVG or generic AI art. Be honest about asset gaps and use curated open-source vector/Lottie libraries or clean photography. Arrange visual elements into coherent scenes with realistic scale, zero overlap, and zero container clipping.
-6. **60fps interactive motion without scroll jank.** Animate compositor-only properties (`transform`, `opacity`), cap active simultaneous heavy animations (Lottie/WebGL/Canvas) to focal elements, trigger secondary motions on hover/tap/intersection, avoid scroll-heavy full-page SVG filters, and respect `prefers-reduced-motion`.
-7. **Human, zero-em-dash copy and modern interactive controls.** Never use em-dashes (`U+2014`), decorative version/emoji pills (`v3.0`, `New ✨`, `Sparkles`), or outdated raw browser date/time/select widgets when modern custom controls fit better.
+2. **Spatial coherence, accessibility, and reduced-motion safety.** Elements belong to one coherent scene with zero unintended overlap, zero container clipping, zero horizontal overflow, visible focus indicators, and `prefers-reduced-motion` support.
+3. **Smooth compositor motion without jank.** Animate compositor-only properties (`transform`, `opacity`) by default, cap simultaneous heavy animations (Lottie/WebGL/Canvas) to focal elements, and avoid scroll-heavy full-page SVG filters that degrade frame rate.
+4. **Verify before declaring done.** Run the static scan and inspect the rendered result on localhost across desktop and mobile before shipping (see Phase 6). Always provide a dev-only dummy preview state when auth/data blocks inspecting gated pages (like `/admin` or user portals).
+
+## Default Heuristics (Override With Evidence)
+
+These are strong starting defaults to avoid both AI slop and sterile monochrome templates. **You may override any heuristic** when explicit user direction, an established brand system, or a demonstrably better native CSS/platform pattern applies (follow the Override Protocol in `engineering-discipline`: name the heuristic and give 1 line of evidence).
+
+1. **Faithful to references, never sterile and never slop.** When the user shares a reference screenshot, site, or mockup, match its actual layout grammar, surface depth, and proportions directly instead of falling back to a generic webpage template. Keep surfaces alive and expressive where the product calls for warmth, and calm/high-contrast on utility or admin surfaces.
+2. **Preview before heavy implementation.** For new visual directions, major redesigns, or graphic templates, present a clear design plan or concrete preview on localhost before rolling out across pages or deploying to production.
+3. **Zero visual seams and varied card rhythm.** Aim for continuous color/atmosphere flow across sections (avoiding abrupt drop-offs or hard `border-t` cuts) and vary card compositions across sections. Override intentionally when a hard divider or uniform grid matches the product's editorial/utility grammar.
+4. **Real curated assets over crude manual SVGs or AI image slop.** Prefer curated open-source vector/Lottie libraries or clean photography over hand-coded complex mascots/scenes or generic AI art. Be honest about asset gaps; custom crisp geometric SVG marks or product diagrams are fine when they fit the craft bar.
+5. **Human, zero-em-dash copy and modern interactive controls.** Prefer concise, grounded copy without em-dashes (`U+2014`) or decorative hype/emoji pills (`v3.0`, `New ✨`, `Sparkles`), and prefer custom accessible controls over clunky native widgets when they measurably improve usability. Override copy punctuation or native inputs if house style, locale conventions, or mobile platform ergonomics make them better.
 
 ---
 
@@ -68,7 +75,7 @@ Read [references/copy-and-qa-protocol.md](./references/copy-and-qa-protocol.md) 
 
 ### Phase 6: Static Scan & Localhost Visual QA (Mandatory Finish Gate)
 Never declare a UI change done after only reading code or running a build:
-1. Run the zero-dependency static anti-slop scan first: `node scripts/anti-slop-scan.mjs <src-or-file>` (checks em-dashes, `transition: all`, missing focus rings, purple neon gradient tells, hype badges, native dialogs, and Inter-only stacks).
+1. Run the zero-dependency static anti-slop scan first: `node scripts/anti-slop-scan.mjs <src-or-file>` (checks em-dashes, `transition: all`, missing focus rings, purple neon gradient tells, hype badges, native dialogs, and Inter-only stacks). Fix all `error` findings (e.g., missing focus rings); `warn`/`info` findings on intentional heuristic overrides may be kept if justified in one line against `PRODUCT.md`/`DESIGN.md`.
 2. Verify on **localhost first** (never push unverified UI changes straight to production).
 3. Inspect **both desktop (`1440px`) and mobile (`390px`) viewports** in a real browser, checking specifically for:
    - Element collisions, cut-off/clipped containers, horizontal overflow, and lopsided column proportions.

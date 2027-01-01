@@ -10,7 +10,7 @@ Use Node 22+'s built-in `node:sqlite` (`DatabaseSync(':memory:')`) via [assets/d
 - Always run `PRAGMA foreign_keys = ON;`.
 - Wrap `batch(statements)` inside real `BEGIN` / `COMMIT` / `ROLLBACK` transactions instead of `Promise.all(...)`.
 
-Why this matters (real lesson from `txtmansa`):
+Why this matters (real lesson from a production edge app):
 - When `createTestD1()` was copy-pasted across test files, one suite silently fell behind (`0000`-`0011`, missing `0012_security_hardening.sql`) and used `Promise.all` for `batch()`, masking constraint and rollback differences compared to the newer hardening test suite.
 
 ## 2. Automated Security & Parity Tests (Scale by Tier)

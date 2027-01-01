@@ -14,14 +14,19 @@ Produce **audit-grade, print-ready Information Systems Analysis & Design (APSI) 
 
 *For interactive web/GitHub architecture explorers, use `repo-diagram` instead. This skill targets formal academic, enterprise, and printable specification documents.*
 
-## Non-Negotiable Standards
+## Hard Invariants (Never Cut)
 
 1. **Zero guessing, code truth first.** Every actor, endpoint, database column, rule, and test case must come directly from inspected source code, schemas, migrations, or confirmed stakeholder specs. Explicitly tag current behavior as **`[AS-BUILT]`** and proposed fixes/additions as **`[PLANNED PATCH]`**.
 2. **Lock a Single Source of Truth (SSOT) Registry first.** Assign immutable IDs (`ROL-xx`, `EXT-xx`, `MOD-xx`, `FR-xx`, `NFR-xx`, `UC-xx`, `P-xx`, `API-xx`, `AUD-xx`, `TC-xx`) in Chapter 0 / `index.qmd` before writing Chapters 1-10. Never invent conflicting IDs or rename labels mid-document.
-3. **Formal monochrome diagrams, NEVER rainbow boxes.** Printed specs and academic reports follow **OMG UML 2.5, BPMN 2.0, ISO 5807, and IEEE SRS** visual restraint: pure white `#FFFFFF` boxes, faint neutral swimlanes (`#F8FAFC`/`#F1F5F9`), crisp `#0F172A`/`#334155` strokes (`1-1.5px`), and at most **one restrained accent hue** (optional `#1E3A5F` slate-navy). Differentiate `[PLANNED PATCH]` or error branches with **dashed lines + stereotypes/labels** so every diagram stays 100% legible in black-and-white print.
-4. **Standard notation shapes only.** Use proper UML/BPMN geometry in Draw.io (`shape=umlFrame` for `alt`/`opt`/`loop`, `X`/`+` BPMN gateways, real UML stick actors, Crow's Foot ER notation). Never substitute sticky-note shapes, colorful pills, or cartoon graphics for formal modeling symbols.
-5. **End-to-end Requirements Traceability (RTM).** Close every report with a matrix linking business pain (`PB-xx`) -> requirement (`FR-xx`) -> use case (`UC-xx`) -> API/code (`API-xx`) -> audit/patch (`AUD-xx`) -> test case (`TC-xx`) -> status (`[AS-BUILT]` / `[PLANNED PATCH]`).
-6. **Zero em-dashes and crisp Indonesian/English technical prose.** Keep writing formal, objective, precise, and consistent with the project's language setting (`lang: id` or `lang: en`). Avoid em-dashes (`U+2014`) across chapters, captions, tables, and diagram titles.
+3. **End-to-end Requirements Traceability (RTM).** Close every report with a matrix linking business pain (`PB-xx`) -> requirement (`FR-xx`) -> use case (`UC-xx`) -> API/code (`API-xx`) -> audit/patch (`AUD-xx`) -> test case (`TC-xx`) -> status (`[AS-BUILT]` / `[PLANNED PATCH]`).
+
+## Default Heuristics (Override With Evidence)
+
+These defaults fit print-ready academic and enterprise specs. Follow the Override Protocol in `engineering-discipline` when an institution's template, brand guideline, or digital-only format requires a different convention (name the heuristic and give 1 line of evidence).
+
+1. **Formal monochrome diagrams by default.** For printed specs and academic reports following **OMG UML 2.5, BPMN 2.0, ISO 5807, and IEEE SRS**, default to pure white `#FFFFFF` boxes, faint neutral swimlanes (`#F8FAFC`/`#F1F5F9`), crisp `#0F172A`/`#334155` strokes (`1-1.5px`), at most **one restrained accent hue** (optional `#1E3A5F` slate-navy), and **dashed lines + stereotypes/labels** for `[PLANNED PATCH]` or error branches so diagrams remain legible in grayscale print. Override color styling only if a faculty/enterprise style guide or color-digital spec asks for it.
+2. **Standard notation shapes.** Use proper UML/BPMN geometry in Draw.io (`shape=umlFrame` for `alt`/`opt`/`loop`, `X`/`+` BPMN gateways, real UML stick actors, Crow's Foot ER notation) rather than sticky notes or cartoon icons; use equivalent formal tools (e.g., PlantUML/Mermaid) if Draw.io is unavailable or a newer workflow fits better.
+3. **Zero em-dashes and crisp Indonesian/English technical prose.** Keep writing formal, objective, precise, and consistent with the project's language setting (`lang: id` or `lang: en`), avoiding em-dashes (`U+2014`) unless required by an official style manual.
 
 ---
 

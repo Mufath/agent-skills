@@ -11,19 +11,24 @@ description: >-
 
 Maintain a consistently senior, recruiter-ready, and open-source-grade GitHub presence across every repository action: creating repos, committing, pushing, writing docs, configuring CI, opening PRs/releases, and curating a GitHub profile.
 
-## Non-Negotiable Standards
+## Hard Invariants (Never Cut)
 
-1. **Zero em-dashes (`U+2014`) anywhere.** Never put em-dashes in repo descriptions, READMEs, commit messages, PR descriptions, release notes, or profile bios. Use `:`, commas, parentheses, or standard hyphens (`-`) instead.
-2. **Code truth over assumptions.** Always inspect the actual repository tree, `package.json` / `requirements.txt`, schemas, routes, env usage, and existing docs before writing metadata or READMEs. Never leave framework boilerplate (such as `create-next-app`), inaccurate paths (such as `cd backend` when root is the backend), broken local links (`file:///`), or artificially narrow scope claims.
-3. **Complete repository metadata on day one.** Every public repository must have:
+1. **Code truth over assumptions.** Always inspect the actual repository tree, `package.json` / `requirements.txt`, schemas, routes, env usage, and existing docs before writing metadata or READMEs. Never leave framework boilerplate (such as `create-next-app`), inaccurate paths (such as `cd backend` when root is the backend), broken local links (`file:///`), or artificially narrow scope claims.
+2. **Pre-push hygiene gate (mandatory before every push).** Never push tracked `node_modules/`, `dist/`, `.next/`, `venv/`, local `.db` files, or `.env` files containing credentials. Ensure `.gitignore` is solid and `.env.example` exists when env vars are used.
+3. **Green-only CI truthfulness.** Never add a CI badge or claim CI passes without verifying the live GitHub Actions run completes with `conclusion=success`. Never silently rewrite unrelated app logic just to satisfy noisy pre-existing lint rules; run verified checks (`tsc --noEmit`, `prisma validate`, unit tests, build, `py_compile`) and report pre-existing lint debt separately.
+
+## Default Heuristics (Override With Evidence)
+
+These defaults keep repositories consistent and recruiter-ready. Follow the Override Protocol in `engineering-discipline` when an existing repo's convention, org policy, or user preference differs (name the heuristic and give 1 line of evidence).
+
+1. **Zero em-dashes (`U+2014`) in metadata and docs.** Prefer `:`, commas, parentheses, or standard hyphens (`-`) in repo descriptions, READMEs, commit messages, PR descriptions, release notes, and profile bios unless the repo's established house style uses them.
+2. **Complete repository metadata on day one.** For public showcase repos, prefer:
    - A crisp 1-sentence English `description` following `[Product Name]: [Core value / problem solved] built with [2-4 key technologies].`
    - `5-9` lowercase, hyphenated GitHub `topics` matching the real stack and domain.
    - A `homepage` URL prefixed with `https://` whenever a live demo or API exists.
-   - A root `LICENSE` file (default: `MIT`) so GitHub detects licensing cleanly.
-   - Exercise, tutorial, or scratch repos kept **Private** or **Archived** so the public profile showcases real work only.
-4. **Bilingual documentation standard.** Write the primary `README.md` in clean English with a language switcher at the top (`English` · `Bahasa Indonesia`) and maintain a matching `README.id.md` for projects with Indonesian users or local context.
-5. **Pre-push hygiene gate (mandatory before every push).** Never push tracked `node_modules/`, `dist/`, `.next/`, `venv/`, local `.db` files, or `.env` files containing credentials. Ensure `.gitignore` is solid, `.env.example` exists when env vars are used, and commits follow Conventional Commits.
-6. **Green-only CI rule.** Never add a CI badge or workflow without verifying the live GitHub Actions run completes with `conclusion=success`. Never silently rewrite unrelated app logic just to satisfy noisy pre-existing lint rules; run verified checks (`tsc --noEmit`, `prisma validate`, unit tests, build, `py_compile`) and report pre-existing lint debt separately.
+   - A root `LICENSE` file (default: `MIT`, or another license matching project/org requirements).
+   - Exercise, tutorial, or scratch repos kept **Private** or **Archived** when curating a public profile.
+3. **Bilingual documentation and Conventional Commits.** Default to clean English `README.md` (with `English` · `Bahasa Indonesia` switcher + `README.id.md` for projects with Indonesian users) and Conventional Commits (`feat:`, `fix:`, etc.) unless the repository already uses a different language or commit convention.
 
 ---
 
@@ -57,7 +62,7 @@ When asked to audit or clean up an account or repo:
 1. Run the audit script with `-Owner <username>` to inspect metadata, topics, licenses, homepages, em-dashes, and CI status.
 2. Fix quick-win metadata via `gh repo edit` first (descriptions, `https://` homepages, topics, private visibility for exercise repos).
 3. Standardize READMEs following [references/readme-and-writing-style.md](./references/readme-and-writing-style.md):
-   - Align mismatched repo names vs. product codenames in both title and description (e.g., `# SubSecond (Hebat-AutoSubmitter)`).
+   - Align mismatched repo names vs. product codenames in both title and description (e.g., `# ProductName (repo-slug)`).
    - Replace broken local `file:///` links with relative repo links (`./PRD.md`).
    - Add crisp Mermaid architecture or workflow diagrams where helpful.
 4. Untrack accidentally committed bloat (`git rm -r --cached --ignore-unmatch node_modules dist .env`) after writing a proper `.gitignore`.
