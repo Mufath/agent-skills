@@ -43,6 +43,7 @@ Before writing UI code:
    - **Utility / Power-User Surface** (admin dashboard, forms, settings, moderation): calm high-contrast surface, anti-fatigue spacing, fast scannability, still aligned with the product's visual tokens and card/button craft.
    - **Ambient / Overlay Surface** (desktop widgets, custom IDE themes): seamless chrome integration (sidebar/topbar unified with background canvas), non-intrusive edge placement for focal motion, strict RAM/CPU discipline.
 3. If the user provides visual references, list the exact structural traits to preserve (surface material, navigation chrome, color continuity, typographic contrast, interactive physics).
+4. **Anti-Template Lock (when fixing "generic" UI without a reference):** Do not jump straight to a canned recipe or starter palette. First name **3 specific generic tells** on the current screen, then derive **2-3 genuinely contrasting directions** from the product's own domain using the 6 visual axes in [references/direction-recipes.md](./references/direction-recipes.md) (varying material, typography, shape grammar, and density, not just color swaps) before rewriting styles.
 
 ### Phase 2: Color, Typography & Surface Architecture
 Read [references/anti-slop-and-color.md](./references/anti-slop-and-color.md) before locking palette and fonts:
@@ -92,11 +93,11 @@ Never declare a UI change done after only reading code or running a build:
 - [references/layout-proportions-and-controls.md](./references/layout-proportions-and-controls.md) - Desktop/mobile balance, card variety, proportion audits, modern custom controls (dropdowns, date/time, templates), and admin UX ergonomics.
 - [references/motion-assets-and-performance.md](./references/motion-assets-and-performance.md) - Open-source asset sourcing, spatial scene coherence, anti-collision rules, scroll-performance budget, and smooth organic motion craft.
 - [references/copy-and-qa-protocol.md](./references/copy-and-qa-protocol.md) - Zero-em-dash UX writing, anti-clutter rules, context-aware navigation, dev preview workflow, and pre-handoff visual QA checklist.
-- [references/direction-recipes.md](./references/direction-recipes.md) - 4 concrete living visual directions (Warm Paper Editorial, Apple-Clean Frost & Ink, Sunlit Botanical, Dark Obsidian Studio) with exact hexes, fonts, and shadows.
+- [references/direction-recipes.md](./references/direction-recipes.md) - 6-axis visual direction framework, anti-template lock checklist, and 5 optional archived reference examples (do not reuse verbatim).
 - [references/steering-vocabulary.md](./references/steering-vocabulary.md) - 10 focused design adjustment modes (`bolder`, `quieter`, `distill`, `typeset`, `colorize`, `clarify`, `harden`, `animate`, `audit`, `polish`).
 - [scripts/anti-slop-scan.mjs](./scripts/anti-slop-scan.mjs) - Zero-dependency static scanner catching em-dashes, `transition: all`, missing focus styles, neon gradient slop, hype badges, and native dialogs without an LLM call.
 - [assets/PRODUCT-TEMPLATE.md](./assets/PRODUCT-TEMPLATE.md) - Reusable `PRODUCT.md` starter separating audience, page intent, and hard constraints from visual tokens.
 - [assets/DESIGN-TEMPLATE.md](./assets/DESIGN-TEMPLATE.md) - Reusable `DESIGN.md` starter template to lock visual consistency across chats in any project.
-- [assets/living-surfaces.css](./assets/living-surfaces.css) - Drop-in 3-layer CSS starter kit (`.glass-chrome`, `.btn-tactile`, `.living-card`, desktop-only `.paper-grain`, `.num-mono`, directional slide keyframes, reduced-motion guard).
+- [assets/living-surfaces.css](./assets/living-surfaces.css) - Optional CSS mechanics reference (token layers, compositor transitions, reduced-motion guard); replace palette, radii, and surface effects freely to fit the chosen direction.
 - [assets/useSlidingPill.ts](./assets/useSlidingPill.ts) - React hook for Apple-smooth sliding pill segmented controls + directional tab panel transitions.
 - [assets/LottieInteractiveProp.tsx](./assets/LottieInteractiveProp.tsx) - Reusable micro-delight prop wrapper (hover/tap spring bounce + speech bubble + replay trigger).

@@ -1,6 +1,33 @@
-# Living Direction Recipes (Concrete Palettes & Typography)
+# Visual Direction Framework (Anti-Template Lock)
 
-Pick **one** coherent direction grounded in the product's actual identity so interfaces never drift into generic purple-blue AI slop or sterile gray SaaS templates.
+Do **not** default to one recycled house style (`#FAF8F5` warm cream, `Fraunces` + `Plus Jakarta Sans` + `JetBrains Mono`, frosted glass pills, or tilted pastel cards) across unrelated projects. Switching from AI purple neon slop to the same warm-paper/Apple-frost look on every app is still templated output.
+
+## 1. Derive Direction From 6 Visual Axes (Start Here)
+
+Before picking a single hex or font, choose a position on each axis grounded in the **actual product, audience, and references**:
+
+| Axis | Spectrum (Pick What Fits *This* Product) |
+| :--- | :--- |
+| **Material & Temperature** | Cool precision · Warm tactile paper · Crisp gallery white · Photographic dark · Industrial raw concrete · Saturated editorial print |
+| **Color Strategy** | Monochrome + 1 sharp accent · High-contrast duotone · Neutral canvas + semantic hues · Rich dark ambient · Bold blocked color fields |
+| **Typography Character** | Swiss grotesk · Editorial serif + crisp sans · Neo-geometric display · Condensed headline poster · Technical mono-led utility |
+| **Shape & Border Grammar** | Sharp `0-4px` architectural · Crisp `6-10px` utilitarian · Soft `12-18px` product · Full pill/organic · Hairline rules vs shadowless color blocks vs elevated sheets |
+| **Grid & Density** | Airy asymmetric editorial · Strict Swiss column grid · Dense data workbench · Full-bleed photographic showcase · Modular bento snapshot |
+| **Motion Physics** | Instant crisp cuts · Smooth damped ease · Tactile spring press · Scroll-choreographed reveal · Minimal static calm |
+
+## 2. Anti-Template Lock Checklist
+
+Before writing CSS or JSX for a redesign:
+1. Did you inspect the current screen and name **3 concrete generic tells** actually present (not buzzwords)?
+2. When no reference mockup is supplied, did you propose **2-3 directions that sit on genuinely different axes** (not 3 color swaps of the same card layout)?
+3. Are you borrowing fonts, colors, or card shapes from the archive below just because they are convenient? If yes, stop and pick choices native to the product's own industry and tone.
+4. Can you explain *why* this specific combination belongs to this product and would look wrong on an unrelated SaaS landing page?
+
+---
+
+## Optional Reference Examples (Do Not Reuse Verbatim)
+
+The 5 examples below are **archived illustrations** of coherent axis combinations, **not default templates**. Do not copy their exact hexes, fonts, or textures onto unrelated products unless the user explicitly requests that look or provides matching brand assets.
 
 ---
 

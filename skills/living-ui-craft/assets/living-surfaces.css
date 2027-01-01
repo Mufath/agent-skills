@@ -1,8 +1,11 @@
 /* ============================================================================
- * Living UI Craft: Reusable Tactile & Apple-Clean CSS Starter Kit
+ * Living UI Craft: Optional CSS Mechanics Reference
  * ----------------------------------------------------------------------------
- * Three-layer token architecture + compositor-only physics + zero-seam helpers.
- * Adapt the primitive palette values to match your project's DESIGN.md.
+ * Three-layer token architecture + compositor-only physics + a11y guards.
+ * WARNING: These primitive hexes, radii, glass, and grain classes are ONLY an
+ * illustrative example, NOT a mandatory house theme. Replace tokens and drop
+ * .glass-chrome / .paper-grain / rounded shadows whenever the chosen product
+ * direction calls for sharp, flat, editorial, brutalist, dense, or dark UI.
  * ============================================================================ */
 
 :root {
